@@ -1940,7 +1940,7 @@
 
     async function fetchAndRenderHigh3WithRealReference() {
         const tbody = document.getElementById('high3TableBody');
-        tbody.innerHTML = `<tr><td colspan="8" style="padding: 25px; color: var(--text-muted);">جاري جلب البيانات والأرقام المرجعية...</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="padding: 25px; color: var(--text-muted);">جاري جلب البيانات والأرقام المرجعية والـ ID الفعلي...</td></tr>`;
 
         try {
             const filteredInvoices = cachedInvoices.filter(inv => parseFloat(inv.grand_total || 0) > 1000);
@@ -1952,39 +1952,47 @@
                 return;
             }
 
-            const invoiceNames = top3.map(inv => inv.name);
-
-            const response = await fetch(`${CONFIG.serverUrl}/api/method/frappe.client.get_list`, {
-                method: "POST",
-                headers: authHeaders,
-                body: JSON.stringify({
-                    doctype: "POS Invoice",
-                    filters: [["name", "in", invoiceNames]],
-                    fields: ["name", "custom_reference_doc_no"]
-                })
-            });
-
             let refMap = {};
-            if (response.ok) {
-                const resData = await response.json();
-                if (resData.message) {
-                    resData.message.forEach(item => {
-                        refMap[item.name] = item.custom_reference_doc_no;
-                    });
-                }
-            }
+            let sellerIdMap = {};
 
-            renderHigh3TableWithMap(top3, refMap);
+            // جلب مستند الفاتورة بالكامل لأعلى 3 فواتير للحصول على الرقم المرجعي وكود البائع (sp.name = pii.custom_sales_person)
+            await Promise.all(top3.map(async (inv) => {
+                const invName = inv.name;
+                if (!invName) return;
+                const dt = inv.doctype || "POS Invoice";
+                try {
+                    const url = `${CONFIG.serverUrl}/api/method/frappe.client.get?doctype=${encodeURIComponent(dt)}&name=${encodeURIComponent(invName)}`;
+                    const res = await fetch(url, { method: "GET", headers: authHeaders });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const doc = data.message;
+                        if (doc) {
+                            if (doc.custom_reference_doc_no) {
+                                refMap[invName] = doc.custom_reference_doc_no;
+                            }
+                            if (Array.isArray(doc.items) && doc.items.length > 0) {
+                                const firstWithSp = doc.items.find(it => it.custom_sales_person || it.sales_person) || doc.items[0];
+                                sellerIdMap[invName] = firstWithSp.custom_sales_person || firstWithSp.sales_person || "";
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Could not fetch full doc for", invName, e);
+                }
+            }));
+
+            renderHigh3TableWithMap(top3, refMap, sellerIdMap);
         } catch (err) {
-            console.warn("Error fetching real reference, falling back to cache:", err);
+            console.warn("Error fetching real reference/ID, falling back to cache:", err);
             renderHigh3TableWithMap(
                 cachedInvoices.filter(inv => parseFloat(inv.grand_total || 0) > 1000).sort((a, b) => parseFloat(b.grand_total || 0) - parseFloat(a.grand_total || 0)).slice(0, 3),
+                {},
                 {}
             );
         }
     }
 
-    function renderHigh3TableWithMap(top3, refMap) {
+    function renderHigh3TableWithMap(top3, refMap, sellerIdMap) {
         const tbody = document.getElementById('high3TableBody');
         tbody.innerHTML = '';
 
@@ -1996,12 +2004,12 @@
         const bonusRates = [0.025, 0.015, 0.01];
 
         top3.forEach((inv, idx) => {
-            const realRef = refMap[inv.name] || inv.custom_reference_doc_no;
+            const realRef = (refMap && refMap[inv.name]) || inv.custom_reference_doc_no;
             const docNum = (realRef && realRef.toString().trim() !== '') ? realRef : inv.name;
 
             const dateStr = inv.posting_date || '-';
             const branchName = inv.set_warehouse || '-';
-            const sellerId = '3031';
+            const sellerId = (sellerIdMap && sellerIdMap[inv.name]) || inv.sales_person || '-';
             const associateName = resolveSellerName(inv);
             const grandTotal = parseFloat(inv.grand_total || 0);
 
@@ -2010,11 +2018,11 @@
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><span class="zatca-ref-pill">${docNum}</span></td>
-                <td>${dateStr}</td>
-                <td>${branchName}</td>
-                <td>${sellerId}</td>
-                <td style="font-weight: 800; color: var(--text-main);">${associateName}</td>
+                <td><span class="zatca-ref-pill">${escapeHtml(docNum)}</span></td>
+                <td>${escapeHtml(dateStr)}</td>
+                <td>${escapeHtml(branchName)}</td>
+                <td style="font-weight: 800; color: #0284c7;">${escapeHtml(sellerId)}</td>
+                <td style="font-weight: 800; color: var(--text-main);">${escapeHtml(associateName)}</td>
                 <td style="font-weight: 800; color: #1d4ed8;">${fmtNum(grandTotal)}</td>
                 <td>${(bonusRate * 100).toFixed(2)}%</td>
                 <td class="bonus-amount-cell">${fmtNum(bonusAmount)} <small style="font-size: 10px;">ر.س</small></td>
@@ -2024,7 +2032,7 @@
     }
 
     async function shareToWhatsApp() {
-        const shareText = `Huge congrats to our Top 3 from last week! 🏆🔥\n\nYou guys absolutely crushed it. Now, let’s carry that same momentum into this week—the board is reset and the top spots are up for grabs.`;
+        const shareText = "Huge congrats to our Top 3 from last week! 🏆🔥\n\nYou guys absolutely crushed it. Now, let’s carry that same momentum into this week—the board is reset and the top spots are up for grabs.";
 
         const posterEl = document.getElementById('posterSection');
         const tableEl = document.getElementById('tableSection');
@@ -2084,7 +2092,7 @@
                         link2.href = canvasTable.toDataURL('image/png');
                         link2.click();
 
-                        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + '\n\n(تم تحميل البوستر والجدول كصور لإرفاقهما)')}`, '_blank');
+                        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + "\n\n(تم تحميل البوستر والجدول كصور لإرفاقهما)")}`, '_blank');
                     }
                 }, 'image/png');
             }, 'image/png');
@@ -2098,7 +2106,7 @@
 
     function shareToEmail() {
         const subject = encodeURIComponent("Huge congrats to our Top 3! 🏆🔥");
-        const body = encodeURIComponent(`Huge congrats to our Top 3 from last week! 🏆🔥\n\nYou guys absolutely crushed it. Now, let’s carry that same momentum into this week.`);
+        const body = encodeURIComponent("Huge congrats to our Top 3 from last week! 🏆🔥\n\nYou guys absolutely crushed it. Now, let’s carry that same momentum into this week.");
         window.location.href = `mailto:?subject=${subject}&body=${body}`;
     }
 
