@@ -262,19 +262,131 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .hero-action-btn.success { background: #059669; border-color: #10b981; }
 .hero-action-btn.warning { background: #d97706; border-color: #f59e0b; }
 
+/* Calendar Popup - Full RTL/LTR Safe & Viewport Clamped */
 .calendar-container {
-  border: 2px solid var(--border); border-radius: 14px; padding: 14px; background: var(--bg-card);
-  display: none; position: absolute; top: 65px; left: 0; z-index: 1000; width: 310px;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.25); color: var(--text-main);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--bg-card);
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.35);
+  color: var(--text-main);
+  box-sizing: border-box;
 }
 .calendar-container.open { display: block; }
-.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--text-main); }
-.calendar-header button { background: none; border: 2px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12px; color: var(--text-main); font-weight: 700; }
-.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-.calendar-day-name { font-size: 11px; color: var(--text-muted); font-weight: 800; padding-bottom: 6px; }
-.calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: var(--bg-body); color: var(--text-main); border-radius: 8px; cursor: pointer; border: 1px solid var(--border); }
-.calendar-day.selected { background: var(--blue-accent); color: white; border-color: var(--blue-accent); }
-.calendar-day.in-range { background: #bfdbfe; color: var(--blue-primary); }
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.calendar-header button {
+  background: var(--bg-body);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-main);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.calendar-header button:hover {
+  border-color: var(--blue-accent);
+  background: rgba(37, 99, 235, 0.12);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+}
+.calendar-day-name {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 800;
+  padding: 4px 1px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-body);
+  color: var(--text-main);
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  padding: 0;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.calendar-day:hover:not(.empty) {
+  border-color: var(--blue-accent);
+  background: rgba(37, 99, 235, 0.14);
+}
+.calendar-day.empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+.calendar-day.today:not(.selected) {
+  border-color: var(--blue-accent);
+  box-shadow: inset 0 0 0 1px var(--blue-accent);
+}
+.calendar-day.selected {
+  background: var(--blue-accent);
+  color: #ffffff;
+  border-color: var(--blue-accent);
+}
+.calendar-day.in-range {
+  background: rgba(37, 99, 235, 0.22);
+  color: var(--text-main);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+.calendar-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.calendar-footer-btn {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.calendar-footer-btn.primary {
+  background: var(--blue-accent);
+  border-color: var(--blue-accent);
+  color: #ffffff;
+}
 
 .hero-grid-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media(min-width: 768px) { .hero-grid-stats { grid-template-columns: repeat(4, 1fr); } }
@@ -286,6 +398,70 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .hero-sub-stat-box.profit-box { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.35); }
 .hero-sub-stat-box.profit-box span { color: #34d399; }
 
+/* شريط متابعة التارجت الشهري داخل بطاقة الهيرو */
+.hero-target-card {
+  margin-top: 14px;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(96, 165, 250, 0.38);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hero-target-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.hero-target-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #93c5fd;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hero-target-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hero-target-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.hero-target-pill strong {
+  color: #38bdf8;
+  font-weight: 800;
+}
+.hero-target-pill.pct-pill strong {
+  color: #34d399;
+}
+.hero-target-bar-bg {
+  width: 100%;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hero-target-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #10b981 100%);
+  transition: width 0.35s ease;
+}
+
 .main-chart-card { background: var(--bg-card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 2px solid var(--border); margin-bottom: 25px; }
 .main-chart-title { font-size: 13px; font-weight: 800; color: var(--text-main); margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; }
 .section-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -295,7 +471,7 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .view-mode-btn.active { background: var(--blue-accent); color: white; box-shadow: 0 2px 8px rgba(37,99,235,0.25); }
 
 .branches-list { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 30px; align-items: start; }
-.branch-card { background: var(--bg-card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); border: 2px solid var(--border); display: flex; flex-direction: column; gap: 15px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer; }
+.branch-card { background: var(--bg-card); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); border: 2px solid var(--border); display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer; }
 .branch-card:hover { transform: translateY(-2px); border-color: var(--blue-accent); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
 .branch-card.expanded { border-color: #0284c7; }
 .branch-card-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 12px; border-bottom: 2px dashed var(--border); }
@@ -305,6 +481,62 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .branch-sales-total { text-align: left; }
 .branch-sales-total .amount { font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
 .branch-sales-total .label { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+
+/* قسم تارجت الشهر داخل كارت كل فرع */
+.branch-target-panel {
+  background: var(--bg-body);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.branch-target-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.branch-target-line .bt-label {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.branch-target-line .bt-value {
+  color: var(--text-main);
+}
+.ach-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.ach-pill.high { background: rgba(16, 185, 129, 0.16); color: #059669; }
+.ach-pill.mid  { background: rgba(37, 99, 235, 0.15); color: #1d4ed8; }
+.ach-pill.low  { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+.ach-pill.none { background: rgba(100, 116, 139, 0.15); color: var(--text-muted); }
+
+.branch-target-track {
+  width: 100%;
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.branch-target-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.branch-target-fill.high { background: #10b981; }
+.branch-target-fill.mid  { background: #2563eb; }
+.branch-target-fill.low  { background: #f59e0b; }
+.branch-target-fill.none { background: #94a3b8; }
+
 .branch-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .metric-cell { background: var(--bg-body); padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--border); text-align: center; }
 .metric-cell .m-label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 700; }
@@ -515,8 +747,16 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
               <label class="hero-control-label" data-i18n="label_time_range">النطاق الزمني:</label>
               <div class="hero-date-btn" onclick="toggleCalendar()"><span id="dateButtonText" data-i18n="btn_choose_range">اختر التاريخ...</span><span>▼</span></div>
               <div class="calendar-container" id="calendarContainer" onclick="event.stopPropagation()">
-                <div class="calendar-header"><button onclick="changeMonth(-1)">&#9664;</button><span id="calendarTitle">أكتوبر 2026</span><button onclick="changeMonth(1)">&#9654;</button></div>
+                <div class="calendar-header">
+                  <button type="button" onclick="changeMonth(-1)" title="الشهر السابق">&#9664;</button>
+                  <span id="calendarTitle">أكتوبر 2026</span>
+                  <button type="button" onclick="changeMonth(1)" title="الشهر التالي">&#9654;</button>
+                </div>
                 <div class="calendar-grid" id="calendarDaysGrid"></div>
+                <div class="calendar-footer">
+                  <button type="button" class="calendar-footer-btn primary" onclick="selectTodayInCalendar()">اليوم</button>
+                  <button type="button" class="calendar-footer-btn" onclick="resetCustomCalendar()">إعادة ضبط</button>
+                </div>
               </div>
             </div>
             <div class="hero-control-group">
@@ -541,6 +781,21 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
           <div class="hero-sub-stat-box tax-box"><label data-i18n="kpi_vat_15">الضريبة (VAT 15%):</label><span id="totalTaxAmount">0.00 SAR</span></div>
           <div class="hero-sub-stat-box cost-box"><label data-i18n="kpi_total_cost">إجمالي التكلفة (Cost):</label><span id="totalCostAmount">0.00 SAR</span></div>
           <div class="hero-sub-stat-box profit-box"><label data-i18n="kpi_margin">الربح الصافي (Profit):</label><span id="totalMarginAmount">0.00 SAR (0%)</span></div>
+        </div>
+
+        <!-- شريط متابعة التارجت الشهري ونسبة التحقيق -->
+        <div class="hero-target-card" id="heroTargetCard">
+          <div class="hero-target-header">
+            <div class="hero-target-title" id="heroTargetMonthTitle"><i class="fa-solid fa-bullseye"></i> تارجت الشهر: -</div>
+            <div class="hero-target-pills">
+              <span class="hero-target-pill">إجمالي التارجت: <strong id="heroTargetTotalVal">0.00 SAR</strong></span>
+              <span class="hero-target-pill">مبيعات الشهر: <strong id="heroMonthSalesVal">0.00 SAR</strong></span>
+              <span class="hero-target-pill pct-pill">نسبة التحقيق: <strong id="heroTargetAchievedPct">0.0%</strong></span>
+            </div>
+          </div>
+          <div class="hero-target-bar-bg">
+            <div class="hero-target-bar-fill" id="heroTargetProgressFill"></div>
+          </div>
         </div>
       </div>
 
@@ -693,7 +948,9 @@ window.addEventListener('resize', () => {
     isMobileSidebarOpen = false;
   }
   applySidebarState();
+  positionCalendarPopup();
 });
+window.addEventListener('scroll', positionCalendarPopup, true);
 
 const TRANSLATIONS = {
   ar: {
@@ -987,6 +1244,7 @@ function applyLanguageUI(lang) {
 
   applySidebarState();
   updateBranchViewTexts();
+  renderCalendar();
 }
 
 function getActiveLang() { 
@@ -995,9 +1253,15 @@ function getActiveLang() {
 
 if (typeof ChartDataLabels !== 'undefined') { Chart.register(ChartDataLabels); }
 const CONFIG = { serverUrl: "https://87-237-225-155.nip.io", apiKey: "6f039a5a6130b79", apiSecret: "9e6d920a8fda252" };
+const TARGET_DOCTYPE = "Monthly Branch Target";
 const REGION_MAPPING = { "عنيزة": ["019", "001", "002"], "بريدة": ["007", "028"], "الرس": ["004"], "حائل": ["011", "035"], "الدمام": ["036"], "الهفوف": ["006"], "جدة": ["034", "037"], "تبوك": ["031"] };
 let branchesViewMode = 'cards';
 let expandedBranchesSet = new Set();
+
+// تخزين تارجت الشهر ومبيعات الشهر الفعلية لكل فرع
+let monthlyTargetsByBranch = {};
+let monthActualSalesByBranch = {};
+let activeTargetMonthDocName = "";
 
 function updateBranchViewTexts() {
   const lang = getActiveLang();
@@ -1038,6 +1302,12 @@ function syncBranchesViewSwitcherUI() {
 }
 function setBranchesViewMode(mode) { branchesViewMode = mode === 'table' ? 'table' : 'cards'; syncBranchesViewSwitcherUI(); updateBranchViewTexts(); }
 function getMarginTierClass(pct) { if (pct >= 35) return 'high'; if (pct >= 20) return 'mid'; return 'low'; }
+function getTargetTierClass(pct, hasTarget) {
+  if (!hasTarget) return 'none';
+  if (pct >= 100) return 'high';
+  if (pct >= 60) return 'mid';
+  return 'low';
+}
 function toggleBranchExpand(encodedName) { const name = decodeURIComponent(encodedName); if (expandedBranchesSet.has(name)) { expandedBranchesSet.delete(name); } else { expandedBranchesSet.add(name); } processAndRenderData(); }
 function expandAllBranchesTable() { expandedBranchesSet.clear(); branchDataSummary.forEach(row => { if (row.Branch) expandedBranchesSet.add(row.Branch); }); processAndRenderData(); }
 function collapseAllBranchesTable() { expandedBranchesSet.clear(); processAndRenderData(); }
@@ -1120,7 +1390,11 @@ document.addEventListener('DOMContentLoaded', () => {
   syncWithSalesFilter();
   renderCalendar();
 
-  window.onclick = function(event) { if (!event.target.closest('.hero-control-group') && !event.target.closest('.period-chips')) { document.getElementById('calendarContainer').classList.remove('open'); } }
+  window.onclick = function(event) {
+    if (!event.target.closest('.hero-control-group') && !event.target.closest('.period-chips') && !event.target.closest('.calendar-container')) {
+      document.getElementById('calendarContainer').classList.remove('open');
+    }
+  };
 });
 
 function syncWithSalesFilter() {
@@ -1178,33 +1452,128 @@ function setPreset(type, element, updateLocalStorage = true) {
   loadPOSData();
 }
 
-function toggleCalendar() { document.getElementById('calendarContainer').classList.toggle('open'); }
-function changeMonth(direction) { viewDate.setMonth(viewDate.getMonth() + direction); renderCalendar(); }
+function positionCalendarPopup() {
+  const cal = document.getElementById('calendarContainer');
+  const btn = document.querySelector('.hero-date-btn');
+  if (!cal || !btn || !cal.classList.contains('open')) return;
+
+  const margin = 12;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const rect = btn.getBoundingClientRect();
+  const isRtl = document.documentElement.dir === 'rtl';
+
+  const popupWidth = Math.min(320, vw - margin * 2);
+  cal.style.width = `${popupWidth}px`;
+  const popupRect = cal.getBoundingClientRect();
+  const popupHeight = popupRect.height || 310;
+
+  let left = isRtl ? (rect.right - popupWidth) : rect.left;
+  if (left + popupWidth > vw - margin) {
+    left = vw - margin - popupWidth;
+  }
+  if (left < margin) {
+    left = margin;
+  }
+
+  let top = rect.bottom + 8;
+  if (top + popupHeight > vh - margin) {
+    const aboveTop = rect.top - popupHeight - 8;
+    top = aboveTop >= margin ? aboveTop : Math.max(margin, vh - popupHeight - margin);
+  }
+
+  cal.style.left = `${Math.round(left)}px`;
+  cal.style.top = `${Math.round(top)}px`;
+}
+
+function toggleCalendar() {
+  const cal = document.getElementById('calendarContainer');
+  if (!cal) return;
+  const willOpen = !cal.classList.contains('open');
+  cal.classList.toggle('open', willOpen);
+  if (willOpen) {
+    renderCalendar();
+    requestAnimationFrame(positionCalendarPopup);
+  }
+}
+
+function changeMonth(direction) {
+  viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + direction, 1);
+  renderCalendar();
+  requestAnimationFrame(positionCalendarPopup);
+}
+
+function selectTodayInCalendar() {
+  const todayStr = formatDateStr(new Date());
+  viewDate = new Date();
+  selectionState.startDate = todayStr;
+  selectionState.endDate = todayStr;
+  currentQueryFrom = todayStr;
+  currentQueryTo = todayStr;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  const customChip = document.querySelector('.chip[data-preset="custom"]');
+  if (customChip) customChip.classList.add('active');
+  localStorage.setItem('sales_filter_preset', 'custom');
+  localStorage.setItem('sales_filter_from', currentQueryFrom);
+  localStorage.setItem('sales_filter_to', currentQueryTo);
+  calculatePreviousPeriod();
+  updateDateButtonText();
+  renderCalendar();
+  loadPOSData();
+  document.getElementById('calendarContainer').classList.remove('open');
+}
+
+function resetCustomCalendar() {
+  const todayChip = document.querySelector('.chip[data-preset="today"]');
+  setPreset('today', todayChip, true);
+  document.getElementById('calendarContainer').classList.remove('open');
+}
+
 function renderCalendar() {
   const grid = document.getElementById('calendarDaysGrid');
   const titleEl = document.getElementById('calendarTitle');
+  if (!grid || !titleEl) return;
   grid.innerHTML = '';
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
+  const lang = getActiveLang();
   const arMonths = ["يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-  titleEl.textContent = `${arMonths[month]} ${year}`;
-  const daysShort = ['أحد', 'إثن', 'ثلا', 'أرب', 'خميس', 'جمع', 'سبت'];
-  daysShort.forEach(d => { const div = document.createElement('div'); div.className = 'calendar-day-name'; div.textContent = d; grid.appendChild(div); });
+  const enMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  titleEl.textContent = `${lang === 'ar' ? arMonths[month] : enMonths[month]} ${year}`;
+  const daysShort = lang === 'ar'
+    ? ['أحد', 'إثن', 'ثلا', 'أرب', 'خميس', 'جمع', 'سبت']
+    : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  daysShort.forEach(d => {
+    const div = document.createElement('div');
+    div.className = 'calendar-day-name';
+    div.textContent = d;
+    grid.appendChild(div);
+  });
   const firstDayIndex = new Date(year, month, 1).getDay();
   const totalDays = new Date(year, month + 1, 0).getDate();
-  for (let i = 0; i < firstDayIndex; i++) { const emptyDiv = document.createElement('div'); emptyDiv.className = 'calendar-day empty'; grid.appendChild(emptyDiv); }
+  const todayStr = formatDateStr(new Date());
+  for (let i = 0; i < firstDayIndex; i++) {
+    const emptyDiv = document.createElement('div');
+    emptyDiv.className = 'calendar-day empty';
+    grid.appendChild(emptyDiv);
+  }
   for (let day = 1; day <= totalDays; day++) {
     const dayDiv = document.createElement('div');
     dayDiv.className = 'calendar-day';
     dayDiv.textContent = day;
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    if (dateStr === todayStr) dayDiv.classList.add('today');
     if (selectionState.startDate && dateStr === selectionState.startDate) dayDiv.classList.add('selected');
     if (selectionState.endDate && dateStr === selectionState.endDate) dayDiv.classList.add('selected');
-    if (selectionState.startDate && selectionState.endDate && dateStr > selectionState.startDate && dateStr < selectionState.endDate) { dayDiv.classList.add('in-range'); }
+    if (selectionState.startDate && selectionState.endDate && dateStr > selectionState.startDate && dateStr < selectionState.endDate) {
+      dayDiv.classList.add('in-range');
+    }
     dayDiv.onclick = (e) => { e.stopPropagation(); onCalendarDayClick(dateStr); };
     grid.appendChild(dayDiv);
   }
+  requestAnimationFrame(positionCalendarPopup);
 }
+
 function onCalendarDayClick(dateStr) {
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
   const customChip = document.querySelector('.chip[data-preset="custom"]');
@@ -1236,10 +1605,11 @@ function onCalendarDayClick(dateStr) {
       updateDateButtonText();
       renderCalendar();
       loadPOSData();
-      toggleCalendar();
+      document.getElementById('calendarContainer').classList.remove('open');
     }
   }
 }
+
 function updateDateButtonText() {
   const btnText = document.getElementById('dateButtonText');
   if (!currentQueryTo || currentQueryFrom === currentQueryTo) { btnText.textContent = currentQueryFrom; } else { btnText.textContent = `${currentQueryFrom} إلى ${currentQueryTo}`; }
@@ -1272,13 +1642,99 @@ function getShortBranchCode(branchName) {
   if (match) return match[0];
   return branchName.substring(0, 3);
 }
+
+// استخراج أسماء الشهر المحتملة (إنجليزي + عربي) من التاريخ المحدد
+function getMonthNameCandidates(dateStr) {
+  const parsed = dateStr ? new Date(`${dateStr}T00:00:00`) : new Date();
+  const monthIdx = isNaN(parsed.getTime()) ? new Date().getMonth() : parsed.getMonth();
+  const enMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const arMonths = ["يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  return [enMonths[monthIdx], arMonths[monthIdx]];
+}
+
+// جلب مستند التارجت الشهري (Monthly Branch Target)
+async function fetchMonthlyTargetDoc(refDateStr) {
+  monthlyTargetsByBranch = {};
+  activeTargetMonthDocName = "";
+  const candidates = getMonthNameCandidates(refDateStr);
+
+  for (const monthName of candidates) {
+    try {
+      const res = await fetch(`${CONFIG.serverUrl}/api/resource/${encodeURIComponent(TARGET_DOCTYPE)}/${encodeURIComponent(monthName)}`, {
+        method: "GET",
+        headers: {
+          "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`,
+          "X-Frappe-Site-Name": window.location.hostname
+        }
+      });
+      if (res.ok) {
+        const jsonRes = await res.json();
+        const docData = jsonRes.data;
+        if (docData && Array.isArray(docData.target_items)) {
+          activeTargetMonthDocName = docData.name || monthName;
+          docData.target_items.forEach(item => {
+            const storeName = (item.store_name || "").trim();
+            if (storeName) {
+              monthlyTargetsByBranch[storeName] = (monthlyTargetsByBranch[storeName] || 0) + parseFloat(item.target || 0);
+            }
+          });
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn("Target fetch error for", monthName, e);
+    }
+  }
+}
+
+// جلب مبيعات الشهر المحققة لكل فرع من أول الشهر حتى التاريخ المحدد
+async function fetchMonthActualSales(refDateStr) {
+  monthActualSalesByBranch = {};
+  const parsed = refDateStr ? new Date(`${refDateStr}T00:00:00`) : new Date();
+  const safeDate = isNaN(parsed.getTime()) ? new Date() : parsed;
+  const monthStart = formatDateStr(new Date(safeDate.getFullYear(), safeDate.getMonth(), 1));
+  const monthEnd = refDateStr || formatDateStr(safeDate);
+
+  try {
+    const res = await fetch(`${CONFIG.serverUrl}/api/method/frappe.client.get_list`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`
+      },
+      body: JSON.stringify({
+        doctype: "POS Invoice",
+        fields: ["set_warehouse", "grand_total"],
+        filters: [
+          ["posting_date", ">=", monthStart],
+          ["posting_date", "<=", monthEnd],
+          ["docstatus", "=", 1]
+        ],
+        limit_page_length: 0
+      })
+    });
+    if (res.ok) {
+      const jsonRes = await res.json();
+      const invoices = jsonRes.message || [];
+      invoices.forEach(inv => {
+        const wh = (inv.set_warehouse || "").trim();
+        if (wh) {
+          monthActualSalesByBranch[wh] = (monthActualSalesByBranch[wh] || 0) + parseFloat(inv.grand_total || 0);
+        }
+      });
+    }
+  } catch (e) {
+    console.warn("Month actual sales fetch error:", e);
+  }
+}
+
 async function loadPOSData() {
   const container = document.getElementById('branchesContainer');
   const tbody = document.getElementById('branchesTableBody');
   const lang = getActiveLang();
   const loadingText = TRANSLATIONS[lang].status_loading || "جاري تحميل البيانات...";
   container.innerHTML = `<div class="status-msg">${loadingText}</div>`;
-  if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px;">${loadingText}</td></tr>`;
+  if (tbody) tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:24px;">${loadingText}</td></tr>`;
   branchDataSummary = [];
   allInvoicesCache = [];
   let queryToDate = currentQueryTo || currentQueryFrom;
@@ -1314,13 +1770,24 @@ async function loadPOSData() {
       })
     });
     if (prevPeriodResponse.ok) { const prevResData = await prevPeriodResponse.json(); previousPeriodInvoicesCache = prevResData.message || []; }
-  } catch (err) { console.warn("API Error:", err); }
+
+    await Promise.all([
+      fetchMonthlyTargetDoc(queryToDate),
+      fetchMonthActualSales(queryToDate)
+    ]);
+  } catch (err) {
+    console.warn("API Error:", err);
+    if (container && (!branchDataSummary || branchDataSummary.length === 0) && (!allInvoicesCache || allInvoicesCache.length === 0)) {
+      container.innerHTML = `<div class="status-msg" style="color:#dc2626;">تعذر الاتصال بالسيرفر (${CONFIG.serverUrl}). تأكد من الاتصال بالشبكة أو صلاحيات API أو CORS.<br><small>${err && err.message ? err.message : ''}</small></div>`;
+    }
+  }
   populateBranchSelect();
   processAndRenderData();
 }
 function populateBranchSelect() {
   availableBranches.clear();
   branchDataSummary.forEach(row => { if (row.Branch) availableBranches.add(row.Branch); });
+  Object.keys(monthlyTargetsByBranch).forEach(bName => { if (bName) availableBranches.add(bName); });
   const select = document.getElementById('branchSelect');
   const currentVal = select.value;
   const lang = getActiveLang();
@@ -1339,29 +1806,68 @@ function processAndRenderData() {
   const tbody = document.getElementById('branchesTableBody');
   const tfoot = document.getElementById('branchesTableFoot');
   container.innerHTML = '';
-  let filteredRows = branchDataSummary;
-  if (selectedBranch !== "ALL") { filteredRows = branchDataSummary.filter(row => row.Branch === selectedBranch); }
+
+  const allBranchSet = new Set();
+  branchDataSummary.forEach(r => { if (r.Branch) allBranchSet.add(r.Branch); });
+  Object.keys(monthlyTargetsByBranch).forEach(b => { if (b) allBranchSet.add(b); });
+
+  const salesSummaryByBranch = {};
+  branchDataSummary.forEach(r => { salesSummaryByBranch[r.Branch] = r; });
+
+  const combinedRows = Array.from(allBranchSet).map(bName => {
+    const sRow = salesSummaryByBranch[bName] || {};
+    return {
+      Branch: bName,
+      Total_Sales: parseFloat(sRow.Total_Sales || 0),
+      Total_Cost: parseFloat(sRow.Total_Cost || 0),
+      Invoice_Count: parseInt(sRow.Invoice_Count || 0),
+      Total_Qty: parseFloat(sRow.Total_Qty || 0),
+      Monthly_Target: parseFloat(monthlyTargetsByBranch[bName] || 0),
+      Month_Actual_Sales: parseFloat(monthActualSalesByBranch[bName] || 0)
+    };
+  });
+
+  let filteredRows = combinedRows;
+  if (selectedBranch !== "ALL") { filteredRows = combinedRows.filter(row => row.Branch === selectedBranch); }
+
   let totalSales = 0, totalCost = 0, totalInvoices = 0, totalQtySum = 0;
+  let totalMonthlyTarget = 0, totalMonthActualSales = 0;
   filteredRows.forEach(row => {
     totalSales += parseFloat(row.Total_Sales || 0);
     totalCost += parseFloat(row.Total_Cost || 0);
     totalInvoices += parseInt(row.Invoice_Count || 0);
     totalQtySum += parseFloat(row.Total_Qty || 0);
+    totalMonthlyTarget += parseFloat(row.Monthly_Target || 0);
+    totalMonthActualSales += parseFloat(row.Month_Actual_Sales || 0);
   });
+
   const totalSalesExclTax = totalSales / 1.15;
   const totalTaxAmount = totalSales - totalSalesExclTax;
   const totalProfit = totalSalesExclTax - totalCost;
   const totalProfitPercentage = totalSalesExclTax > 0 ? (totalProfit / totalSalesExclTax) * 100 : 0;
+
   document.getElementById('totalSalesAmount').textContent = fmtNum(totalSales) + ' SAR';
   document.getElementById('totalSalesExclTax').textContent = fmtNum(totalSalesExclTax) + ' SAR';
   document.getElementById('totalTaxAmount').textContent = fmtNum(totalTaxAmount) + ' SAR';
   document.getElementById('totalCostAmount').textContent = fmtNum(totalCost) + ' SAR';
   document.getElementById('totalMarginAmount').textContent = `${fmtNum(totalProfit)} SAR (${totalProfitPercentage.toFixed(1)}%)`;
+
+  const overallAchPct = totalMonthlyTarget > 0 ? (totalMonthActualSales / totalMonthlyTarget) * 100 : 0;
+  const overallFillWidth = Math.min(100, Math.max(0, overallAchPct));
+  const candidateMonths = getMonthNameCandidates(currentQueryTo || currentQueryFrom);
+  const displayMonthName = activeTargetMonthDocName || candidateMonths[0] || "-";
+  document.getElementById('heroTargetMonthTitle').innerHTML = `<i class="fa-solid fa-bullseye"></i> تارجت شهر (${displayMonthName}):`;
+  document.getElementById('heroTargetTotalVal').textContent = `${fmtNum(totalMonthlyTarget)} SAR`;
+  document.getElementById('heroMonthSalesVal').textContent = `${fmtNum(totalMonthActualSales)} SAR`;
+  document.getElementById('heroTargetAchievedPct').textContent = `${overallAchPct.toFixed(1)}%`;
+  document.getElementById('heroTargetProgressFill').style.width = `${overallFillWidth.toFixed(1)}%`;
+
   const lang = getActiveLang();
   const invText = lang === 'ar' ? 'فاتورة' : (lang === 'ur' ? 'انواٸس' : 'Invoices');
   const qtyText = lang === 'ar' ? 'قطعة' : (lang === 'ur' ? 'پیس' : 'Pcs');
   document.getElementById('invoiceCountBadge').textContent = `${totalInvoices.toLocaleString('en-US')} ${invText}`;
   document.getElementById('totalQtyBadge').textContent = `${totalQtySum.toLocaleString('en-US')} ${qtyText}`;
+
   const sortedRows = [...filteredRows].sort((a, b) => parseFloat(b.Total_Sales) - parseFloat(a.Total_Sales));
   const noDataText = TRANSLATIONS[lang].status_no_data || "لا توجد مبيعات مسجلة في هذه الفترة";
   const tWithoutVat = TRANSLATIONS[lang].kpi_without_vat || "بدون ضريبة";
@@ -1373,10 +1879,11 @@ function processAndRenderData() {
   const colInv = invText, colQty = qtyText;
   const colMargin = lang === 'ar' ? 'هامش الربح %' : (lang === 'ur' ? 'مارجن %' : 'Margin %');
   const colTotal = lang === 'ar' ? 'الإجمالي' : (lang === 'ur' ? 'کل' : 'Total');
+
   if (sortedRows.length === 0) {
     container.innerHTML = `<div class="status-msg">${noDataText}</div>`;
     if (thead) thead.innerHTML = '';
-    if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px;">${noDataText}</td></tr>`;
+    if (tbody) tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:24px;">${noDataText}</td></tr>`;
     if (tfoot) tfoot.innerHTML = '';
   } else {
     let rowsHTML = '';
@@ -1388,9 +1895,18 @@ function processAndRenderData() {
       const bProfit = bSalesExclTax - bCost;
       const bProfitPct = bSalesExclTax > 0 ? (bProfit / bSalesExclTax) * 100 : 0;
       const bSharePct = totalSales > 0 ? (bSales / totalSales) * 100 : 0;
+
+      const bTarget = parseFloat(row.Monthly_Target || 0);
+      const bMonthSales = parseFloat(row.Month_Actual_Sales || 0);
+      const hasTarget = bTarget > 0;
+      const bAchPct = hasTarget ? (bMonthSales / bTarget) * 100 : 0;
+      const bBarWidth = Math.min(100, Math.max(0, bAchPct));
+      const bTargetTier = getTargetTierClass(bAchPct, hasTarget);
+
       const isExpanded = expandedBranchesSet.has(row.Branch);
       const hourlyList = getBranchHourlyBreakdown(row.Branch);
       const hourlyPillsHTML = hourlyList.length > 0 ? hourlyList.map(h => `<div class="hour-pill-item"><span class="hr-time"><i class="fa-regular fa-clock"></i> ${h.label}</span><span class="hr-val">${fmtNum(h.sales)} SAR</span></div>`).join('') : `<div style="font-size:11px; color:var(--text-muted); grid-column:1/-1; text-align:center; padding:6px;">لا توجد تفاصيل ساعات للفترة</div>`;
+
       const card = document.createElement('div');
       card.className = `branch-card ${isExpanded ? 'expanded' : ''}`;
       card.setAttribute('onclick', `toggleBranchExpand('${encodeURIComponent(row.Branch)}')`);
@@ -1405,6 +1921,22 @@ function processAndRenderData() {
           </div>
           <div class="branch-sales-total"><div class="amount"><strong>${fmtNum(bSales)}</strong> <small style="font-size:10px">SAR</small></div><div class="label">${tTotalSalesLbl}</div></div>
         </div>
+
+        <div class="branch-target-panel" onclick="event.stopPropagation()">
+          <div class="branch-target-line">
+            <span class="bt-label"><i class="fa-solid fa-bullseye"></i> تارجت الشهر:</span>
+            <span class="bt-value">${hasTarget ? fmtNum(bTarget) + ' SAR' : 'غير محدد'}</span>
+          </div>
+          <div class="branch-target-line">
+            <span class="bt-label"><i class="fa-solid fa-calendar-check"></i> محقق الشهر:</span>
+            <span class="bt-value">${fmtNum(bMonthSales)} SAR</span>
+            <span class="ach-pill ${bTargetTier}">${hasTarget ? bAchPct.toFixed(1) + '%' : '-'}</span>
+          </div>
+          <div class="branch-target-track">
+            <div class="branch-target-fill ${bTargetTier}" style="width: ${bBarWidth.toFixed(1)}%;"></div>
+          </div>
+        </div>
+
         <div class="branch-metrics-grid">
           <div class="metric-cell"><span class="m-label">${tWithoutVat}</span><span class="m-val"><strong>${fmtNum(bSalesExclTax)}</strong></span></div>
           <div class="metric-cell tax-cell"><span class="m-label">${tVat15}</span><span class="m-val"><strong>${fmtNum(bTaxAmount)}</strong></span></div>
@@ -1420,9 +1952,13 @@ function processAndRenderData() {
         </div>
       `;
       container.appendChild(card);
+
       rowsHTML += `
         <tr class="level-1-row ${isExpanded ? 'is-open' : ''}" onclick="toggleBranchExpand('${encodeURIComponent(row.Branch)}')">
           <td><span class="exec-caret"><i class="fa-solid ${isExpanded ? 'fa-chevron-down' : 'fa-chevron-left'}"></i></span><i class="fa-solid fa-store" style="color:#0284c7; margin-left:6px;"></i><span>${row.Branch}</span></td>
+          <td>${hasTarget ? fmtNum(bTarget) : '-'}</td>
+          <td>${fmtNum(bMonthSales)}</td>
+          <td><span class="ach-pill ${bTargetTier}">${hasTarget ? bAchPct.toFixed(1) + '%' : '-'}</span></td>
           <td>${parseInt(row.Invoice_Count || 0).toLocaleString('en-US')}</td>
           <td><span class="exec-qty-badge">${parseFloat(row.Total_Qty || 0).toLocaleString('en-US')}</span></td>
           <td>
@@ -1447,6 +1983,7 @@ function processAndRenderData() {
             rowsHTML += `
               <tr class="hourly-sub-row">
                 <td><i class="fa-regular fa-clock" style="margin-left:6px;"></i><span>الساعة: ${h.label}</span></td>
+                <td>-</td><td>-</td><td>-</td>
                 <td>${h.count.toLocaleString('en-US')}</td>
                 <td>${h.qty.toLocaleString('en-US')}</td>
                 <td>${fmtNum(h.sales)} <span class="exec-share-tag">${hShare.toFixed(1)}%</span></td>
@@ -1457,14 +1994,15 @@ function processAndRenderData() {
             `;
           });
         } else {
-          rowsHTML += `<tr class="hourly-sub-row"><td colspan="9" style="text-align:center;">لا توجد بيانات ساعات مسجلة لهذا الفرع في الفترة المحددة</td></tr>`;
+          rowsHTML += `<tr class="hourly-sub-row"><td colspan="12" style="text-align:center;">لا توجد بيانات ساعات مسجلة لهذا الفرع في الفترة المحددة</td></tr>`;
         }
       }
     });
     if (thead && tbody && tfoot) {
-      thead.innerHTML = `<tr><th>${colBranch}</th><th>${colInv}</th><th>${colQty}</th><th>${tTotalSalesLbl}</th><th>${tWithoutVat}</th><th>${tVat15}</th><th>${tCost}</th><th>${tNetProfit}</th><th>${colMargin}</th></tr>`;
+      thead.innerHTML = `<tr><th>${colBranch}</th><th>تارجت الشهر</th><th>محقق الشهر</th><th>نسبة التحقيق</th><th>${colInv}</th><th>${colQty}</th><th>${tTotalSalesLbl}</th><th>${tWithoutVat}</th><th>${tVat15}</th><th>${tCost}</th><th>${tNetProfit}</th><th>${colMargin}</th></tr>`;
       tbody.innerHTML = rowsHTML;
-      tfoot.innerHTML = `<tr><td>${colTotal}</td><td>${totalInvoices.toLocaleString('en-US')}</td><td>${totalQtySum.toLocaleString('en-US')}</td><td>${fmtNum(totalSales)}</td><td>${fmtNum(totalSalesExclTax)}</td><td>${fmtNum(totalTaxAmount)}</td><td>${fmtNum(totalCost)}</td><td>${fmtNum(totalProfit)}</td><td><span class="exec-margin-pill ${getMarginTierClass(totalProfitPercentage)}">${totalProfitPercentage.toFixed(1)}%</span></td></tr>`;
+      const footAchTier = getTargetTierClass(overallAchPct, totalMonthlyTarget > 0);
+      tfoot.innerHTML = `<tr><td>${colTotal}</td><td>${fmtNum(totalMonthlyTarget)}</td><td>${fmtNum(totalMonthActualSales)}</td><td><span class="ach-pill ${footAchTier}">${totalMonthlyTarget > 0 ? overallAchPct.toFixed(1) + '%' : '-'}</span></td><td>${totalInvoices.toLocaleString('en-US')}</td><td>${totalQtySum.toLocaleString('en-US')}</td><td>${fmtNum(totalSales)}</td><td>${fmtNum(totalSalesExclTax)}</td><td>${fmtNum(totalTaxAmount)}</td><td>${fmtNum(totalCost)}</td><td>${fmtNum(totalProfit)}</td><td><span class="exec-margin-pill ${getMarginTierClass(totalProfitPercentage)}">${totalProfitPercentage.toFixed(1)}%</span></td></tr>`;
     }
   }
   let filteredHourly = allInvoicesCache, filteredPrevHourly = previousPeriodInvoicesCache;
