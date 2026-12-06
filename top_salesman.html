@@ -704,7 +704,7 @@
         .report-content {
             background: var(--bg-card);
             color: var(--text-main);
-            width: 720px;
+            width: 820px;
             max-width: 98vw;
             max-height: 95vh;
             border-radius: 24px;
@@ -959,9 +959,10 @@
             background: linear-gradient(135deg, #64748b 0%, #1e293b 100%);
         }
 
+        /* ضمان ظهور الفواتير كاملة بدون قص داخل جدول التقرير والصورة */
         .table-responsive-box {
             width: 100%;
-            overflow-x: auto;
+            overflow-x: visible;
             border-radius: 16px;
             box-shadow: var(--shadow);
             border: 2px solid var(--border);
@@ -972,26 +973,34 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            font-size: 12px;
+            font-size: 11.5px;
             text-align: center;
-            white-space: nowrap;
+            table-layout: auto;
         }
 
         .report-table-pro th {
             background: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(37, 99, 235, 0.14));
             color: var(--accent);
-            padding: 12px 12px;
+            padding: 10px 8px;
             font-weight: 800;
-            font-size: 11px;
+            font-size: 10.5px;
             border-bottom: 2px solid var(--accent-border);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.35;
         }
 
         .report-table-pro td {
-            padding: 12px 12px;
+            padding: 10px 8px;
             font-weight: 700;
             color: var(--text-main);
             border-bottom: 1px solid var(--border);
             background: var(--bg-card);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.35;
         }
 
         .report-table-pro tbody tr:hover td {
@@ -1007,17 +1016,20 @@
             color: var(--accent);
             font-family: 'Courier New', Courier, monospace;
             font-weight: 800;
-            padding: 4px 10px;
+            padding: 4px 8px;
             border-radius: 8px;
             border: 1px solid var(--accent-border);
             display: inline-block;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-all;
         }
 
         .bonus-amount-cell {
             color: #047857;
             font-weight: 900;
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .share-actions-bar {
@@ -1059,6 +1071,15 @@
 
         .btn-download {
             background: linear-gradient(135deg, #475569 0%, #1e293b 100%);
+        }
+
+        .share-status-toast {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #047857;
+            min-height: 18px;
         }
     </style>
 
@@ -1211,7 +1232,7 @@
                     <span id="dateRangeText">الفترة الحالية</span>
                 </div>
 
-                <div class="table-responsive-box">
+                <div class="table-responsive-box" id="high3TableBox">
                     <table class="report-table-pro">
                         <thead>
                             <tr>
@@ -1244,6 +1265,7 @@
                 <i class="fa-solid fa-download" style="font-size: 16px;"></i> تحميل كصورة
             </button>
         </div>
+        <div class="share-status-toast" id="shareStatusToast"></div>
     </div>
 </div>
 
@@ -1265,6 +1287,7 @@
     let viewDate = new Date();
     let cachedInvoices = [];
     let latestSortedSalesmen = [];
+    let latestHigh3Rows = [];
     let activeCardTab = {};
     let sellerGroupsCache = {};
     let salesmanNameMap = {};
@@ -1723,7 +1746,6 @@
         const EXCLUDED_SALESMEN = ['administrator', 'guest', 'apiuser@almousatrading.com', 'none', 'غير محدد', 'n/a', ''];
 
         try {
-            // إرسال التواريخ بصيغة URLSearchParams عبر POST (متوافق كلياً مع Frappe لتجنب 417 و 500)
             const formData = new URLSearchParams();
             formData.append('from_date', currentQueryFrom);
             formData.append('to_date', queryToDate);
@@ -1769,7 +1791,6 @@
                 }
             });
 
-            // التأكد من الفواتير التي ليس لها بنود
             Object.values(invoiceMapGrouped).forEach(inv => {
                 if (!inv.items.length) {
                     inv.items.push({
@@ -1795,26 +1816,25 @@
                 let sellerItemBreakdown = {};
                 let totalItemsAmountInInv = 0;
 
-               items.forEach(item => {
-                let seller = extractSellerName(item, inv).trim();
-                
-                // إذا كان البائع ضمن القائمة المستبعدة أو فارغاً، يتم تخطيه تماماً ولا يظهر في القائمة
-                if (EXCLUDED_SALESMEN.includes(seller.toLowerCase()) || seller === "غير محدد" || seller === "Staff") {
-                    return; // تخطي هذه البنود وعدم إضافتها لـ "غير محدد"
-                }
+                items.forEach(item => {
+                    let seller = extractSellerName(item, inv).trim();
 
-                const itemAmount = parseFloat(item.amount || item.net_amount || 0) || 0;
-                const itemQty = parseFloat(item.qty || 0) || 0;
+                    if (EXCLUDED_SALESMEN.includes(seller.toLowerCase()) || seller === "غير محدد" || seller === "Staff") {
+                        return;
+                    }
 
-                totalItemsAmountInInv += itemAmount;
+                    const itemAmount = parseFloat(item.amount || item.net_amount || 0) || 0;
+                    const itemQty = parseFloat(item.qty || 0) || 0;
 
-                if (!sellerItemBreakdown[seller]) {
-                    sellerItemBreakdown[seller] = { amount: 0, qty: 0, items: [] };
-                }
-                sellerItemBreakdown[seller].amount += itemAmount;
-                sellerItemBreakdown[seller].qty += itemQty;
-                sellerItemBreakdown[seller].items.push(item);
-            });
+                    totalItemsAmountInInv += itemAmount;
+
+                    if (!sellerItemBreakdown[seller]) {
+                        sellerItemBreakdown[seller] = { amount: 0, qty: 0, items: [] };
+                    }
+                    sellerItemBreakdown[seller].amount += itemAmount;
+                    sellerItemBreakdown[seller].qty += itemQty;
+                    sellerItemBreakdown[seller].items.push(item);
+                });
 
                 Object.keys(sellerItemBreakdown).forEach(seller => {
                     if (seller === "غير محدد" && Object.keys(sellerItemBreakdown).length > 1) return;
@@ -1869,38 +1889,13 @@
         renderSalesmenCards();
     }
 
-    async function openHigh3Report() {
-        const modal = document.getElementById('high3Modal');
-        modal.classList.add('open');
-        let queryToDate = currentQueryTo || currentQueryFrom;
-        document.getElementById('dateRangeText').textContent = `${currentQueryFrom} TO ${queryToDate}`;
-
-        if (!cachedInvoices || cachedInvoices.length === 0) {
-            await loadTopSalesmen();
-        }
-        renderHigh3Table();
-    }
-
-    function closeHigh3Modal() {
-        document.getElementById('high3Modal').classList.remove('open');
-    }
-
-    function renderHigh3Table() {
-        const tbody = document.getElementById('high3TableBody');
-        tbody.innerHTML = '';
-
+    function computeHigh3Records() {
         const filteredInvoices = cachedInvoices.filter(inv => parseFloat(inv.grand_total || 0) > 1000);
         const sortedInvoices = filteredInvoices.sort((a, b) => parseFloat(b.grand_total || 0) - parseFloat(a.grand_total || 0));
         const top3 = sortedInvoices.slice(0, 3);
-
-        if (!top3 || top3.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="padding: 25px; color: var(--text-muted);">لا توجد فواتير بقيمة أكبر من 1000 ريال في هذه الفترة</td></tr>`;
-            return;
-        }
-
         const bonusRates = [0.025, 0.015, 0.01];
 
-        top3.forEach((inv, idx) => {
+        return top3.map((inv, idx) => {
             const docNum = inv.custom_reference_doc_no || inv.name;
             const dateStr = inv.posting_date || '-';
             const branchName = inv.set_warehouse || '-';
@@ -1912,37 +1907,340 @@
             const bonusRate = bonusRates[idx] || 0.01;
             const bonusAmount = grandTotal * bonusRate;
 
+            return {
+                rank: idx + 1,
+                docNum,
+                dateStr,
+                branchName,
+                sellerId,
+                associateName,
+                grandTotal,
+                bonusRate,
+                bonusAmount
+            };
+        });
+    }
+
+    function buildHigh3SummaryText() {
+        return [
+            "Huge congrats to our Top 3 from last week! 🏆🔥",
+            "",
+            "You guys absolutely crushed it. Now, let’s carry that same momentum into this week—the board is reset and the top spots are up for grabs."
+        ].join("\n");
+    }
+
+    function setShareStatus(msg, isError = false) {
+        const el = document.getElementById('shareStatusToast');
+        if (!el) return;
+        el.style.color = isError ? '#dc2626' : '#047857';
+        el.textContent = msg || '';
+    }
+
+    async function openHigh3Report() {
+        const modal = document.getElementById('high3Modal');
+        modal.classList.add('open');
+        setShareStatus('');
+        let queryToDate = currentQueryTo || currentQueryFrom;
+        document.getElementById('dateRangeText').textContent = `${currentQueryFrom} TO ${queryToDate}`;
+
+        if (!cachedInvoices || cachedInvoices.length === 0) {
+            await loadTopSalesmen();
+        }
+        renderHigh3Table();
+    }
+
+    function closeHigh3Modal() {
+        document.getElementById('high3Modal').classList.remove('open');
+        setShareStatus('');
+    }
+
+    function renderHigh3Table() {
+        const tbody = document.getElementById('high3TableBody');
+        tbody.innerHTML = '';
+
+        latestHigh3Rows = computeHigh3Records();
+
+        if (!latestHigh3Rows || latestHigh3Rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="padding: 25px; color: var(--text-muted);">لا توجد فواتير بقيمة أكبر من 1000 ريال في هذه الفترة</td></tr>`;
+            return;
+        }
+
+        latestHigh3Rows.forEach(row => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><span class="zatca-ref-pill">${escapeHtml(docNum)}</span></td>
-                <td>${escapeHtml(dateStr)}</td>
-                <td>${escapeHtml(branchName)}</td>
-                <td style="font-weight: 800; color: #0284c7;">${escapeHtml(sellerId)}</td>
-                <td style="font-weight: 800; color: var(--text-main);">${escapeHtml(associateName)}</td>
-                <td style="font-weight: 800; color: #1d4ed8;">${fmtNum(grandTotal)}</td>
-                <td>${(bonusRate * 100).toFixed(2)}%</td>
-                <td class="bonus-amount-cell">${fmtNum(bonusAmount)} <small style="font-size: 10px;">ر.س</small></td>
+                <td><span class="zatca-ref-pill">${escapeHtml(row.docNum)}</span></td>
+                <td>${escapeHtml(row.dateStr)}</td>
+                <td>${escapeHtml(row.branchName)}</td>
+                <td style="font-weight: 800; color: #0284c7;">${escapeHtml(row.sellerId)}</td>
+                <td style="font-weight: 800; color: var(--text-main);">${escapeHtml(row.associateName)}</td>
+                <td style="font-weight: 800; color: #1d4ed8;">${fmtNum(row.grandTotal)}</td>
+                <td>${(row.bonusRate * 100).toFixed(2)}%</td>
+                <td class="bonus-amount-cell">${fmtNum(row.bonusAmount)} <small style="font-size: 10px;">ر.س</small></td>
             `;
             tbody.appendChild(tr);
         });
     }
 
-    async function shareToWhatsApp() {
-        const shareText = "Huge congrats to our Top 3 from last week! 🏆🔥\n\nYou guys absolutely crushed it.";
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
-    }
-
-    function shareToEmail() {
-        const subject = encodeURIComponent("Huge congrats to our Top 3! 🏆🔥");
-        const body = encodeURIComponent("Huge congrats to our Top 3 from last week! 🏆🔥");
-        window.location.href = `mailto:?subject=${subject}&body=${body}`;
-    }
-
-    function downloadReportImage() {
+    // التقاط صورة البوستر الأولى لوحدها كما هي بدون أي تعديل أو قص
+    async function capturePosterOnlyCanvas() {
+        const posterEl = document.getElementById('posterSection');
         const printableArea = document.getElementById('reportPrintableArea');
-        html2canvas(printableArea, { scale: 2, backgroundColor: '#f8fafc' }).then(canvas => {
-            const link = document.createElement('a'); link.download = 'High3_Sales_Report.png'; link.href = canvas.toDataURL('image/png'); link.click();
+        const topBar = document.getElementById('modalTopBar');
+        const shareBar = document.getElementById('shareActionsBar');
+        const statusToast = document.getElementById('shareStatusToast');
+
+        const prevAreaMaxH = printableArea.style.maxHeight;
+        const prevAreaOverflow = printableArea.style.overflow;
+
+        if (topBar) topBar.style.display = 'none';
+        if (shareBar) shareBar.style.display = 'none';
+        if (statusToast) statusToast.style.display = 'none';
+
+        printableArea.style.maxHeight = 'none';
+        printableArea.style.overflow = 'visible';
+
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        try {
+            return await html2canvas(posterEl, {
+                scale: 2.5,
+                backgroundColor: null,
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                logging: false
+            });
+        } finally {
+            if (topBar) topBar.style.display = '';
+            if (shareBar) shareBar.style.display = '';
+            if (statusToast) statusToast.style.display = '';
+            printableArea.style.maxHeight = prevAreaMaxH;
+            printableArea.style.overflow = prevAreaOverflow;
+        }
+    }
+
+    // التقاط صورة جدول نتيجة التقرير بالكامل بدون قص (مطابقة للصورة الثانية في واتساب)
+    async function captureInvoiceTableCanvas() {
+        const tableSection = document.getElementById('tableSection');
+        const printableArea = document.getElementById('reportPrintableArea');
+        const reportContent = document.querySelector('.report-content');
+        const posterEl = document.getElementById('posterSection');
+        const tableBox = document.getElementById('high3TableBox');
+        const tableEl = tableBox ? tableBox.querySelector('table') : null;
+        const topBar = document.getElementById('modalTopBar');
+        const shareBar = document.getElementById('shareActionsBar');
+        const statusToast = document.getElementById('shareStatusToast');
+
+        const prevAreaMaxH = printableArea.style.maxHeight;
+        const prevAreaOverflow = printableArea.style.overflow;
+        const prevPosterDisplay = posterEl ? posterEl.style.display : '';
+        const prevContentWidth = reportContent ? reportContent.style.width : '';
+        const prevContentMaxW = reportContent ? reportContent.style.maxWidth : '';
+        const prevBoxOverflow = tableBox ? tableBox.style.overflowX : '';
+        const prevTableWidth = tableEl ? tableEl.style.width : '';
+
+        if (topBar) topBar.style.display = 'none';
+        if (shareBar) shareBar.style.display = 'none';
+        if (statusToast) statusToast.style.display = 'none';
+        if (posterEl) posterEl.style.display = 'none';
+
+        printableArea.style.maxHeight = 'none';
+        printableArea.style.overflow = 'visible';
+
+        const neededWidth = Math.max(
+            tableSection ? tableSection.scrollWidth : 0,
+            tableEl ? tableEl.scrollWidth + 48 : 0,
+            780
+        );
+        if (reportContent) {
+            reportContent.style.width = `${neededWidth}px`;
+            reportContent.style.maxWidth = 'none';
+        }
+        if (tableBox) {
+            tableBox.style.overflowX = 'visible';
+        }
+        if (tableEl) {
+            tableEl.style.width = '100%';
+        }
+
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        try {
+            return await html2canvas(tableSection, {
+                scale: 2.5,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                windowWidth: Math.max(document.documentElement.scrollWidth, neededWidth + 40),
+                windowHeight: Math.max(document.documentElement.scrollHeight, tableSection.scrollHeight + 100),
+                logging: false
+            });
+        } finally {
+            if (topBar) topBar.style.display = '';
+            if (shareBar) shareBar.style.display = '';
+            if (statusToast) statusToast.style.display = '';
+            if (posterEl) posterEl.style.display = prevPosterDisplay;
+            printableArea.style.maxHeight = prevAreaMaxH;
+            printableArea.style.overflow = prevAreaOverflow;
+            if (reportContent) {
+                reportContent.style.width = prevContentWidth;
+                reportContent.style.maxWidth = prevContentMaxW;
+            }
+            if (tableBox) {
+                tableBox.style.overflowX = prevBoxOverflow;
+            }
+            if (tableEl) {
+                tableEl.style.width = prevTableWidth;
+            }
+        }
+    }
+
+    function canvasToPngFile(canvas, fileName) {
+        return new Promise((resolve, reject) => {
+            canvas.toBlob(blob => {
+                if (!blob) {
+                    reject(new Error('Failed to create image blob'));
+                    return;
+                }
+                resolve(new File([blob], fileName, { type: 'image/png' }));
+            }, 'image/png');
         });
+    }
+
+    function triggerImageDownload(dataUrl, fileName) {
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // إرسال الصورتين معاً في نفس الوقت مرة واحدة (الصورة الأولى + صورة التقرير كاملة) ومعهما نص الرسالة
+    async function shareToWhatsApp() {
+        if (!latestHigh3Rows.length) {
+            renderHigh3Table();
+        }
+        setShareStatus('⏳ جاري تجهيز الصورتين معاً ونص الرسالة للإرسال مرة واحدة...');
+
+        const dateTag = currentQueryFrom || 'report';
+        const posterFileName = `High3_Poster_${dateTag}.png`;
+        const tableFileName = `High3_Invoices_Result_${dateTag}.png`;
+        const summaryText = buildHigh3SummaryText();
+
+        try {
+            const posterCanvas = await capturePosterOnlyCanvas();
+            const tableCanvas = await captureInvoiceTableCanvas();
+
+            const posterDataUrl = posterCanvas.toDataURL('image/png');
+            const tableDataUrl = tableCanvas.toDataURL('image/png');
+
+            const posterFile = await canvasToPngFile(posterCanvas, posterFileName);
+            const tableFile = await canvasToPngFile(tableCanvas, tableFileName);
+            const bothFiles = [posterFile, tableFile];
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(summaryText);
+                } catch (_) {}
+            }
+
+            if (navigator.canShare && navigator.canShare({ files: bothFiles, text: summaryText })) {
+                await navigator.share({
+                    files: bothFiles,
+                    text: summaryText
+                });
+                setShareStatus('✅ تم إرسال الصورتين مع نص الرسالة مرة واحدة.');
+            } else if (navigator.canShare && navigator.canShare({ files: bothFiles })) {
+                await navigator.share({
+                    files: bothFiles
+                });
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`, '_blank');
+                setShareStatus('✅ تم إرسال الصورتين معاً وفتح نص الرسالة.');
+            } else {
+                triggerImageDownload(posterDataUrl, posterFileName);
+                setTimeout(() => {
+                    triggerImageDownload(tableDataUrl, tableFileName);
+                }, 250);
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`, '_blank');
+                setShareStatus('✅ تم تجهيز الصورتين وفتح واتساب بنص الرسالة.');
+            }
+        } catch (err) {
+            console.warn('WhatsApp combined share fallback:', err);
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`, '_blank');
+            setShareStatus('تم فتح واتساب بنص الرسالة.', true);
+        }
+    }
+
+    async function shareToEmail() {
+        if (!latestHigh3Rows.length) {
+            renderHigh3Table();
+        }
+        setShareStatus('⏳ جاري تجهيز الصورة الأولى وصورة الفواتير ونص الرسالة...');
+
+        const dateTag = currentQueryFrom || 'report';
+        const posterFileName = `High3_Poster_${dateTag}.png`;
+        const tableFileName = `High3_Invoices_Result_${dateTag}.png`;
+        const subject = encodeURIComponent("Huge congrats to our Top 3! 🏆🔥");
+        const body = encodeURIComponent(buildHigh3SummaryText());
+
+        try {
+            const posterCanvas = await capturePosterOnlyCanvas();
+            const tableCanvas = await captureInvoiceTableCanvas();
+
+            const posterDataUrl = posterCanvas.toDataURL('image/png');
+            const tableDataUrl = tableCanvas.toDataURL('image/png');
+
+            const posterFile = await canvasToPngFile(posterCanvas, posterFileName);
+            const tableFile = await canvasToPngFile(tableCanvas, tableFileName);
+
+            const bothFiles = [posterFile, tableFile];
+            if (navigator.canShare && navigator.canShare({ files: bothFiles, text: buildHigh3SummaryText() })) {
+                await navigator.share({
+                    files: bothFiles,
+                    text: buildHigh3SummaryText()
+                });
+                setShareStatus('✅ تم إرسال الصورتين مع نص الرسالة مرة واحدة.');
+            } else if (navigator.canShare && navigator.canShare({ files: bothFiles })) {
+                await navigator.share({
+                    files: bothFiles
+                });
+                window.location.href = `mailto:?subject=${subject}&body=${body}`;
+                setShareStatus('✅ تم إرسال الصورتين وفتح البريد بنص الرسالة.');
+            } else {
+                triggerImageDownload(posterDataUrl, posterFileName);
+                setTimeout(() => {
+                    triggerImageDownload(tableDataUrl, tableFileName);
+                }, 250);
+                window.location.href = `mailto:?subject=${subject}&body=${body}`;
+                setShareStatus('✅ تم تجهيز الصورتين وفتح البريد بنص الرسالة.');
+            }
+        } catch (err) {
+            console.warn('Email share fallback:', err);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+    }
+
+    async function downloadReportImage() {
+        if (!latestHigh3Rows.length) {
+            renderHigh3Table();
+        }
+        setShareStatus('⏳ جاري تحميل الصورة الأولى لوحدها ثم صورة الفواتير كاملة بدون قص...');
+        try {
+            const dateTag = currentQueryFrom || 'report';
+            const posterCanvas = await capturePosterOnlyCanvas();
+            const tableCanvas = await captureInvoiceTableCanvas();
+
+            triggerImageDownload(posterCanvas.toDataURL('image/png'), `High3_Poster_${dateTag}.png`);
+            setTimeout(() => {
+                triggerImageDownload(tableCanvas.toDataURL('image/png'), `High3_Invoices_Result_${dateTag}.png`);
+                setShareStatus('✅ تم تحميل الصورة الأولى لوحدها وصورة الفواتير كاملة بدون قص.');
+            }, 500);
+        } catch (err) {
+            console.error('Download report image error:', err);
+            setShareStatus('تعذر تحميل الصور.', true);
+        }
     }
 </script>
 </body>
