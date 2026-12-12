@@ -3418,6 +3418,82 @@
         setTimeout(() => { document.title = prevTitle; }, 1000);
     }
 
+    async function renderFullUnclippedMatrixCanvas(wrapper) {
+        const host = document.createElement('div');
+        host.style.position = 'fixed';
+        host.style.left = '-20000px';
+        host.style.top = '0';
+        host.style.zIndex = '-1';
+        host.style.background = '#ffffff';
+        host.style.overflow = 'visible';
+
+        const clone = wrapper.cloneNode(true);
+        clone.style.overflow = 'visible';
+        clone.style.maxWidth = 'none';
+        clone.style.width = 'max-content';
+        clone.style.minWidth = '1280px';
+        clone.style.background = '#ffffff';
+        clone.style.padding = '16px';
+
+        const execHdr = clone.querySelector('.print-exec-header');
+        if (execHdr) execHdr.style.display = 'flex';
+
+        const table = clone.querySelector('table.pdf-exact-table');
+        if (table) {
+            table.style.width = 'max-content';
+            table.style.minWidth = '1240px';
+            table.style.tableLayout = 'auto';
+            table.querySelectorAll('th, td').forEach((cell) => {
+                cell.style.position = 'static';
+                cell.style.left = 'auto';
+                cell.style.boxShadow = 'none';
+                cell.style.overflow = 'visible';
+                cell.style.textOverflow = 'clip';
+                cell.style.whiteSpace = 'nowrap';
+                cell.style.padding = '5px 8px';
+                cell.style.fontSize = '12px';
+            });
+            table.querySelectorAll('.pdf-group-col').forEach((gCell) => {
+                gCell.style.width = 'auto';
+                gCell.style.minWidth = '170px';
+                gCell.style.maxWidth = 'none';
+                gCell.style.textAlign = 'left';
+            });
+            table.querySelectorAll('.pdf-total-col').forEach((tCell) => {
+                tCell.style.width = 'auto';
+                tCell.style.minWidth = '85px';
+            });
+        }
+
+        host.appendChild(clone);
+        document.body.appendChild(host);
+
+        // Ensure full horizontal width is measured after layout
+        const fullWidth = Math.max(clone.scrollWidth, clone.offsetWidth, 1280);
+        clone.style.width = `${fullWidth}px`;
+        if (table) {
+            table.style.minWidth = `${fullWidth - 32}px`;
+        }
+
+        try {
+            return await window.html2canvas(clone, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                width: clone.scrollWidth,
+                height: clone.scrollHeight,
+                windowWidth: clone.scrollWidth + 40,
+                windowHeight: clone.scrollHeight + 40,
+                scrollX: 0,
+                scrollY: 0
+            });
+        } finally {
+            if (host.parentNode) {
+                host.parentNode.removeChild(host);
+            }
+        }
+    }
+
     async function shareMatrixReportViaWhatsApp() {
         const btn = document.getElementById('btnShareMatrixWhatsapp');
         const wrapper = document.getElementById('pdfExactMatrixContainer');
@@ -3427,36 +3503,49 @@
         if (btn) btn.disabled = true;
 
         try {
-            // Try generating PDF file and sharing directly via Web Share API (works natively on mobile & modern browsers)
-            if (wrapper && window.html2canvas && window.jspdf && navigator.canShare) {
-                const clone = wrapper.cloneNode(true);
-                const execHdr = clone.querySelector('.print-exec-header');
-                if (execHdr) execHdr.style.display = 'flex';
-                clone.style.position = 'fixed';
-                clone.style.left = '-9999px';
-                clone.style.top = '0';
-                clone.style.width = '1120px';
-                clone.style.background = '#ffffff';
-                clone.style.padding = '16px';
-                document.body.appendChild(clone);
-
-                const canvas = await window.html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
-                document.body.removeChild(clone);
-
+            if (wrapper && window.html2canvas && window.jspdf) {
+                const canvas = await renderFullUnclippedMatrixCanvas(wrapper);
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-                const pageW = pdf.internal.pageSize.getWidth() - 10;
-                const pageH = pdf.internal.pageSize.getHeight() - 10;
-                const imgProps = pdf.getImageProperties(canvas.toDataURL('image/png'));
-                const ratio = Math.min(pageW / imgProps.width, pageH / imgProps.height);
-                const renderW = imgProps.width * ratio;
-                const renderH = imgProps.height * ratio;
-                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 5, 5, renderW, renderH);
+                const margin = 5;
+                const pageW = pdf.internal.pageSize.getWidth() - (margin * 2);
+                const pageH = pdf.internal.pageSize.getHeight() - (margin * 2);
+
+                const imgW = canvas.width;
+                const imgH = canvas.height;
+                // Fit 100% of horizontal columns cleanly across pageW; paginate vertically if needed
+                const scaleToWidth = pageW / imgW;
+                const scaledTotalH = imgH * scaleToWidth;
+
+                if (scaledTotalH <= pageH) {
+                    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', margin, margin, pageW, scaledTotalH);
+                } else {
+                    const sliceSrcH = Math.floor(pageH / scaleToWidth);
+                    let srcY = 0;
+                    let pageIndex = 0;
+                    while (srcY < imgH) {
+                        const currentSliceH = Math.min(sliceSrcH, imgH - srcY);
+                        const sliceCanvas = document.createElement('canvas');
+                        sliceCanvas.width = imgW;
+                        sliceCanvas.height = currentSliceH;
+                        const sCtx = sliceCanvas.getContext('2d');
+                        sCtx.fillStyle = '#ffffff';
+                        sCtx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                        sCtx.drawImage(canvas, 0, srcY, imgW, currentSliceH, 0, 0, imgW, currentSliceH);
+
+                        if (pageIndex > 0) pdf.addPage('a4', 'landscape');
+                        const sliceRenderH = currentSliceH * scaleToWidth;
+                        pdf.addImage(sliceCanvas.toDataURL('image/png'), 'PNG', margin, margin, pageW, sliceRenderH);
+
+                        srcY += currentSliceH;
+                        pageIndex += 1;
+                    }
+                }
 
                 const pdfBlob = pdf.output('blob');
                 const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
-                if (navigator.canShare({ files: [pdfFile] })) {
+                if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
                     await navigator.share({
                         files: [pdfFile],
                         title: fileName,
@@ -3465,6 +3554,16 @@
                     if (btn) btn.disabled = false;
                     return;
                 }
+
+                // Fallback download on desktop/browsers where file sharing is unsupported
+                const dlUrl = URL.createObjectURL(pdfBlob);
+                const link = document.createElement('a');
+                link.href = dlUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
             }
         } catch (err) {
             if (err && err.name === 'AbortError') {
