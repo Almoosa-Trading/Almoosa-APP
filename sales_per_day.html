@@ -24,6 +24,10 @@
   --border: #e2e8f0;
   --radius: 14px;
   --shadow: 0 4px 14px rgba(15,23,42,0.05);
+  --green-profit: #059669;
+  --green-profit-bright: #34d399;
+  --red-cost: #dc2626;
+  --red-cost-bright: #f87171;
 }
 [data-theme="dark"] {
   --bg-body: #0b1120;
@@ -119,43 +123,23 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   transition: margin-inline-start 0.25s ease;
 }
 
-/* سلوك الشاشات الكبيرة (الكمبيوتر: 992px فأعلى) */
 @media (min-width: 992px) {
-  .app-layout.sidebar-collapsed .sidebar {
-    transform: translateX(100%);
-  }
-  html[dir="ltr"] .app-layout.sidebar-collapsed .sidebar {
-    transform: translateX(-100%);
-  }
+  .app-layout.sidebar-collapsed .sidebar { transform: translateX(100%); }
+  html[dir="ltr"] .app-layout.sidebar-collapsed .sidebar { transform: translateX(-100%); }
   .app-layout.sidebar-collapsed .app-topbar,
   .app-layout.sidebar-collapsed .app-main-content {
     inset-inline-start: 0;
     margin-inline-start: 0;
   }
-  .sidebar-backdrop {
-    display: none !important;
-  }
+  .sidebar-backdrop { display: none !important; }
 }
 
-/* سلوك الموبايل والتابلت (أقل من 992px) */
 @media (max-width: 991.98px) {
-  .sidebar {
-    transform: translateX(100%);
-  }
-  html[dir="ltr"] .sidebar {
-    transform: translateX(-100%);
-  }
-  .sidebar.mobile-open {
-    transform: translateX(0) !important;
-  }
-  .app-topbar {
-    inset-inline-start: 0 !important;
-    padding-inline: 12px;
-  }
-  .app-main-content {
-    margin-inline-start: 0 !important;
-    padding: 14px;
-  }
+  .sidebar { transform: translateX(100%); }
+  html[dir="ltr"] .sidebar { transform: translateX(-100%); }
+  .sidebar.mobile-open { transform: translateX(0) !important; }
+  .app-topbar { inset-inline-start: 0 !important; padding-inline: 12px; }
+  .app-main-content { margin-inline-start: 0 !important; padding: 14px; }
 }
 .mobile-container { width: 100%; max-width: 1350px; margin: 0 auto; }
 .view-hidden { display: none !important; }
@@ -196,6 +180,47 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
+/* شريط توضيح اليوم والبيانات المبنية عليه */
+.data-basis-banner {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.data-basis-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #e2e8f0;
+}
+.data-basis-pill {
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #bfdbfe;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.data-basis-day-tag {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
 .hero-controls-grid {
   display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%;
 }
@@ -228,8 +253,16 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .hero-sub-stat-box { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, 0.15); }
 .hero-sub-stat-box label { font-size: 11px; color: #cbd5e1; display: block; margin-bottom: 4px; font-weight: 700; }
 .hero-sub-stat-box span { font-size: 13px; font-weight: 800; color: #ffffff; }
-.hero-sub-stat-box.profit-box { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.35); }
-.hero-sub-stat-box.profit-box span { color: #34d399; }
+
+/* التكلفة باللون الأحمر */
+.hero-sub-stat-box.cost-box { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.4); }
+.hero-sub-stat-box.cost-box label { color: #fecaca; }
+.hero-sub-stat-box.cost-box span { color: var(--red-cost-bright); }
+
+/* الربح باللون الأخضر */
+.hero-sub-stat-box.profit-box { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.4); }
+.hero-sub-stat-box.profit-box label { color: #a7f3d0; }
+.hero-sub-stat-box.profit-box span { color: var(--green-profit-bright); }
 
 /* Chart Section (Below Hero Card) */
 .chart-section-card {
@@ -261,14 +294,23 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .mini-square { background: var(--bg-body); padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--border); text-align: center; }
 .mini-square .s-lbl { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 700; }
 .mini-square .s-val { font-size: 11.5px; font-weight: 800; color: var(--text-main); }
-.mini-square.disc-sq { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.25); }
-.mini-square.disc-sq .s-lbl, .mini-square.disc-sq .s-val { color: #dc2626; }
+
+/* مربع التكلفة باللون الأحمر */
+.mini-square.cost-sq { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); }
+.mini-square.cost-sq .s-lbl, .mini-square.cost-sq .s-val { color: var(--red-cost); }
+[data-theme="dark"] .mini-square.cost-sq .s-lbl, [data-theme="dark"] .mini-square.cost-sq .s-val { color: var(--red-cost-bright); }
+
+.mini-square.disc-sq { background: rgba(239, 68, 68, 0.06); border-color: rgba(239, 68, 68, 0.2); }
+.mini-square.disc-sq .s-lbl, .mini-square.disc-sq .s-val { color: #e11d48; }
 .mini-square.vat-sq { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.25); }
 .mini-square.vat-sq .s-lbl, .mini-square.vat-sq .s-val { color: #d97706; }
 
-.day-profit-bar { background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.25); padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
-.day-profit-bar .p-title { font-size: 12px; font-weight: 800; color: #10b981; display: flex; align-items: center; gap: 6px; }
-.day-profit-bar .p-num { font-size: 13.5px; font-weight: 800; color: #10b981; }
+/* شريط الربح باللون الأخضر */
+.day-profit-bar { background: rgba(16, 185, 129, 0.12); border: 1.5px solid rgba(16, 185, 129, 0.35); padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+.day-profit-bar .p-title { font-size: 12px; font-weight: 800; color: var(--green-profit); display: flex; align-items: center; gap: 6px; }
+.day-profit-bar .p-num { font-size: 13.5px; font-weight: 900; color: var(--green-profit); }
+[data-theme="dark"] .day-profit-bar .p-title,
+[data-theme="dark"] .day-profit-bar .p-num { color: var(--green-profit-bright); }
 
 .day-branches-trigger { background: var(--bg-body); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 11.5px; font-weight: 800; color: var(--blue-accent); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
 .day-branches-panel { display: none; margin-top: 4px; padding-top: 12px; border-top: 2px solid var(--border); flex-direction: column; gap: 8px; }
@@ -281,8 +323,14 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .b-metric { background: var(--bg-card); padding: 6px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
 .b-metric span { display: block; font-size: 9.5px; color: var(--text-muted); font-weight: 700; margin-bottom: 2px; }
 .b-metric strong { font-size: 11px; font-weight: 800; color: var(--text-main); }
-.b-metric.b-profit { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); }
-.b-metric.b-profit span, .b-metric.b-profit strong { color: #047857; }
+
+.b-metric.b-cost { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.28); }
+.b-metric.b-cost span, .b-metric.b-cost strong { color: var(--red-cost); }
+[data-theme="dark"] .b-metric.b-cost span, [data-theme="dark"] .b-metric.b-cost strong { color: var(--red-cost-bright); }
+
+.b-metric.b-profit { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+.b-metric.b-profit span, .b-metric.b-profit strong { color: var(--green-profit); }
+[data-theme="dark"] .b-metric.b-profit span, [data-theme="dark"] .b-metric.b-profit strong { color: var(--green-profit-bright); }
 
 /* Table View */
 .table-view-card { background: var(--bg-card); border-radius: 16px; border: 2px solid var(--border); box-shadow: var(--shadow); overflow-x: auto; margin-bottom: 30px; }
@@ -290,6 +338,26 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .daily-grid-table th, .daily-grid-table td { border-bottom: 1px solid var(--border); padding: 12px 10px; font-weight: 700; white-space: nowrap; color: var(--text-main); }
 .daily-grid-table th { background: var(--navy-sidebar); color: white; font-weight: 800; }
 .branch-sub-row td { background: rgba(2, 132, 199, 0.04) !important; font-size: 11px !important; padding: 8px 10px !important; }
+
+.td-cost-red { color: var(--red-cost) !important; font-weight: 800 !important; }
+[data-theme="dark"] .td-cost-red { color: var(--red-cost-bright) !important; }
+
+.td-profit-green { color: var(--green-profit) !important; font-weight: 900 !important; }
+[data-theme="dark"] .td-profit-green { color: var(--green-profit-bright) !important; }
+
+.tbl-pill-margin {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--green-profit);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+[data-theme="dark"] .tbl-pill-margin {
+  color: var(--green-profit-bright);
+  background: rgba(16, 185, 129, 0.18);
+}
 
 .status-msg { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
 
@@ -417,9 +485,20 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
             <div class="chip" data-preset="today" onclick="setPreset('today', this)" data-i18n="chip_today">اليوم</div>
             <div class="chip" data-preset="yesterday" onclick="setPreset('yesterday', this)" data-i18n="chip_yesterday">أمس</div>
             <div class="chip" data-preset="week" onclick="setPreset('week', this)" data-i18n="chip_week">هذا الأسبوع</div>
-            <div class="chip" data-preset="month" onclick="setPreset('month', this)" data-i18n="chip_month">هذا الشهر</div>
+            <div class="chip active" data-preset="month" onclick="setPreset('month', this)" data-i18n="chip_month">هذا الشهر</div>
             <div class="chip" data-preset="year" onclick="setPreset('year', this)" data-i18n="chip_year">هذه السنة</div>
             <div class="chip" data-preset="custom" onclick="toggleCalendar()" data-i18n="chip_custom">📅 مخصص</div>
+          </div>
+
+          <!-- شريط توضيح اليوم والتاريخ والفرع الذي تعرض البيانات بناءً عليه -->
+          <div class="data-basis-banner" id="dataBasisBanner">
+            <div class="data-basis-main">
+              <i class="fa-solid fa-circle-info" style="color:#60a5fa;"></i>
+              <span id="basisLabelText">البيانات معروضة بناءً على:</span>
+              <span class="data-basis-pill" id="basisPeriodPill">هذا الشهر</span>
+              <span class="data-basis-day-tag" id="basisDayRangeText">جاري التحديد...</span>
+            </div>
+            <div id="basisBranchText" style="color:#cbd5e1; font-size:11.5px;">الفرع: جميع الفروع</div>
           </div>
 
           <div class="hero-controls-grid">
@@ -443,12 +522,12 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
         <div class="hero-grid-stats">
           <div class="hero-sub-stat-box"><label data-i18n="sum_after_disc">مبيعات بعد الخصم (شامل الضريبة):</label><span id="sumSalesAfterDiscount">0.00 SAR</span></div>
           <div class="hero-sub-stat-box"><label data-i18n="sum_net_sales">صافي المبيعات (بدون الضريبة):</label><span id="sumNetSales">0.00 SAR</span></div>
-          <div class="hero-sub-stat-box"><label data-i18n="sum_cost">إجمالي التكلفة:</label><span id="sumTotalCost">0.00 SAR</span></div>
-          <div class="hero-sub-stat-box profit-box"><label data-i18n="sum_profit">إجمالي الربح (هامش الربح):</label><span id="sumGrossProfit">0.00 SAR (0%)</span></div>
+          <div class="hero-sub-stat-box cost-box"><label data-i18n="sum_cost">إجمالي التكلفة:</label><span id="sumTotalCost">0.00 SAR</span></div>
+          <div class="hero-sub-stat-box profit-box"><label data-i18n="sum_profit">إجمالي الربح (هامش الربح):</label><span id="sumGrossProfit">0.00 SAR (0.0%)</span></div>
         </div>
       </div>
 
-      <!-- الرسم البياني الاحترافي (Chart) يعرض أداء الشهر السابق حتى اليوم تلقائياً عند اختيار اليوم أو أمس أو الفترات القصيرة -->
+      <!-- الرسم البياني الاحترافي -->
       <div class="chart-section-card">
         <div class="section-header" data-i18n="chart_title" style="margin-bottom: 16px;">
           <i class="fa-solid fa-chart-line" style="color: var(--blue-accent);"></i> تحليل مبيعات الفترة (أداء الشهر السابق وآخر 30 يوماً حتى اليوم)
@@ -553,6 +632,8 @@ const I18N = {
     title_refresh: "تحديث البيانات",
     title_darkmode: "الوضع الليلي",
     title_fullscreen: "ملء الشاشة",
+    basisPrefix: "البيانات معروضة بناءً على:",
+    basisBranchPrefix: "الفرع:",
     months: ["يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
     daysShort: ["أحد", "إثن", "ثلا", "أرب", "خميس", "جمع", "سبت"],
     daysMap: { "Sunday": "الأحد", "Monday": "الإثنين", "Tuesday": "الثلاثاء", "Wednesday": "الأربعاء", "Thursday": "الخميس", "Friday": "الجمعة", "Saturday": "السبت" }
@@ -618,6 +699,8 @@ const I18N = {
     title_refresh: "Refresh Data",
     title_darkmode: "Dark Mode",
     title_fullscreen: "Toggle Fullscreen",
+    basisPrefix: "Data shown based on:",
+    basisBranchPrefix: "Branch:",
     months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     daysMap: {}
@@ -683,6 +766,8 @@ const I18N = {
     title_refresh: "डेटा रीफ्रेश करें",
     title_darkmode: "डार्क मोड",
     title_fullscreen: "फुल स्क्रीन",
+    basisPrefix: "डेटा आधारित है:",
+    basisBranchPrefix: "शाखा:",
     months: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
     daysShort: ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
     daysMap: { "Sunday": "रविवार", "Monday": "सोमवार", "Tuesday": "मंगलवार", "Wednesday": "बुधवार", "Thursday": "गुरुवार", "Friday": "शुक्रवार", "Saturday": "शनिवार" }
@@ -748,9 +833,11 @@ const I18N = {
     title_refresh: "ڈیٹا تازہ کریں",
     title_darkmode: "ڈارک موڈ",
     title_fullscreen: "فل سکرین",
+    basisPrefix: "ڈیٹا کی بنیاد:",
+    basisBranchPrefix: "برانچ:",
     months: ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"],
     daysShort: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"],
-    daysMap: { "Sunday": "اتوار", "Monday": "پیر", "منگل": "منگل", "Wednesday": "بدھ", "Thursday": "جمعرات", "Friday": "جمعہ", "Saturday": "ہفتہ" }
+    daysMap: { "Sunday": "اتوار", "Monday": "پیر", "Tuesday": "منگل", "Wednesday": "بدھ", "Thursday": "جمعرات", "Friday": "جمعہ", "Saturday": "ہفتہ" }
   }
 };
 
@@ -813,6 +900,7 @@ let expandedDays = new Set();
 let rawItemsRows = [];
 let currentQueryFrom = '';
 let currentQueryTo = '';
+let activePresetKey = 'month';
 let isPickingEndDate = false;
 let initialBranchParam = 'ALL';
 let selectionState = { startDate: null, endDate: null };
@@ -834,6 +922,57 @@ function translateDayName(dayName) {
   const clean = String(dayName).trim();
   const map = I18N[currentLang]?.daysMap || {};
   return map[clean] || clean;
+}
+
+function getWeekdayNameFromDateStr(dateStr) {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3) return '';
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const englishDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const eng = englishDays[d.getDay()];
+  return translateDayName(eng);
+}
+
+function updateDataBasisBanner() {
+  const prefixEl = document.getElementById('basisLabelText');
+  const pillEl = document.getElementById('basisPeriodPill');
+  const rangeEl = document.getElementById('basisDayRangeText');
+  const branchEl = document.getElementById('basisBranchText');
+
+  const selectedBranchVal = document.getElementById('branchSelect')?.value || 'ALL';
+  const branchLabel = selectedBranchVal === 'ALL' ? t('opt_all_branches') : selectedBranchVal;
+
+  const presetLabels = {
+    today: t('chip_today'),
+    yesterday: t('chip_yesterday'),
+    week: t('chip_week'),
+    month: t('chip_month'),
+    year: t('chip_year'),
+    custom: t('chip_custom').replace('📅 ', '')
+  };
+
+  if (prefixEl) prefixEl.textContent = t('basisPrefix');
+  if (pillEl) pillEl.textContent = presetLabels[activePresetKey] || t('chip_month');
+
+  if (rangeEl) {
+    const fromD = currentQueryFrom || '';
+    const toD = currentQueryTo || fromD;
+    if (!fromD) {
+      rangeEl.textContent = t('btn_choose_range');
+    } else if (fromD === toD) {
+      const dayName = getWeekdayNameFromDateStr(fromD);
+      rangeEl.textContent = dayName ? `${dayName} (${fromD})` : fromD;
+    } else {
+      const startDay = getWeekdayNameFromDateStr(fromD);
+      const endDay = getWeekdayNameFromDateStr(toD);
+      rangeEl.textContent = `${startDay} ${fromD} ${t('toWord')} ${endDay} ${toD}`;
+    }
+  }
+
+  if (branchEl) {
+    branchEl.textContent = `${t('basisBranchPrefix')} ${branchLabel}`;
+  }
 }
 
 function applyLanguageUI(lang) {
@@ -865,6 +1004,7 @@ function applyLanguageUI(lang) {
   });
 
   updateDateButtonText();
+  updateDataBasisBanner();
   renderCalendar();
   if (rawItemsRows.length > 0) {
     renderDataViews();
@@ -909,22 +1049,27 @@ document.addEventListener('DOMContentLoaded', () => {
   syncViewSwitcherUI();
 
   const params = new URLSearchParams(window.location.search);
-  const pFrom = params.get('from') || localStorage.getItem('sales_filter_from');
-  const pTo = params.get('to') || localStorage.getItem('sales_filter_to');
+  const pFrom = params.get('from');
+  const pTo = params.get('to');
   initialBranchParam = params.get('branch') || 'ALL';
 
   if (pFrom) {
+    activePresetKey = 'custom';
     currentQueryFrom = pFrom;
     currentQueryTo = pTo || pFrom;
     selectionState.startDate = currentQueryFrom;
     selectionState.endDate = currentQueryTo;
     viewDate = new Date(currentQueryTo);
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    const customChip = document.querySelector('.chip[data-preset="custom"]');
+    if (customChip) customChip.classList.add('active');
     updateDateButtonText();
+    updateDataBasisBanner();
     renderCalendar();
     loadDailySales();
   } else {
-    setPreset('week', document.querySelector('.chip[data-preset="week"]'));
+    // الافتراضي هو "هذا الشهر"
+    setPreset('month', document.querySelector('.chip[data-preset="month"]'));
   }
 
   window.onclick = function(event) {
@@ -964,6 +1109,7 @@ function onBranchFilterChange() {
   if (selectedBranch !== 'ALL') {
     expandedDays.clear();
   }
+  updateDataBasisBanner();
   renderDataViews();
 }
 
@@ -1036,6 +1182,7 @@ function renderCalendar() {
 }
 
 function onCalendarDayClick(dateStr) {
+  activePresetKey = 'custom';
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
   const customChip = document.querySelector('.chip[data-preset="custom"]');
   if (customChip) customChip.classList.add('active');
@@ -1047,6 +1194,7 @@ function onCalendarDayClick(dateStr) {
     currentQueryTo = '';
     isPickingEndDate = true;
     updateDateButtonText();
+    updateDataBasisBanner();
     renderCalendar();
   } else {
     if (dateStr < selectionState.startDate) {
@@ -1055,12 +1203,14 @@ function onCalendarDayClick(dateStr) {
       currentQueryTo = '';
       isPickingEndDate = true;
       updateDateButtonText();
+      updateDataBasisBanner();
       renderCalendar();
     } else {
       selectionState.endDate = dateStr;
       currentQueryTo = dateStr;
       isPickingEndDate = false;
       updateDateButtonText();
+      updateDataBasisBanner();
       renderCalendar();
       loadDailySales();
       toggleCalendar();
@@ -1085,14 +1235,21 @@ function updateDateButtonText() {
 }
 
 function setPreset(type, element) {
+  activePresetKey = type || 'month';
   if (element) {
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
     element.classList.add('active');
+  } else {
+    const targetChip = document.querySelector(`.chip[data-preset="${activePresetKey}"]`);
+    if (targetChip) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      targetChip.classList.add('active');
+    }
   }
 
   isPickingEndDate = false;
   const today = new Date();
-  let start = new Date(today);
+  let start = new Date(today.getFullYear(), today.getMonth(), 1);
   let end = new Date(today);
 
   if (type === 'today') {
@@ -1119,6 +1276,7 @@ function setPreset(type, element) {
   viewDate = new Date(end);
 
   updateDateButtonText();
+  updateDataBasisBanner();
   renderCalendar();
   loadDailySales();
 }
@@ -1132,13 +1290,12 @@ function formatDateStr(d) {
 
 async function loadDailySales() {
   expandedDays.clear();
+  updateDataBasisBanner();
   const container = document.getElementById('daysCardsContainer');
   const tbody = document.getElementById('dailyTableBody');
   if (container) container.innerHTML = `<div class="status-msg" id="statusMsgBox">${t('status_loading')}</div>`;
   if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px;">${t('status_loading')}</td></tr>`;
 
-  // لكي يشمل طلب السيرفر دائماً نطاق شهر سابق كحد أدنى للرسم البياني حتى لو اخترت "اليوم" أو "أمس"، 
-  // نقوم بحساب تاريخ البداية للـ API بحيث يكون الأبعد بين (تاريخ البداية المختار) أو (قبل شهر من تاريخ اليوم).
   const today = new Date();
   let pastMonth = new Date(today);
   pastMonth.setMonth(today.getMonth() - 1);
@@ -1193,6 +1350,7 @@ function populateBranches() {
 
   select.value = branches.includes(prevVal) ? prevVal : 'ALL';
   initialBranchParam = null;
+  updateDataBasisBanner();
 }
 
 function fmt(num) {
@@ -1201,8 +1359,7 @@ function fmt(num) {
 
 function getAggregatedDays(forCardsAndTable = true) {
   const selectedBranch = document.getElementById('branchSelect').value;
-  
-  // تصفية البيانات حسب الفترة المختارة للجدول والكروت (مثلاً اليوم أو أمس فقط)
+
   const filtered = rawItemsRows.filter(r => {
     const d = r.posting_date;
     if (!d) return false;
@@ -1211,18 +1368,16 @@ function getAggregatedDays(forCardsAndTable = true) {
       const matchesBranch = selectedBranch === 'ALL' || r.warehouse === selectedBranch;
       return inDateRange && matchesBranch;
     } else {
-      // للرسم البياني: نجلب آخر شهر حتى تاريخ اليوم
       const today = new Date();
       let pastMonth = new Date(today);
       pastMonth.setMonth(today.getMonth() - 1);
       const pFrom = formatDateStr(pastMonth);
       const pTo = formatDateStr(today);
-      
+
       const dStart = new Date(currentQueryFrom);
       const dEnd = new Date(currentQueryTo || currentQueryFrom);
       const diffDays = Math.round((dEnd - dStart) / (1000 * 60 * 60 * 24)) + 1;
 
-      // إذا كانت الفترة أكبر من أو تساوي أسبوع، نتقيد بالفترة المختارة، وإذا كانت أقل (اليوم/أمس) نعرض شهر سابق
       const effectiveFrom = diffDays >= 7 ? currentQueryFrom : pFrom;
       const effectiveTo = diffDays >= 7 ? (currentQueryTo || currentQueryFrom) : pTo;
 
@@ -1293,13 +1448,11 @@ function getAggregatedDays(forCardsAndTable = true) {
 
 function renderDataViews() {
   syncViewSwitcherUI();
+  updateDataBasisBanner();
   const selectedBranch = document.getElementById('branchSelect').value;
   const isAllBranches = selectedBranch === 'ALL';
-  
-  // بيانات الجدول والكروت للفترة المحددة (اليوم أو أمس أو غيره)
+
   const daysList = getAggregatedDays(true);
-  
-  // بيانات الرسم البياني للشهر السابق أو الفترة المحددة
   const chartDaysList = getAggregatedDays(false);
 
   const cardsContainer = document.getElementById('daysCardsContainer');
@@ -1333,6 +1486,7 @@ function renderDataViews() {
       const profit = row.net_sales - row.cost;
       const margin = row.net_sales !== 0 ? (profit / row.net_sales) * 100 : 0;
       const isExpanded = isAllBranches && expandedDays.has(row.posting_date);
+      const dayLabel = translateDayName(row.day_name) || getWeekdayNameFromDateStr(row.posting_date);
 
       gBefore += row.before_disc;
       gDisc += row.discount;
@@ -1357,7 +1511,7 @@ function renderDataViews() {
                   <span>${t('netSalesExclVat')}</span>
                   <strong>${fmt(br.net_sales)}</strong>
                 </div>
-                <div class="b-metric">
+                <div class="b-metric b-cost">
                   <span>${t('cost')}</span>
                   <strong>${fmt(br.cost)}</strong>
                 </div>
@@ -1377,14 +1531,14 @@ function renderDataViews() {
             ${isAllBranches ? `<span class="row-caret"><i class="fa-solid ${isExpanded ? 'fa-chevron-down' : 'fa-chevron-left'}"></i></span>` : ''}
             <i class="fa-solid fa-calendar-day" style="color:var(--blue-accent); margin-left:4px;"></i> ${row.posting_date}
           </td>
-          <td>${translateDayName(row.day_name)}</td>
+          <td>${dayLabel}</td>
           <td>${fmt(row.before_disc)}</td>
           <td>${fmt(row.discount)}</td>
           <td class="tbl-pill-sales">${fmt(row.after_disc)}</td>
           <td>${fmt(row.vat)}</td>
           <td>${fmt(row.net_sales)}</td>
-          <td>${fmt(row.cost)}</td>
-          <td>${fmt(profit)}</td>
+          <td class="td-cost-red">${fmt(row.cost)}</td>
+          <td class="td-profit-green">${fmt(profit)}</td>
           <td><span class="tbl-pill-margin">${margin.toFixed(2)}%</span></td>
         </tr>
       `;
@@ -1396,14 +1550,14 @@ function renderDataViews() {
           tableRowsHTML += `
             <tr class="branch-sub-row">
               <td><i class="fa-solid fa-store" style="color:var(--blue-accent); margin-left:4px;"></i> ${br.warehouse}</td>
-              <td>${translateDayName(row.day_name)}</td>
+              <td>${dayLabel}</td>
               <td>${fmt(br.before_disc)}</td>
               <td>${fmt(br.discount)}</td>
               <td class="tbl-pill-sales">${fmt(br.after_disc)}</td>
               <td>${fmt(br.vat)}</td>
               <td>${fmt(br.net_sales)}</td>
-              <td>${fmt(br.cost)}</td>
-              <td>${fmt(bProfit)}</td>
+              <td class="td-cost-red">${fmt(br.cost)}</td>
+              <td class="td-profit-green">${fmt(bProfit)}</td>
               <td><span class="tbl-pill-margin">${bMargin.toFixed(2)}%</span></td>
             </tr>
           `;
@@ -1418,7 +1572,7 @@ function renderDataViews() {
                 ${isAllBranches ? `<i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}" style="font-size:11px; color:var(--blue-accent);"></i>` : ''}
                 ${row.posting_date}
               </h3>
-              <span class="day-badge">${translateDayName(row.day_name)}</span>
+              <span class="day-badge">${dayLabel}</span>
             </div>
             <div class="day-main-amount">
               <div class="val">${fmt(row.after_disc)} <small style="font-size:10px">${t('currency')}</small></div>
@@ -1446,7 +1600,7 @@ function renderDataViews() {
               <span class="s-lbl">${t('netSalesExclVat')}</span>
               <span class="s-val">${fmt(row.net_sales)}</span>
             </div>
-            <div class="mini-square">
+            <div class="mini-square cost-sq">
               <span class="s-lbl">${t('cost')}</span>
               <span class="s-val">${fmt(row.cost)}</span>
             </div>
@@ -1458,7 +1612,7 @@ function renderDataViews() {
               <span>${t('netProfit')}</span>
             </div>
             <div class="p-num">
-              ${fmt(profit)} ${t('currency')} <small style="font-size:11px">(${margin.toFixed(1)}%)</small>
+              ${fmt(profit)} ${t('currency')} <small style="font-size:11.5px; font-weight:900;">(${margin.toFixed(1)}%)</small>
             </div>
           </div>
 
@@ -1475,6 +1629,9 @@ function renderDataViews() {
       `;
     }).join('');
   }
+
+  const gProfit = gNet - gCost;
+  const gMargin = gNet !== 0 ? (gProfit / gNet) * 100 : 0;
 
   if (thead && tbody && tfoot) {
     thead.innerHTML = `
@@ -1494,9 +1651,6 @@ function renderDataViews() {
 
     tbody.innerHTML = tableRowsHTML;
 
-    const gProfit = gNet - gCost;
-    const gMargin = gNet !== 0 ? (gProfit / gNet) * 100 : 0;
-
     tfoot.innerHTML = `
       <tr>
         <td colspan="2">${t('totalRow')}</td>
@@ -1505,15 +1659,13 @@ function renderDataViews() {
         <td>${fmt(gAfter)}</td>
         <td>${fmt(gVat)}</td>
         <td>${fmt(gNet)}</td>
-        <td>${fmt(gCost)}</td>
-        <td>${fmt(gProfit)}</td>
-        <td>${gMargin.toFixed(2)}%</td>
+        <td class="td-cost-red">${fmt(gCost)}</td>
+        <td class="td-profit-green">${fmt(gProfit)}</td>
+        <td><span class="tbl-pill-margin">${gMargin.toFixed(2)}%</span></td>
       </tr>
     `;
   }
 
-  const gProfit = gNet - gCost;
-  const gMargin = gNet !== 0 ? (gProfit / gNet) * 100 : 0;
   updateSummary(gAfter, gNet, gCost, gProfit, gMargin);
   updateChart(chartLabels, chartValues);
 }

@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="style.css?v=2026.25">
 <script src="app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root {
   --navy-sidebar: #0f172a;
@@ -39,19 +41,45 @@ body {
   overflow-x: hidden;
   transition: background 0.3s, color 0.3s;
 }
-.app-layout { display: flex; min-height: 100vh; }
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  --sidebar-width: 250px;
+}
 .sidebar {
-  position: fixed; top: 0; bottom: 0; inset-inline-start: 0; width: 250px;
-  background: var(--navy-sidebar); color: #cbd5e1; z-index: 110; display: flex; flex-direction: column;
-  border-inline-end: 1px solid rgba(255,255,255,0.07); transition: transform 0.25s ease;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: var(--sidebar-width);
+  background: var(--navy-sidebar);
+  color: #cbd5e1;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid rgba(255,255,255,0.07);
+  transition: transform 0.25s ease;
 }
 .sidebar-brand-header {
-  height: 60px; padding: 0 18px; display: flex; align-items: center; gap: 11px;
-  background: var(--navy-topbar); border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0;
+  height: 60px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--navy-topbar);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
 }
 .brand-fogo-icon {
-  width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
-  color: #ffffff; display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
 }
 .brand-text-group .brand-name { font-size: 15px; font-weight: 800; color: #ffffff; display: block; line-height: 1.15; }
 .brand-text-group .brand-sub { font-size: 10.5px; font-weight: 700; color: #60a5fa; display: block; }
@@ -61,9 +89,21 @@ body {
 .nav-section-caption { font-size: 10.5px; font-weight: 700; color: #64748b; padding: 12px 12px 6px; text-transform: uppercase; letter-spacing: 0.4px; }
 .nav-item { margin-bottom: 4px; }
 .nav-link-btn, .nav-accordion-btn {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 9.5px 12px;
-  border-radius: 9px; border: 1px solid transparent; background: transparent; color: #cbd5e1;
-  font-family: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9.5px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 .nav-left { display: flex; align-items: center; gap: 10px; }
 .nav-left i { width: 18px; text-align: center; font-size: 13.5px; color: #94a3b8; }
@@ -73,15 +113,22 @@ body {
 .chevron-icon { font-size: 10px; color: #94a3b8; transition: transform 0.2s ease; }
 .nav-item.open > .nav-accordion-btn .chevron-icon { transform: rotate(-90deg); }
 html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: rotate(90deg); }
-.submenu { display: none; flex-direction: column; gap: 2px; margin-top: 3px; margin-bottom: 6px; padding-inline-start: 14px; border-inline-start: 1.5px solid rgba(255,255,255,0.12); margin-inline-start: 16px; }
+.submenu {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 3px;
+  margin-bottom: 6px;
+  padding-inline-start: 14px;
+  border-inline-start: 1.5px solid rgba(255,255,255,0.12);
+  margin-inline-start: 16px;
+}
 .nav-item.open > .submenu { display: flex; }
 .submenu a { display: flex; align-items: center; gap: 9px; padding: 6.5px 10px; border-radius: 7px; color: #94a3b8; text-decoration: none; font-size: 12px; font-weight: 600; }
 .submenu a:hover { background: rgba(37,99,235,0.22); color: #ffffff; }
 .submenu a.active { color: #38bdf8; background: rgba(56,189,248,0.1); }
 .submenu a i { font-size: 5px; color: #60a5fa; }
 
-.app-layout { --sidebar-width: 250px; }
-.sidebar { width: var(--sidebar-width); z-index: 120; }
 .sidebar-backdrop {
   display: none;
   position: fixed;
@@ -93,27 +140,59 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 
 /* Topbar Styling */
 .app-topbar {
-  position: fixed; top: 0; inset-inline-start: var(--sidebar-width); inset-inline-end: 0; height: 60px;
-  background: var(--navy-topbar); color: #ffffff; display: flex; align-items: center; justify-content: space-between;
-  padding-inline: 20px; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: fixed;
+  top: 0;
+  inset-inline-start: var(--sidebar-width);
+  inset-inline-end: 0;
+  height: 60px;
+  background: var(--navy-topbar);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   transition: inset-inline-start 0.25s ease;
 }
 .topbar-left-group { display: flex; align-items: center; gap: 12px; }
 .topbar-right-actions { display: flex; align-items: center; gap: 10px; }
 .topbar-btn {
-  width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #e2e8f0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s;
 }
 .topbar-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
 .lang-select-top {
-  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #ffffff;
-  height: 36px; padding-inline: 10px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #ffffff;
+  height: 36px;
+  padding-inline: 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
 }
 .lang-select-top option { background: #0f172a; color: #ffffff; }
 
 .app-main-content {
-  flex-grow: 1; margin-inline-start: var(--sidebar-width); margin-top: 60px; padding: 22px;
-  background: var(--bg-body); overflow-y: auto; min-width: 0;
+  flex-grow: 1;
+  margin-inline-start: var(--sidebar-width);
+  margin-top: 60px;
+  padding: 22px;
+  background: var(--bg-body);
+  overflow-y: auto;
+  min-width: 0;
   transition: margin-inline-start 0.25s ease;
 }
 
@@ -161,32 +240,56 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 /* Hero Card Modern Redesign (Contains Filters inside) */
 .hero-card {
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1d4ed8 100%);
-  color: white; border-radius: 20px; padding: 22px; margin-bottom: 25px;
-  box-shadow: 0 15px 35px -8px rgba(29, 78, 216, 0.45); border: 2px solid #3b82f6; position: relative;
+  color: white;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 35px -8px rgba(29, 78, 216, 0.45);
+  border: 2px solid #3b82f6;
+  position: relative;
 }
 .hero-embedded-controls {
-  display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15); margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 18px;
 }
 .period-chips {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
 }
 @media (min-width: 768px) {
   .period-chips { grid-template-columns: repeat(6, 1fr); }
 }
 .chip {
-  background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 6px; border-radius: 10px; font-size: 11.5px; font-weight: 700; text-align: center;
-  cursor: pointer; color: #e2e8f0; transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 6px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: all 0.2s;
 }
 .chip:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
 .chip.active {
-  background: #2563eb; color: white; border-color: #60a5fa;
+  background: #2563eb;
+  color: white;
+  border-color: #60a5fa;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
 .controls-row {
-  display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
 }
 @media(min-width: 768px) {
   .controls-row { grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -198,28 +301,68 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .control-group { display: flex; flex-direction: column; gap: 5px; position: relative; width: 100%; }
 .control-label { font-size: 11px; color: #94a3b8; font-weight: 700; }
 .date-toggle-btn, .multi-select-btn {
-  background: rgba(15, 23, 42, 0.7); border: 1.5px solid rgba(255, 255, 255, 0.2); color: #fff;
-  padding: 8px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; outline: none;
-  cursor: pointer; height: 38px; width: 100%; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  height: 38px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
 }
 
 .multi-select-dropdown { position: relative; width: 100%; }
 .multi-select-content {
-  display: none; position: absolute; top: calc(100% + 4px); inset-inline-start: 0; width: 100%;
-  background: #1e293b; border: 1.5px solid rgba(255, 255, 255, 0.2); border-radius: 12px;
-  box-shadow: 0 15px 25px -5px rgba(0,0,0,0.3); max-height: 220px; overflow-y: auto; z-index: 100; padding: 8px; color: #fff;
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  width: 100%;
+  background: #1e293b;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 15px 25px -5px rgba(0,0,0,0.3);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 8px;
+  color: #fff;
 }
 .multi-select-content.open { display: block; }
 .checkbox-item {
-  display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700;
-  cursor: pointer; border-radius: 8px; color: #e2e8f0; transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  color: #e2e8f0;
+  transition: background 0.15s;
 }
 .checkbox-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
 .calendar-container {
-  border: 1.5px solid rgba(255, 255, 255, 0.2); border-radius: 14px; padding: 14px; background: #1e293b;
-  display: none; position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 1000; width: 310px;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.3); color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 14px;
+  background: #1e293b;
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: 1000;
+  width: 310px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  color: #fff;
 }
 .calendar-container.open { display: block; }
 .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: #fff; }
@@ -232,7 +375,9 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 
 /* Hero Summary Stats Cards (Inside Hero Card) */
 .hero-summary-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 @media(min-width: 768px) {
   .hero-summary-grid { grid-template-columns: repeat(5, 1fr); }
@@ -260,7 +405,10 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .sub-row td { background: rgba(2, 132, 199, 0.04) !important; font-size: 11.5px !important; }
 .leaf-row td { background: var(--bg-body) !important; font-size: 11px !important; color: var(--text-muted) !important; }
 .tbl-pill-sales { color: #1d4ed8; font-weight: 900; }
-.tbl-pill-margin { background: rgba(16, 185, 129, 0.1); color: #047857; padding: 3px 8px; border-radius: 8px; font-weight: 800; }
+[data-theme="dark"] .tbl-pill-sales { color: #60a5fa; }
+.tbl-pill-cost { background: rgba(239, 68, 68, 0.12); color: #dc2626; padding: 3px 8px; border-radius: 8px; font-weight: 800; }
+.tbl-pill-margin { background: rgba(16, 185, 129, 0.12); color: #047857; padding: 3px 8px; border-radius: 8px; font-weight: 800; }
+[data-theme="dark"] .tbl-pill-margin { color: #34d399; }
 .row-caret { display: inline-flex; align-items: center; justify-content: center; width: 18px; margin-inline-end: 6px; color: var(--blue-accent); font-size: 11px; }
 
 /* Tree Cards Layout */
@@ -280,8 +428,12 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .metrics-badge-grid span { padding: 6px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px; font-weight: 700; border: 1px solid transparent; font-size: 11px; }
 .metrics-badge-grid span.box-sales { background: rgba(37, 99, 235, 0.08); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
 .metrics-badge-grid span.box-novat { background: rgba(14, 165, 233, 0.08); color: #0369a1; border-color: rgba(14, 165, 233, 0.2); }
-.metrics-badge-grid span.box-cost { background: rgba(234, 88, 12, 0.08); color: #c2410c; border-color: rgba(234, 88, 12, 0.2); }
-.metrics-badge-grid span.box-margin { background: rgba(16, 185, 129, 0.08); color: #047857; border-color: rgba(16, 185, 129, 0.2); }
+.metrics-badge-grid span.box-cost { background: rgba(239, 68, 68, 0.09); color: #dc2626; border-color: rgba(239, 68, 68, 0.25); }
+.metrics-badge-grid span.box-margin { background: rgba(16, 185, 129, 0.09); color: #047857; border-color: rgba(16, 185, 129, 0.25); }
+[data-theme="dark"] .metrics-badge-grid span.box-sales { color: #60a5fa; }
+[data-theme="dark"] .metrics-badge-grid span.box-novat { color: #38bdf8; }
+[data-theme="dark"] .metrics-badge-grid span.box-cost { color: #f87171; }
+[data-theme="dark"] .metrics-badge-grid span.box-margin { color: #34d399; }
 .metrics-badge-grid span label { font-size: 9.5px; opacity: 0.85; }
 .metrics-badge-grid span b { font-size: 11.5px; font-weight: 900; }
 
@@ -298,11 +450,432 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 .group-name { display: flex; justify-content: space-between; align-items: center; color: var(--text-main); font-weight: 800; }
 .group-node-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .metric-cell { border-radius: 6px; padding: 5px 6px; display: flex; flex-direction: column; gap: 2px; border: 1px solid transparent; text-align: center; }
-.metric-cell.m-cost { background: rgba(234, 88, 12, 0.06); border-color: rgba(234, 88, 12, 0.15); color: #c2410c; }
-.metric-cell.m-margin { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.15); color: #047857; }
+.metric-cell.m-cost { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.22); color: #dc2626; }
+.metric-cell.m-margin { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.22); color: #047857; }
 .metric-cell.m-qty { background: rgba(37, 99, 235, 0.06); border-color: rgba(37, 99, 235, 0.15); color: #1d4ed8; }
+[data-theme="dark"] .metric-cell.m-cost { color: #f87171; }
+[data-theme="dark"] .metric-cell.m-margin { color: #34d399; }
+[data-theme="dark"] .metric-cell.m-qty { color: #60a5fa; }
 .metric-cell label { font-size: 9px; opacity: 0.85; font-weight: 700; }
 .metric-cell span { font-size: 10.5px; font-weight: 900; }
+
+.hero-report-action-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 14px;
+}
+.btn-open-matrix-report {
+  width: 100%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 13px;
+  padding: 13px 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.45);
+  transition: all 0.22s ease;
+}
+.btn-open-matrix-report:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.55);
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+}
+.btn-open-matrix-report i.badge-icon {
+  background: rgba(255, 255, 255, 0.18);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+/* شاشة تقرير المصفوفة (Supplier & Stores) */
+.matrix-report-view {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+  border: 2px solid var(--border);
+}
+.matrix-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.matrix-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.matrix-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-matrix-back {
+  background: var(--bg-body);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+.btn-matrix-back:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+.btn-matrix-print {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+.btn-matrix-print:hover { background: #1e293b; }
+.btn-matrix-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #ffffff;
+  border: 1.5px solid #34d399;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+  transition: 0.2s;
+}
+.btn-matrix-whatsapp:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #0f766e 100%);
+  transform: translateY(-1px);
+}
+.btn-matrix-whatsapp:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+.matrix-filters-panel {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid #38bdf8;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.matrix-period-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+@media (min-width: 768px) {
+  .matrix-period-chips { grid-template-columns: repeat(5, 1fr); }
+}
+.m-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding: 9px 6px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: all 0.2s;
+}
+.m-chip:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.m-chip.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.matrix-custom-date-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(186, 230, 253, 0.25);
+}
+.matrix-custom-date-bar.open { display: flex; }
+.matrix-custom-date-bar label { color: #bae6fd; font-size: 12.5px; font-weight: 800; }
+.matrix-custom-date-bar input[type="date"] {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #38bdf8;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.matrix-custom-date-bar button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* شريط فلتر Category تحت التاريخ في شاشة التقرير */
+.matrix-category-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(186, 230, 253, 0.22);
+}
+.matrix-cat-label {
+  color: #bae6fd;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 4px;
+}
+.matrix-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+.m-cat-chip {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid rgba(186, 230, 253, 0.3);
+  color: #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'Inter', 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.m-cat-chip:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.m-cat-chip.active {
+  background: #eab308;
+  color: #0f172a;
+  border-color: #fde047;
+  box-shadow: 0 3px 10px rgba(234, 179, 8, 0.35);
+}
+
+.matrix-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.matrix-metric-toggle {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(186, 230, 253, 0.35);
+  border-radius: 11px;
+  padding: 4px;
+  gap: 4px;
+}
+.m-metric-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+.m-metric-btn.active {
+  background: #facc15;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+}
+.matrix-date-badge {
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 230, 138, 0.3);
+  padding: 7px 14px;
+  border-radius: 9px;
+}
+
+/* جدول المصفوفة المطابق للـ PDF المرفق */
+.pdf-exact-wrapper {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  direction: ltr;
+  color: #000000;
+}
+.pdf-sheet-caption {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  font-size: clamp(10px, 1.3vw, 13px);
+  font-weight: 800;
+  color: #000000;
+  text-decoration: underline;
+  margin-bottom: 6px;
+  text-align: left;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pdf-exact-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: 'Inter', 'Cairo', sans-serif;
+  font-size: clamp(8.5px, 1.05vw, 12px);
+  color: #000000;
+  background: #ffffff;
+}
+.pdf-exact-table th,
+.pdf-exact-table td {
+  border: 1px solid #000000;
+  padding: 3px 2px;
+  text-align: center;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #000000;
+  height: 23px;
+}
+.pdf-exact-table tr.pdf-row-yellow th,
+.pdf-exact-table tr.pdf-row-yellow td {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+  background-color: #facc15 !important;
+  color: #000000 !important;
+  font-weight: 900;
+  font-size: clamp(8.5px, 1.05vw, 12px);
+  border-color: #000000 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.pdf-exact-table tr.pdf-row-gray th,
+.pdf-exact-table tr.pdf-row-gray td {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  background-color: #e2e8f0 !important;
+  color: #000000 !important;
+  font-weight: 800;
+  font-size: clamp(8.5px, 1.05vw, 12px);
+  border-color: #000000 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.pdf-exact-table td.pdf-group-col,
+.pdf-exact-table th.pdf-group-col {
+  text-align: center;
+  font-weight: 800;
+  width: 24%;
+  min-width: 0;
+  padding: 3px 5px;
+}
+.pdf-exact-table tbody td.pdf-group-col {
+  background-color: #ffffff;
+  text-align: left;
+}
+.pdf-exact-table td.pdf-total-col,
+.pdf-exact-table th.pdf-total-col {
+  font-weight: 800;
+  width: 6.5%;
+  min-width: 0;
+}
+.pdf-exact-table tr.pdf-row-grand td {
+  background-color: #dbeafe !important;
+  color: #000000 !important;
+  font-weight: 900;
+  border-top: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.pdf-exact-table tbody tr:nth-child(even) td { background-color: #f8fafc; }
+.pdf-exact-table tbody tr:hover td { background-color: #e0f2fe; }
+.pdf-exact-table td.pdf-total-col { background-color: #f1f5f9; color: #000000; font-weight: 800; }
+
+.print-exec-header { display: none; }
+@page { size: A4 landscape; margin: 5mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box !important; }
+  html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+  .sidebar, .sidebar-backdrop, .app-topbar, #mainHeroCard, #mainReportSection, .matrix-topbar, .matrix-topbar-actions, .matrix-filters-panel { display: none !important; }
+  .app-layout, .app-main-content, .main-container { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; background: #ffffff !important; }
+  #matrixReportView { display: flex !important; flex-direction: column !important; width: 100% !important; background: #ffffff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+  .print-exec-header {
+    display: flex !important; justify-content: space-between; align-items: center;
+    background: #facc15 !important; border: 1.5px solid #000000 !important; color: #000000 !important;
+    padding: 8px 14px !important; border-radius: 6px !important; margin-bottom: 6px !important; direction: rtl;
+  }
+  .print-exec-header .peh-company { font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 900; color: #000 !important; }
+  .print-exec-header .peh-sub { font-family: 'Cairo', sans-serif; font-size: 10.5px; font-weight: 800; color: #000 !important; }
+  .print-exec-header .peh-badge { background: #0f172a !important; color: #facc15 !important; padding: 3px 10px; border-radius: 5px; font-size: 10.5px; font-weight: 800; }
+  .print-exec-header .peh-meta { font-size: 9px; color: #000 !important; font-weight: 800; }
+  .pdf-exact-wrapper { border: 1.5px solid #000000 !important; border-radius: 4px !important; padding: 5px !important; }
+  .pdf-exact-table th, .pdf-exact-table td { border: 0.75pt solid #000000 !important; padding: 3px 2px !important; height: auto !important; font-size: 8.5px !important; }
+}
 
 .status-msg { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
 </style>
@@ -315,7 +888,7 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
       <div class="brand-fogo-icon"><i class="fa-solid fa-chart-simple"></i></div>
       <div class="brand-text-group">
         <span class="brand-name" data-i18n="brand_name">الموسى ERP</span>
-        <span class="brand-sub" data-i18n="brand_sub">Financial & Retail</span>
+        <span class="brand-sub" data-i18n="brand_sub">Financial &amp; Retail</span>
       </div>
     </div>
     <div class="sidebar-scroll-area">
@@ -417,8 +990,8 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   <main class="app-main-content">
     <div class="main-container">
 
-      <!-- المربع الأزرق الكبير (Hero Card) والذي يضم الفلاتر في الأعلى ومؤشرات المبيعات في الأسفل داهله تماماً -->
-      <div class="hero-card">
+      <!-- المربع الأزرق الكبير (Hero Card) والذي يضم الفلاتر في الأعلى ومؤشرات المبيعات في الأسفل داخله تماماً -->
+      <div class="hero-card" id="mainHeroCard">
         
         <!-- جزء الفلاتر والأزرار داخل المربع الأزرق -->
         <div class="hero-embedded-controls">
@@ -515,13 +1088,13 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
             <label data-i18n="kpi_without_vat">بدون ضريبة (Excl. VAT)</label>
             <span id="kpiWithoutVat">0.00 SAR</span>
           </div>
-          <div class="hero-stat-box">
-            <label data-i18n="kpi_total_cost">إجمالي التكلفة (Cost)</label>
-            <span id="kpiTotalCost">0.00 SAR</span>
+          <div class="hero-stat-box" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.45);">
+            <label data-i18n="kpi_total_cost" style="color: #fecaca;">إجمالي التكلفة (Cost)</label>
+            <span id="kpiTotalCost" style="color: #f87171;">0.00 SAR</span>
           </div>
-          <div class="hero-stat-box">
-            <label data-i18n="kpi_margin">هامش الربح (Margin)</label>
-            <span id="kpiMargin">0.00%</span>
+          <div class="hero-stat-box" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45);">
+            <label data-i18n="kpi_margin" style="color: #a7f3d0;">الربح الصافي والنسبة (Profit &amp; Margin)</label>
+            <span id="kpiMargin" style="color: #34d399;">0.00 SAR (0.00%)</span>
           </div>
           <div class="hero-stat-box">
             <label data-i18n="kpi_total_qty">إجمالي القطع</label>
@@ -529,10 +1102,88 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
           </div>
         </div>
 
+        <!-- زر عرض تقرير الموردين والفروع -->
+        <div class="hero-report-action-row">
+          <button type="button" class="btn-open-matrix-report" onclick="openSupplierMatrixView()">
+            <i class="fa-solid fa-store badge-icon"></i>
+            <span>Report ( Supplier &amp; Stores )</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- شاشة تقرير مبيعات الموردين حسب الفروع (مطابقة للـ PDF المرفق + فلتر Category) -->
+      <div class="matrix-report-view view-hidden" id="matrixReportView">
+        <div class="matrix-topbar">
+          <div class="matrix-title-wrap">
+            <i class="fa-solid fa-file-excel" style="color:#16a34a; font-size:20px;"></i>
+            <span>Report ( Supplier &amp; Stores )</span>
+          </div>
+          <div class="matrix-topbar-actions">
+            <button type="button" class="btn-matrix-whatsapp" id="btnShareMatrixWhatsapp" onclick="shareSupplierMatrixViaWhatsApp()">
+              <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i>
+              <span data-i18n="btn_send_whatsapp">إرسال واتساب</span>
+            </button>
+            <button type="button" class="btn-matrix-print" onclick="printSupplierMatrixReport()">
+              <i class="fa-solid fa-print"></i>
+              <span data-i18n="btn_print_report">طباعة / PDF</span>
+            </button>
+            <button type="button" class="btn-matrix-back" onclick="closeSupplierMatrixView()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span data-i18n="btn_back_main">رجوع للتفصيل</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="matrix-filters-panel">
+          <div class="matrix-period-chips">
+            <div class="m-chip active" data-mpreset="today" onclick="setMatrixPreset('today', this)" data-i18n="chip_today">اليوم</div>
+            <div class="m-chip" data-mpreset="yesterday" onclick="setMatrixPreset('yesterday', this)" data-i18n="chip_yesterday">أمس</div>
+            <div class="m-chip" data-mpreset="week" onclick="setMatrixPreset('week', this)" data-i18n="m_chip_week">هذا الأسبوع</div>
+            <div class="m-chip" data-mpreset="month" onclick="setMatrixPreset('month', this)" data-i18n="m_chip_month">هذا الشهر</div>
+            <div class="m-chip" data-mpreset="custom" onclick="toggleMatrixCustomDate(this)" data-i18n="chip_custom">📅 مخصص</div>
+          </div>
+
+          <div class="matrix-custom-date-bar" id="matrixCustomDateBar">
+            <label data-i18n="lbl_from">من:</label>
+            <input type="date" id="matrixFromDateInput">
+            <label data-i18n="lbl_to">إلى:</label>
+            <input type="date" id="matrixToDateInput">
+            <button type="button" onclick="applyMatrixCustomDate()" data-i18n="btn_apply">تطبيق</button>
+          </div>
+
+          <!-- فلتر Category (اختيار واحد فقط) تحت التاريخ في شاشة التقرير -->
+          <div class="matrix-category-filter-row">
+            <span class="matrix-cat-label">
+              <i class="fa-solid fa-layer-group" style="color:#facc15;"></i>
+              <span data-i18n="label_category">الفئة (Category):</span>
+            </span>
+            <div class="matrix-cat-chips" id="matrixCategoryChips"></div>
+          </div>
+
+          <div class="matrix-mode-bar">
+            <div class="matrix-metric-toggle" role="group" aria-label="Metric Mode">
+              <button type="button" class="m-metric-btn active" id="btnMatrixQty" onclick="setMatrixMetricMode('qty')">
+                <i class="fa-solid fa-cubes"></i>
+                <span data-i18n="btn_by_qty">عرض بالكمية</span>
+              </button>
+              <button type="button" class="m-metric-btn" id="btnMatrixVal" onclick="setMatrixMetricMode('val')">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <span data-i18n="btn_by_val">عرض بالقيمة</span>
+              </button>
+            </div>
+            <div class="matrix-date-badge" id="matrixDateBadge">2026-12-12</div>
+          </div>
+        </div>
+
+        <div class="pdf-exact-wrapper" id="pdfExactMatrixContainer">
+          <div class="status-msg" data-i18n="status_loading">جاري تحضير البيانات...</div>
+        </div>
       </div>
 
       <!-- 3. قسم التقرير مع أزرار تبديل العرض (مربعات / صفوف وأعمدة) -->
-      <div class="report-section">
+      <div class="report-section" id="mainReportSection">
         <div class="section-header-row">
           <div class="section-title" data-i18n="section_supplier_summary">
             <i class="fa-solid fa-folder-tree" style="color: var(--blue-accent);"></i> تقرير مبيعات الموردين (Supplier Sales Tree)
@@ -613,7 +1264,17 @@ const I18N = {
         kpi_total_sales: "إجمالي المبيعات",
         kpi_without_vat: "بدون ضريبة (Excl. VAT)",
         kpi_total_cost: "إجمالي التكلفة (Cost)",
-        kpi_margin: "هامش الربح (Margin)",
+        kpi_margin: "الربح الصافي والنسبة (Profit & Margin)",
+        btn_print_report: "طباعة / PDF",
+        btn_send_whatsapp: "إرسال واتساب",
+        btn_back_main: "رجوع",
+        m_chip_week: "هذا الأسبوع",
+        m_chip_month: "هذا الشهر",
+        lbl_from: "من:",
+        lbl_to: "إلى:",
+        btn_apply: "تطبيق",
+        btn_by_qty: "عرض بالكمية",
+        btn_by_val: "عرض بالقيمة",
         kpi_total_qty: "إجمالي القطع",
         section_supplier_summary: "تقرير مبيعات الموردين (Supplier Sales Tree)",
         status_loading: "جاري تحضير البيانات...",
@@ -661,7 +1322,17 @@ const I18N = {
         kpi_total_sales: "Total Sales",
         kpi_without_vat: "Excl. VAT",
         kpi_total_cost: "Total Cost",
-        kpi_margin: "Margin",
+        kpi_margin: "Net Profit & Margin",
+        btn_print_report: "Print / PDF",
+        btn_send_whatsapp: "Send WhatsApp",
+        btn_back_main: "Back",
+        m_chip_week: "This Week",
+        m_chip_month: "This Month",
+        lbl_from: "From:",
+        lbl_to: "To:",
+        btn_apply: "Apply",
+        btn_by_qty: "Show by Quantity",
+        btn_by_val: "Show by Value",
         kpi_total_qty: "Total Qty",
         section_supplier_summary: "Supplier Sales Tree Report",
         status_loading: "Loading data...",
@@ -709,7 +1380,17 @@ const I18N = {
         kpi_total_sales: "कुल बिक्री",
         kpi_without_vat: "कर के बिना",
         kpi_total_cost: "कुल लागत",
-        kpi_margin: "मार्जिन",
+        kpi_margin: "शुद्ध लाभ और मार्जिन",
+        btn_print_report: "प्रिंट / PDF",
+        btn_send_whatsapp: "व्हाट्सएप भेजें",
+        btn_back_main: "वापस",
+        m_chip_week: "इस सप्ताह",
+        m_chip_month: "इस महीने",
+        lbl_from: "से:",
+        lbl_to: "तक:",
+        btn_apply: "लागू करें",
+        btn_by_qty: "मात्रा के अनुसार",
+        btn_by_val: "मूल्य के अनुसार",
         kpi_total_qty: "कुल मात्रा",
         section_supplier_summary: "आपूर्तिकर्ता बिक्री रिपोर्ट",
         status_loading: "डेटा लोड हो रहा है...",
@@ -757,7 +1438,17 @@ const I18N = {
         kpi_total_sales: "کل فروخت",
         kpi_without_vat: "بغیر ٹیکس",
         kpi_total_cost: "کل لاگت",
-        kpi_margin: "مارجن",
+        kpi_margin: "خالص منافع اور مارجن",
+        btn_print_report: "پرنٹ / PDF",
+        btn_send_whatsapp: "واٹس ایپ بھیجیں",
+        btn_back_main: "واپس",
+        m_chip_week: "اس ہفتے",
+        m_chip_month: "اس مہینے",
+        lbl_from: "سے:",
+        lbl_to: "تک:",
+        btn_apply: "لاگو کریں",
+        btn_by_qty: "مقدار کے لحاظ سے",
+        btn_by_val: "مالیت کے لحاظ سے",
         kpi_total_qty: "کل مقدار",
         section_supplier_summary: "سپلائر سیلز ٹری رپورٹ",
         status_loading: "ڈیٹا لوڈ ہو رہا ہے...",
@@ -770,6 +1461,7 @@ const I18N = {
 
 const DESKTOP_BREAKPOINT = 992;
 const SIDEBAR_STORAGE_KEY = 'almoosa_sidebar_open';
+const ACCORDION_STATE_KEY = 'almoosa_nav_accordions_state_v1';
 
 function isDesktopViewport() {
   return window.innerWidth >= DESKTOP_BREAKPOINT;
@@ -788,6 +1480,55 @@ function saveSidebarOpen(isOpen) {
 
 let isDesktopSidebarOpen = loadSavedSidebarOpen();
 let isMobileSidebarOpen = false;
+
+function loadSavedAccordionStates() {
+  try {
+    const raw = localStorage.getItem(ACCORDION_STATE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveAccordionStates() {
+  try {
+    const items = Array.from(document.querySelectorAll('.sidebar .nav-item'));
+    const states = items
+      .map((item, idx) => ({
+        idx,
+        hasSubmenu: Boolean(item.querySelector('.nav-accordion-btn')),
+        open: item.classList.contains('open')
+      }))
+      .filter(x => x.hasSubmenu);
+    localStorage.setItem(ACCORDION_STATE_KEY, JSON.stringify(states));
+  } catch (_) {}
+}
+
+function applySavedAccordionStates() {
+  const saved = loadSavedAccordionStates();
+  if (!Array.isArray(saved) || !saved.length) return;
+  const items = Array.from(document.querySelectorAll('.sidebar .nav-item'));
+  saved.forEach(entry => {
+    const el = items[entry.idx];
+    if (el && el.querySelector('.nav-accordion-btn')) {
+      el.classList.toggle('open', Boolean(entry.open));
+    }
+  });
+}
+
+let accordionPersistenceBound = false;
+function bindAccordionPersistence() {
+  applySavedAccordionStates();
+  if (accordionPersistenceBound) return;
+  accordionPersistenceBound = true;
+  document.querySelectorAll('.sidebar .nav-accordion-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const navItem = btn.closest('.nav-item');
+      if (navItem) navItem.classList.toggle('open');
+      setTimeout(saveAccordionStates, 0);
+    });
+  });
+}
 
 function applySidebarState() {
   const layout = document.getElementById('appLayout');
@@ -813,55 +1554,7 @@ function toggleSidebar() {
   } else {
     isMobileSidebarOpen = !isMobileSidebarOpen;
   }
-  
-    const ACCORDION_STATE_KEY = 'almoosa_nav_accordions_state_v1';
-
-    function loadSavedAccordionStates() {
-      try {
-        const raw = localStorage.getItem(ACCORDION_STATE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function saveAccordionStates() {
-      try {
-        const items = Array.from(document.querySelectorAll('.sidebar .nav-item'));
-        const states = items
-          .map((item, idx) => ({
-            idx,
-            hasSubmenu: Boolean(item.querySelector('.nav-accordion-btn')),
-            open: item.classList.contains('open')
-          }))
-          .filter(x => x.hasSubmenu);
-        localStorage.setItem(ACCORDION_STATE_KEY, JSON.stringify(states));
-      } catch (_) {}
-    }
-
-    function applySavedAccordionStates() {
-      const saved = loadSavedAccordionStates();
-      if (!Array.isArray(saved) || !saved.length) return;
-      const items = Array.from(document.querySelectorAll('.sidebar .nav-item'));
-      saved.forEach(entry => {
-        const el = items[entry.idx];
-        if (el && el.querySelector('.nav-accordion-btn')) {
-          el.classList.toggle('open', Boolean(entry.open));
-        }
-      });
-    }
-
-    function bindAccordionPersistence() {
-      applySavedAccordionStates();
-      document.querySelectorAll('.sidebar .nav-accordion-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setTimeout(saveAccordionStates, 0);
-        });
-      });
-    }
-
-    applySidebarState();
-    bindAccordionPersistence();
+  applySidebarState();
 }
 
 function closeSidebar() {
@@ -897,6 +1590,16 @@ function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
 }
 
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[ch]));
+}
+
 function changeLanguage(lang) {
     currentLang = I18N[lang] ? lang : 'ar';
     localStorage.setItem('app_lang', currentLang);
@@ -927,6 +1630,7 @@ document.addEventListener('DOMContentLoaded', () => {
     isDesktopSidebarOpen = loadSavedSidebarOpen();
     isMobileSidebarOpen = false;
     applySidebarState();
+    bindAccordionPersistence();
 
     const savedLang = localStorage.getItem('app_lang') || 'ar';
     changeLanguage(savedLang);
@@ -1248,20 +1952,42 @@ function populateDropdowns() {
 function buildCheckboxes(containerId, dataSet, btnTextId) {
     const container = document.getElementById(containerId);
     container.innerHTML = '';
+
+    if (containerId === 'level3Content') {
+        const allLabelText = currentLang === 'ar' ? 'الكل (All)' : 'All';
+        const allDiv = document.createElement('label');
+        allDiv.className = 'checkbox-item';
+        allDiv.innerHTML = `<input type="radio" name="singleCategoryRadio" data-role="single-cat" value="" checked onchange="onSingleCategoryChange('${containerId}', '${btnTextId}')"> <b>${escapeHtml(allLabelText)}</b>`;
+        container.appendChild(allDiv);
+
+        Array.from(dataSet).sort().forEach(val => {
+            const lbl = document.createElement('label');
+            lbl.className = 'checkbox-item';
+            lbl.innerHTML = `<input type="radio" name="singleCategoryRadio" data-role="single-cat" value="${escapeHtml(val)}" onchange="onSingleCategoryChange('${containerId}', '${btnTextId}')"> ${escapeHtml(val)}`;
+            container.appendChild(lbl);
+        });
+        updateButtonText(containerId, btnTextId);
+        return;
+    }
     
     const allDiv = document.createElement('label');
     allDiv.className = 'checkbox-item';
-    allDiv.innerHTML = `<input type="checkbox" data-role="select-all" checked onchange="toggleSelectAll(this, '${containerId}', '${btnTextId}')"> <b>${t('text_select_all')}</b>`;
+    allDiv.innerHTML = `<input type="checkbox" data-role="select-all" checked onchange="toggleSelectAll(this, '${containerId}', '${btnTextId}')"> <b>${escapeHtml(t('text_select_all'))}</b>`;
     container.appendChild(allDiv);
 
     Array.from(dataSet).sort().forEach(val => {
-        const safeVal = String(val).replace(/"/g, '&quot;');
+        const displayVal = String(val).trim().toUpperCase() === 'MIX' ? 'MIX ( DAMAGE )' : val;
         const lbl = document.createElement('label');
         lbl.className = 'checkbox-item';
-        lbl.innerHTML = `<input type="checkbox" data-role="filter-item" value="${safeVal}" checked onchange="updateButtonText('${containerId}', '${btnTextId}')"> ${val}`;
+        lbl.innerHTML = `<input type="checkbox" data-role="filter-item" value="${escapeHtml(val)}" checked onchange="updateButtonText('${containerId}', '${btnTextId}')"> ${escapeHtml(displayVal)}`;
         container.appendChild(lbl);
     });
     updateButtonText(containerId, btnTextId);
+}
+
+function onSingleCategoryChange(containerId, btnTextId) {
+    updateButtonText(containerId, btnTextId);
+    document.getElementById(containerId)?.classList.remove('open');
 }
 
 function toggleSelectAll(masterCheckbox, containerId, btnTextId) {
@@ -1272,10 +1998,20 @@ function toggleSelectAll(masterCheckbox, containerId, btnTextId) {
 }
 
 function updateButtonText(containerId, btnTextId) {
+    const btnText = document.getElementById(btnTextId);
+
+    if (containerId === 'level3Content') {
+        const selectedRadio = document.querySelector(`#${containerId} input[data-role="single-cat"]:checked`);
+        if (btnText) {
+            btnText.textContent = (selectedRadio && selectedRadio.value) ? selectedRadio.value : t('text_all_selected');
+        }
+        renderReports();
+        return;
+    }
+
     const itemCheckboxes = Array.from(document.querySelectorAll(`#${containerId} input[data-role="filter-item"]`));
     const selectAllCb = document.querySelector(`#${containerId} input[data-role="select-all"]`);
     const checked = itemCheckboxes.filter(cb => cb.checked);
-    const btnText = document.getElementById(btnTextId);
 
     if (selectAllCb && itemCheckboxes.length > 0) {
         selectAllCb.checked = checked.length === itemCheckboxes.length;
@@ -1294,6 +2030,10 @@ function updateButtonText(containerId, btnTextId) {
 }
 
 function getSelectedValues(containerId) {
+    if (containerId === 'level3Content') {
+        const selectedRadio = document.querySelector(`#${containerId} input[data-role="single-cat"]:checked`);
+        return (selectedRadio && selectedRadio.value) ? [selectedRadio.value] : [];
+    }
     const itemCheckboxes = Array.from(document.querySelectorAll(`#${containerId} input[data-role="filter-item"]`));
     return itemCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
 }
@@ -1357,7 +2097,7 @@ function renderReports() {
         treeData[supName].genders[gKey].cost += row.total_cost;
         treeData[supName].genders[gKey].qty += row.total_qty;
 
-        const grpName = row.group || "غير محدد";
+        const grpName = (String(row.group || '').trim().toUpperCase() === 'MIX') ? 'MIX ( DAMAGE )' : (row.group || "غير محدد");
         if (!treeData[supName].genders[gKey].groups[grpName]) {
             treeData[supName].genders[gKey].groups[grpName] = { sales: 0, withoutVat: 0, cost: 0, qty: 0 };
         }
@@ -1367,12 +2107,13 @@ function renderReports() {
         treeData[supName].genders[gKey].groups[grpName].qty += row.total_qty;
     });
 
-    const grandMargin = grandWithoutVat > 0 ? ((grandWithoutVat - grandCost) / grandWithoutVat) * 100 : 0;
+    const grandProfit = grandWithoutVat - grandCost;
+    const grandMargin = grandWithoutVat > 0 ? (grandProfit / grandWithoutVat) * 100 : 0;
 
     document.getElementById('kpiTotalSales').textContent = grandSales.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
     document.getElementById('kpiWithoutVat').textContent = grandWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
     document.getElementById('kpiTotalCost').textContent = grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
-    document.getElementById('kpiMargin').textContent = grandMargin.toFixed(2) + '%';
+    document.getElementById('kpiMargin').textContent = `${grandProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grandMargin.toFixed(2)}%)`;
     document.getElementById('kpiTotalQty').textContent = grandQty.toLocaleString('en-US') + ' Pcs';
 
     const treeContainer = document.getElementById('treeContainer');
@@ -1385,9 +2126,9 @@ function renderReports() {
     const noDataText = t('status_no_data');
 
     if (sortedSuppliers.length === 0) {
-        treeContainer.innerHTML = `<div class="status-msg">${noDataText}</div>`;
+        treeContainer.innerHTML = `<div class="status-msg">${escapeHtml(noDataText)}</div>`;
         if (thead) thead.innerHTML = '';
-        if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;">${noDataText}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;">${escapeHtml(noDataText)}</td></tr>`;
         if (tfoot) tfoot.innerHTML = '';
         return;
     }
@@ -1402,20 +2143,21 @@ function renderReports() {
 
     sortedSuppliers.forEach(sup => {
         const supItem = treeData[sup];
-        const supplierMargin = supItem.withoutVat > 0 ? ((supItem.withoutVat - supItem.cost) / supItem.withoutVat) * 100 : 0;
+        const supplierProfit = supItem.withoutVat - supItem.cost;
+        const supplierMargin = supItem.withoutVat > 0 ? (supplierProfit / supItem.withoutVat) * 100 : 0;
 
         const isSupExpanded = expandedTableSuppliers.has(sup);
         tableRowsHTML += `
             <tr class="expandable-row ${isSupExpanded ? 'is-open' : ''}" onclick="toggleTableSupplier('${encodeURIComponent(sup)}')">
                 <td>
                     <span class="row-caret"><i class="fa-solid ${isSupExpanded ? 'fa-chevron-down' : 'fa-chevron-left'}"></i></span>
-                    <i class="fa-solid fa-truck-fast" style="color:var(--blue-accent); margin-inline-end:4px;"></i> ${sup}
+                    <i class="fa-solid fa-truck-fast" style="color:var(--blue-accent); margin-inline-end:4px;"></i> ${escapeHtml(sup)}
                 </td>
                 <td>${supItem.qty.toLocaleString('en-US')} Pcs</td>
                 <td class="tbl-pill-sales">${supItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                 <td>${supItem.withoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                <td>${supItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                <td><span class="tbl-pill-margin">${supplierMargin.toFixed(2)}%</span></td>
+                <td><span class="tbl-pill-cost">${supItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                <td><span class="tbl-pill-margin">${supplierProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${supplierMargin.toFixed(2)}%)</span></td>
             </tr>
         `;
 
@@ -1424,7 +2166,8 @@ function renderReports() {
 
         sortedGenders.forEach(gKey => {
             const gItem = supItem.genders[gKey];
-            const genderMargin = gItem.withoutVat > 0 ? ((gItem.withoutVat - gItem.cost) / gItem.withoutVat) * 100 : 0;
+            const genderProfit = gItem.withoutVat - gItem.cost;
+            const genderMargin = gItem.withoutVat > 0 ? (genderProfit / gItem.withoutVat) * 100 : 0;
             const genderCompoundKey = `${sup}||${gKey}`;
             const isGenExpanded = expandedTableGenders.has(genderCompoundKey);
 
@@ -1433,13 +2176,13 @@ function renderReports() {
                     <tr class="expandable-row sub-row ${isGenExpanded ? 'is-open' : ''}" onclick="toggleTableGender('${encodeURIComponent(genderCompoundKey)}')">
                         <td>
                             <span class="row-caret"><i class="fa-solid ${isGenExpanded ? 'fa-chevron-down' : 'fa-chevron-left'}"></i></span>
-                            <i class="fa-solid ${gItem.icon}" style="color:${gItem.color}; margin-inline-end:4px;"></i> ${gKey}
+                            <i class="fa-solid ${escapeHtml(gItem.icon)}" style="color:${escapeHtml(gItem.color)}; margin-inline-end:4px;"></i> ${escapeHtml(gKey)}
                         </td>
                         <td>${gItem.qty.toLocaleString('en-US')} Pcs</td>
                         <td class="tbl-pill-sales">${gItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                         <td>${gItem.withoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                        <td>${gItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                        <td><span class="tbl-pill-margin">${genderMargin.toFixed(2)}%</span></td>
+                        <td><span class="tbl-pill-cost">${gItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                        <td><span class="tbl-pill-margin">${genderProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${genderMargin.toFixed(2)}%)</span></td>
                     </tr>
                 `;
             }
@@ -1449,25 +2192,26 @@ function renderReports() {
 
             sortedGroups.forEach(grp => {
                 const grpItem = gItem.groups[grp];
-                const grpMargin = grpItem.withoutVat > 0 ? ((grpItem.withoutVat - grpItem.cost) / grpItem.withoutVat) * 100 : 0;
+                const grpProfit = grpItem.withoutVat - grpItem.cost;
+                const grpMargin = grpItem.withoutVat > 0 ? (grpProfit / grpItem.withoutVat) * 100 : 0;
                 
                 groupsHTML += `
                     <div class="group-node">
                         <div class="group-name">
-                            <span><i class="fa-solid fa-folder-open"></i> ${grp}</span>
+                            <span><i class="fa-solid fa-folder-open"></i> ${escapeHtml(grp)}</span>
                             <span style="color:var(--blue-accent); font-size:12px;">${grpItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</span>
                         </div>
                         <div class="group-node-metrics">
                             <div class="metric-cell m-cost">
-                                <label>${lblCost}</label>
+                                <label>${escapeHtml(lblCost)}</label>
                                 <span>${grpItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
                             </div>
                             <div class="metric-cell m-margin">
-                                <label>${lblMargin}</label>
-                                <span>${grpMargin.toFixed(2)}%</span>
+                                <label>${escapeHtml(lblMargin)}</label>
+                                <span>${grpProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} (${grpMargin.toFixed(2)}%)</span>
                             </div>
                             <div class="metric-cell m-qty">
-                                <label>${lblQty}</label>
+                                <label>${escapeHtml(lblQty)}</label>
                                 <span>${grpItem.qty} Pcs</span>
                             </div>
                         </div>
@@ -1477,12 +2221,12 @@ function renderReports() {
                 if (isSupExpanded && isGenExpanded) {
                     tableRowsHTML += `
                         <tr class="leaf-row">
-                            <td><i class="fa-solid fa-folder-open" style="color:var(--blue-accent); margin-inline-end:4px;"></i> ${grp}</td>
+                            <td><i class="fa-solid fa-folder-open" style="color:var(--blue-accent); margin-inline-end:4px;"></i> ${escapeHtml(grp)}</td>
                             <td>${grpItem.qty.toLocaleString('en-US')} Pcs</td>
                             <td class="tbl-pill-sales">${grpItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                             <td>${grpItem.withoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                            <td>${grpItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                            <td><span class="tbl-pill-margin">${grpMargin.toFixed(2)}%</span></td>
+                            <td><span class="tbl-pill-cost">${grpItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                            <td><span class="tbl-pill-margin">${grpProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grpMargin.toFixed(2)}%)</span></td>
                         </tr>
                     `;
                 }
@@ -1492,7 +2236,7 @@ function renderReports() {
                 <div class="gender-accordion">
                     <div class="gender-header" onclick="toggleAccordion(this)">
                         <div class="gender-title">
-                            <i class="fa-solid ${gItem.icon}" style="color:${gItem.color};"></i> ${gKey}
+                            <i class="fa-solid ${escapeHtml(gItem.icon)}" style="color:${escapeHtml(gItem.color)};"></i> ${escapeHtml(gKey)}
                         </div>
                         <div style="display:flex; align-items:center; gap:8px;">
                             <span style="font-size:11px; font-weight:800;">${gItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</span>
@@ -1511,26 +2255,26 @@ function renderReports() {
                 <div class="tree-supplier-header" onclick="toggleAccordion(this)">
                     <div class="tree-supplier-top-row">
                         <div class="tree-supplier-title">
-                            <i class="fa-solid fa-truck-fast"></i> ${sup}
+                            <i class="fa-solid fa-truck-fast"></i> ${escapeHtml(sup)}
                         </div>
                         <i class="fa-solid fa-chevron-down arrow-icon" style="font-size:12px; color:var(--text-muted);"></i>
                     </div>
                     <div class="metrics-badge-grid">
                         <span class="box-sales">
-                            <label>${lblTotalSales}</label>
+                            <label>${escapeHtml(lblTotalSales)}</label>
                             <b>${supItem.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</b>
                         </span>
                         <span class="box-novat">
-                            <label>${lblWithoutVat}</label>
+                            <label>${escapeHtml(lblWithoutVat)}</label>
                             <b>${supItem.withoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</b>
                         </span>
                         <span class="box-cost">
-                            <label>${lblCost}</label>
+                            <label>${escapeHtml(lblCost)}</label>
                             <b>${supItem.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</b>
                         </span>
                         <span class="box-margin">
-                            <label>${lblMargin}</label>
-                            <b>${supplierMargin.toFixed(2)}%</b>
+                            <label>${escapeHtml(lblMargin)}</label>
+                            <b>${supplierProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${supplierMargin.toFixed(2)}%)</b>
                         </span>
                     </div>
                 </div>
@@ -1547,23 +2291,23 @@ function renderReports() {
 
         thead.innerHTML = `
             <tr>
-                <th>${colSupplier}</th>
-                <th>${lblQty}</th>
-                <th>${lblTotalSales}</th>
-                <th>${lblWithoutVat}</th>
-                <th>${lblCost}</th>
-                <th>${lblMargin}</th>
+                <th>${escapeHtml(colSupplier)}</th>
+                <th>${escapeHtml(lblQty)}</th>
+                <th>${escapeHtml(lblTotalSales)}</th>
+                <th>${escapeHtml(lblWithoutVat)}</th>
+                <th>${escapeHtml(lblCost)}</th>
+                <th>${escapeHtml(lblMargin)}</th>
             </tr>
         `;
         tbody.innerHTML = tableRowsHTML;
         tfoot.innerHTML = `
             <tr>
-                <td>${colTotal}</td>
+                <td>${escapeHtml(colTotal)}</td>
                 <td>${grandQty.toLocaleString('en-US')} Pcs</td>
                 <td>${grandSales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                 <td>${grandWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                <td>${grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                <td>${grandMargin.toFixed(2)}%</td>
+                <td><span class="tbl-pill-cost">${grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                <td><span class="tbl-pill-margin">${grandProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grandMargin.toFixed(2)}%)</span></td>
             </tr>
         `;
     }
@@ -1594,6 +2338,524 @@ function toggleAccordion(headerEl) {
         }
     }
 }
+
+// =========================================================================
+// تقرير مبيعات الموردين حسب الفروع: Report ( Supplier & Stores )
+// =========================================================================
+let matrixMetricMode = 'qty';
+let matrixFromDate = '';
+let matrixToDate = '';
+let matrixRawRows = [];
+let selectedMatrixCategory = '';
+
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[ch]));
+}
+
+function extractBranchCode(branchStr) {
+    if (!branchStr) return '000';
+    const str = String(branchStr).trim();
+    const match = str.match(/^(\d{3})\b/) || str.match(/(\d{3})/);
+    if (match) return match[1];
+    return str;
+}
+
+function getActiveMainPreset() {
+    const activeChip = document.querySelector('.chip.active');
+    if (activeChip && activeChip.dataset.preset) return activeChip.dataset.preset;
+    return localStorage.getItem('sales_filter_preset') || 'today';
+}
+
+function openSupplierMatrixView() {
+    document.getElementById('mainHeroCard')?.classList.add('view-hidden');
+    document.getElementById('mainReportSection')?.classList.add('view-hidden');
+    document.getElementById('matrixReportView')?.classList.remove('view-hidden');
+
+    matrixMetricMode = 'qty';
+    syncMatrixMetricButtons();
+    selectedMatrixCategory = '';
+
+    const activePreset = getActiveMainPreset();
+    const validPresets = ['today', 'yesterday', 'week', 'month', 'custom'];
+    const targetPreset = validPresets.includes(activePreset) ? activePreset : 'today';
+
+    document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+    const chipEl = document.querySelector(`.m-chip[data-mpreset="${targetPreset}"]`);
+    if (chipEl) chipEl.classList.add('active');
+
+    if (targetPreset === 'custom' && currentQueryFrom && currentQueryTo) {
+        matrixFromDate = currentQueryFrom;
+        matrixToDate = currentQueryTo;
+        document.getElementById('matrixCustomDateBar')?.classList.add('open');
+        document.getElementById('matrixFromDateInput').value = matrixFromDate;
+        document.getElementById('matrixToDateInput').value = matrixToDate;
+        updateMatrixDateBadge();
+        fetchAndRenderSupplierMatrix();
+    } else {
+        setMatrixPreset(targetPreset === 'custom' ? 'today' : targetPreset, chipEl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeSupplierMatrixView() {
+    document.getElementById('matrixReportView')?.classList.add('view-hidden');
+    document.getElementById('mainHeroCard')?.classList.remove('view-hidden');
+    document.getElementById('mainReportSection')?.classList.remove('view-hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMatrixMetricMode(mode) {
+    matrixMetricMode = mode === 'val' ? 'val' : 'qty';
+    syncMatrixMetricButtons();
+    renderSupplierMatrixTable();
+}
+
+function syncMatrixMetricButtons() {
+    const btnQty = document.getElementById('btnMatrixQty');
+    const btnVal = document.getElementById('btnMatrixVal');
+    if (btnQty) btnQty.classList.toggle('active', matrixMetricMode === 'qty');
+    if (btnVal) btnVal.classList.toggle('active', matrixMetricMode === 'val');
+}
+
+function toggleMatrixCustomDate(el) {
+    document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const bar = document.getElementById('matrixCustomDateBar');
+    if (bar) {
+        bar.classList.add('open');
+        const fInput = document.getElementById('matrixFromDateInput');
+        const tInput = document.getElementById('matrixToDateInput');
+        if (fInput && !fInput.value) fInput.value = matrixFromDate || formatDateStr(new Date());
+        if (tInput && !tInput.value) tInput.value = matrixToDate || formatDateStr(new Date());
+    }
+}
+
+function applyMatrixCustomDate() {
+    const fVal = document.getElementById('matrixFromDateInput')?.value;
+    const tVal = document.getElementById('matrixToDateInput')?.value;
+    if (!fVal || !tVal) return;
+    matrixFromDate = fVal <= tVal ? fVal : tVal;
+    matrixToDate = fVal <= tVal ? tVal : fVal;
+    updateMatrixDateBadge();
+    fetchAndRenderSupplierMatrix();
+}
+
+function setMatrixPreset(preset, el) {
+    document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.getElementById('matrixCustomDateBar')?.classList.remove('open');
+
+    const today = new Date();
+    let start = new Date(today);
+    let end = new Date(today);
+
+    if (preset === 'today') {
+        start = new Date(today);
+        end = new Date(today);
+    } else if (preset === 'yesterday') {
+        start = new Date(today);
+        start.setDate(today.getDate() - 1);
+        end = new Date(start);
+    } else if (preset === 'week') {
+        const dayOfWeek = today.getDay();
+        const diffToSat = (dayOfWeek + 1) % 7;
+        start = new Date(today);
+        start.setDate(today.getDate() - diffToSat);
+        end = new Date(today);
+    } else if (preset === 'month') {
+        start = new Date(today.getFullYear(), today.getMonth(), 1);
+        end = new Date(today);
+    }
+
+    matrixFromDate = formatDateStr(start);
+    matrixToDate = formatDateStr(end);
+    updateMatrixDateBadge();
+    fetchAndRenderSupplierMatrix();
+}
+
+function updateMatrixDateBadge() {
+    const badge = document.getElementById('matrixDateBadge');
+    if (!badge) return;
+    badge.textContent = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate}  →  ${matrixToDate}`;
+}
+
+async function fetchAndRenderSupplierMatrix() {
+    const container = document.getElementById('pdfExactMatrixContainer');
+    if (container) {
+        container.innerHTML = `<div class="status-msg"><i class="fa-solid fa-spinner fa-spin"></i> ${escapeHtml(t('status_loading'))}</div>`;
+    }
+
+    if (matrixFromDate === currentQueryFrom && matrixToDate === currentQueryTo && rawSupplierData.length > 0) {
+        matrixRawRows = rawSupplierData;
+        buildMatrixCategoryChips();
+        renderSupplierMatrixTable();
+        return;
+    }
+
+    matrixRawRows = [];
+    try {
+        const res = await fetch(`${CONFIG.serverUrl}/api/method/get_supplier_sales_summary?from_date=${encodeURIComponent(matrixFromDate)}&to_date=${encodeURIComponent(matrixToDate)}`, {
+            method: "GET",
+            headers: {
+                "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`,
+                "X-Frappe-Site-Name": window.location.hostname
+            }
+        });
+
+        if (res.ok) {
+            const jsonRes = await res.json();
+            const fetchedRows = jsonRes.message?.data || jsonRes.message || [];
+            matrixRawRows = (Array.isArray(fetchedRows) ? fetchedRows : []).map(row => {
+                const itemGrp = row.item_group || "";
+                const parts = itemGrp.split('.');
+                let category = row.category || row.Category || (parts.length >= 3 ? parts[2] : "N/A");
+                let group = row.group || row.Group || (parts.length >= 4 ? parts[3] : (parts.length > 0 ? parts[parts.length - 1] : "N/A"));
+                return {
+                    supplier: row.supplier || row.Supplier || "مورد غير محدد",
+                    branch: row.branch || row.Branch || row.warehouse || row.pos_profile || "000",
+                    category: String(category || "N/A").trim(),
+                    group: String(group || "N/A").trim().toUpperCase(),
+                    item_group: itemGrp,
+                    total_sales: parseFloat(row.total_sales || row.Total_Sales || row.sales || 0),
+                    total_qty: parseFloat(row.total_qty || row.Total_Qty || row.qty || 0)
+                };
+            });
+        }
+    } catch (err) {
+        console.error("Supplier Matrix API Error:", err);
+    }
+
+    buildMatrixCategoryChips();
+    renderSupplierMatrixTable();
+}
+
+function buildMatrixCategoryChips() {
+    const chipsContainer = document.getElementById('matrixCategoryChips');
+    if (!chipsContainer) return;
+
+    const catSet = new Set();
+    matrixRawRows.forEach(r => {
+        const cat = String(r.category || '').trim();
+        if (cat && cat !== 'N/A') catSet.add(cat);
+    });
+
+    if (selectedMatrixCategory && !catSet.has(selectedMatrixCategory)) {
+        selectedMatrixCategory = '';
+    }
+
+    const isAllActive = !selectedMatrixCategory;
+    const allLabel = currentLang === 'ar' ? 'الكل (All)' : 'All';
+
+    let htmlChips = `<button type="button" class="m-cat-chip ${isAllActive ? 'active' : ''}" onclick="selectMatrixCategory('__ALL__')">${escapeHtml(allLabel)}</button>`;
+
+    Array.from(catSet).sort().forEach(cat => {
+        const isActive = selectedMatrixCategory === cat;
+        const safeCat = encodeURIComponent(cat);
+        const displayCat = cat.toUpperCase() === 'MIX' ? 'MIX ( DAMAGE )' : cat;
+        htmlChips += `<button type="button" class="m-cat-chip ${isActive ? 'active' : ''}" onclick="selectMatrixCategory('${safeCat}')">${escapeHtml(displayCat)}</button>`;
+    });
+
+    chipsContainer.innerHTML = htmlChips;
+}
+
+function selectMatrixCategory(encodedCat) {
+    if (encodedCat === '__ALL__') {
+        selectedMatrixCategory = '';
+    } else {
+        selectedMatrixCategory = decodeURIComponent(encodedCat);
+    }
+    buildMatrixCategoryChips();
+    renderSupplierMatrixTable();
+}
+
+function renderSupplierMatrixTable() {
+    const container = document.getElementById('pdfExactMatrixContainer');
+    if (!container) return;
+
+    const noDataText = t('status_no_data');
+    if (!matrixRawRows || matrixRawRows.length === 0) {
+        container.innerHTML = `<div class="status-msg">${escapeHtml(noDataText)}</div>`;
+        return;
+    }
+
+    const activeCategory = String(selectedMatrixCategory || '').trim();
+    const filteredRows = matrixRawRows.filter(row => {
+        if (!activeCategory) return true;
+        return String(row.category || '').trim() === activeCategory;
+    });
+
+    if (filteredRows.length === 0) {
+        container.innerHTML = `<div class="status-msg">${escapeHtml(noDataText)}</div>`;
+        return;
+    }
+
+    const storeTotalsQty = {};
+    const storeTotalsVal = {};
+    const supplierStats = {};
+    const excludedGroups = new Set(["SHOPPING BAG", "SUIT COVER"]);
+    const normalizeMixLabel = (val, fallback = "OTHER") => {
+        const clean = String(val || fallback).trim().toUpperCase();
+        return clean === "MIX" ? "MIX ( DAMAGE )" : clean;
+    };
+    const normalizeGroupLabel = (g) => normalizeMixLabel(g, "OTHER");
+
+    filteredRows.forEach(row => {
+        const grpCheck = String(row.group || '').trim().toUpperCase();
+        if (excludedGroups.has(grpCheck)) return;
+
+        const supName = normalizeGroupLabel(row.supplier || "OTHER");
+        const storeCode = extractBranchCode(row.branch);
+        const qty = Number(row.total_qty || 0);
+        const val = Number(row.total_sales || 0);
+
+        if (!storeTotalsQty[storeCode]) {
+            storeTotalsQty[storeCode] = 0;
+            storeTotalsVal[storeCode] = 0;
+        }
+        storeTotalsQty[storeCode] += qty;
+        storeTotalsVal[storeCode] += val;
+
+        if (!supplierStats[supName]) {
+            supplierStats[supName] = { totalQty: 0, totalVal: 0, stores: {} };
+        }
+        supplierStats[supName].totalQty += qty;
+        supplierStats[supName].totalVal += val;
+
+        if (!supplierStats[supName].stores[storeCode]) {
+            supplierStats[supName].stores[storeCode] = { qty: 0, val: 0 };
+        }
+        supplierStats[supName].stores[storeCode].qty += qty;
+        supplierStats[supName].stores[storeCode].val += val;
+    });
+
+    const isValMode = matrixMetricMode === 'val';
+
+    const storeCols = Object.keys(storeTotalsQty).sort((a, b) => {
+        return isValMode ? (storeTotalsVal[b] - storeTotalsVal[a]) : (storeTotalsQty[b] - storeTotalsQty[a]);
+    });
+
+    const sortedSuppliers = Object.keys(supplierStats).sort((a, b) => {
+        return isValMode ? (supplierStats[b].totalVal - supplierStats[a].totalVal) : (supplierStats[b].totalQty - supplierStats[a].totalQty);
+    });
+
+    if (sortedSuppliers.length === 0 || storeCols.length === 0) {
+        container.innerHTML = `<div class="status-msg">${escapeHtml(noDataText)}</div>`;
+        return;
+    }
+
+    const formatCell = (num, isVal) => {
+        if (!num || Math.abs(num) < 0.0001) return '';
+        if (isVal) {
+            return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+        return Math.round(num).toLocaleString('en-US');
+    };
+
+    const topLeftHeader = isValMode ? 'VALUE SOLD (SAR)' : 'QTY SOLD';
+
+    let grandAllStores = 0;
+    const colTopTotalsCells = storeCols.map(sCode => {
+        const sTotal = isValMode ? (storeTotalsVal[sCode] || 0) : (storeTotalsQty[sCode] || 0);
+        grandAllStores += sTotal;
+        return `<th>${formatCell(sTotal, isValMode) || '0'}</th>`;
+    }).join('');
+
+    const colHeaderCells = storeCols.map(sCode => `<th title="${escapeHtml(sCode)}">${escapeHtml(sCode)}</th>`).join('');
+
+    const bodyRowsHTML = sortedSuppliers.map(sup => {
+        const sObj = supplierStats[sup];
+        const rowTotal = isValMode ? sObj.totalVal : sObj.totalQty;
+        const dataCells = storeCols.map(sCode => {
+            const cellObj = sObj.stores[sCode];
+            const rawNum = cellObj ? (isValMode ? cellObj.val : cellObj.qty) : 0;
+            return `<td>${formatCell(rawNum, isValMode)}</td>`;
+        }).join('');
+
+        return `
+            <tr>
+                <td class="pdf-group-col" title="${escapeHtml(sup)}">${escapeHtml(sup)}</td>
+                ${dataCells}
+                <td class="pdf-total-col">${formatCell(rowTotal, isValMode) || '0'}</td>
+            </tr>
+        `;
+    }).join('');
+
+    const grandColCells = storeCols.map(sCode => {
+        const sTotal = isValMode ? (storeTotalsVal[sCode] || 0) : (storeTotalsQty[sCode] || 0);
+        return `<td>${formatCell(sTotal, isValMode) || '0'}</td>`;
+    }).join('');
+
+    const captionDate = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} TO ${matrixToDate}`;
+    const catLabelUpper = activeCategory ? activeCategory.toUpperCase() : 'ALL';
+    const modeTitleAr = isValMode
+        ? 'تقرير مبيعات الموردين حسب الفروع (بالقيمة - SAR)'
+        : 'تقرير مبيعات الموردين حسب الفروع (بالكمية - QTY)';
+    const modeBadgeEn = isValMode ? 'VALUE SOLD (SAR)' : 'QUANTITY SOLD (PCS)';
+    const printedAtStr = new Date().toLocaleString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    container.innerHTML = `
+        <div class="print-exec-header">
+            <div class="peh-right">
+                <div class="peh-company">شركة محمد عبدالله الموسى التجارية — الموسى ERP</div>
+                <div class="peh-sub">${escapeHtml(modeTitleAr)}${activeCategory ? ` (${escapeHtml(activeCategory)})` : ''}</div>
+            </div>
+            <div class="peh-left">
+                <div class="peh-badge">${escapeHtml(modeBadgeEn)} | ${escapeHtml(captionDate)}</div>
+                <div class="peh-meta">Printed: ${escapeHtml(printedAtStr)}</div>
+            </div>
+        </div>
+        <div class="pdf-sheet-caption">
+            <span>${escapeHtml(captionDate)} SALES BY ${escapeHtml(catLabelUpper)} -BRAND</span>
+            <span>ALMOOSA TRADING CO.</span>
+        </div>
+        <table class="pdf-exact-table">
+            <thead>
+                <tr class="pdf-row-yellow">
+                    <th class="pdf-group-col">${escapeHtml(topLeftHeader)}</th>
+                    ${colTopTotalsCells}
+                    <th class="pdf-total-col">${formatCell(grandAllStores, isValMode) || '0'}</th>
+                </tr>
+                <tr class="pdf-row-gray">
+                    <th class="pdf-group-col">SUPPLIER</th>
+                    ${colHeaderCells}
+                    <th class="pdf-total-col">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${bodyRowsHTML}
+            </tbody>
+            <tfoot>
+                <tr class="pdf-row-grand">
+                    <td class="pdf-group-col">Grand Total</td>
+                    ${grandColCells}
+                    <td class="pdf-total-col">${formatCell(grandAllStores, isValMode) || '0'}</td>
+                </tr>
+            </tfoot>
+        </table>
+    `;
+}
+
+function getSupplierMatrixBaseName() {
+    const periodPart = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} to ${matrixToDate}`;
+    const selectedCat = String(selectedMatrixCategory || '').trim();
+    const catPart = selectedCat ? selectedCat.toUpperCase() : 'ALL';
+    return `${periodPart} SALES BY ${catPart} -BRAND`;
+}
+
+function printSupplierMatrixReport() {
+    const prevTitle = document.title;
+    document.title = getSupplierMatrixBaseName();
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 1000);
+}
+
+function buildSupplierMatrixWhatsAppText() {
+    const table = document.querySelector('#pdfExactMatrixContainer table.pdf-exact-table');
+    const dateLabel = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} -> ${matrixToDate}`;
+    const catText = selectedMatrixCategory ? selectedMatrixCategory : 'All Categories';
+    const metricLabel = matrixMetricMode === 'val' ? 'VALUE SOLD (SAR)' : 'QTY SOLD (PCS)';
+
+    let lines = [
+        `*شركة محمد عبدالله الموسى التجارية*`,
+        `*Report ( Supplier & Stores )*`,
+        `📅 *الفترة:* ${dateLabel}`,
+        `🏷️ *الفئة (Category):* ${catText}`,
+        `📊 *المعيار:* ${metricLabel}`,
+        `------------------------------`
+    ];
+
+    if (table) {
+        const headerCells = Array.from(table.querySelectorAll('thead tr.pdf-row-gray th')).map(th => th.textContent.trim());
+        const bodyRows = Array.from(table.querySelectorAll('tbody tr'));
+        const grandCells = Array.from(table.querySelectorAll('tfoot tr.pdf-row-grand td')).map(td => td.textContent.trim());
+
+        bodyRows.forEach(tr => {
+            const cells = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+            if (cells.length >= 2) {
+                const sup = cells[0];
+                const total = cells[cells.length - 1];
+                const breakdown = [];
+                for (let i = 1; i < cells.length - 1; i++) {
+                    if (cells[i] && cells[i] !== '0') {
+                        breakdown.push(`${headerCells[i] || ''}: ${cells[i]}`);
+                    }
+                }
+                lines.push(`▪ *${sup}*: *${total}*${breakdown.length ? ` (${breakdown.join(' | ')})` : ''}`);
+            }
+        });
+
+        if (grandCells.length >= 2) {
+            lines.push(`------------------------------`);
+            lines.push(`✅ *Grand Total: ${grandCells[grandCells.length - 1]}*`);
+        }
+    }
+    return lines.join('\n');
+}
+
+async function shareSupplierMatrixViaWhatsApp() {
+    const btn = document.getElementById('btnShareMatrixWhatsapp');
+    const wrapper = document.getElementById('pdfExactMatrixContainer');
+    const textSummary = buildSupplierMatrixWhatsAppText();
+    const fileName = `${getSupplierMatrixBaseName()}.pdf`;
+
+    if (btn) btn.disabled = true;
+
+    try {
+        if (wrapper && window.html2canvas && window.jspdf && navigator.canShare) {
+            const clone = wrapper.cloneNode(true);
+            const execHdr = clone.querySelector('.print-exec-header');
+            if (execHdr) execHdr.style.display = 'flex';
+            clone.style.position = 'fixed';
+            clone.style.left = '-9999px';
+            clone.style.top = '0';
+            clone.style.width = '1120px';
+            clone.style.background = '#ffffff';
+            clone.style.padding = '16px';
+            document.body.appendChild(clone);
+
+            const canvas = await window.html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            document.body.removeChild(clone);
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            const pageW = pdf.internal.pageSize.getWidth() - 10;
+            const pageH = pdf.internal.pageSize.getHeight() - 10;
+            const imgProps = pdf.getImageProperties(canvas.toDataURL('image/png'));
+            const ratio = Math.min(pageW / imgProps.width, pageH / imgProps.height);
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 5, 5, imgProps.width * ratio, imgProps.height * ratio);
+
+            const pdfBlob = pdf.output('blob');
+            const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+            if (navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    files: [pdfFile],
+                    title: fileName,
+                    text: textSummary
+                });
+                if (btn) btn.disabled = false;
+                return;
+            }
+        }
+    } catch (err) {
+        if (err && err.name === 'AbortError') {
+            if (btn) btn.disabled = false;
+            return;
+        }
+        console.warn('File share fallback to WhatsApp link:', err);
+    }
+
+    if (btn) btn.disabled = false;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(textSummary)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
+
 </script>
 <script>
     window.addEventListener('storage', (e) => {

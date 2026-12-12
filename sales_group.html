@@ -192,10 +192,10 @@
         .chip {
             background: rgba(255, 255, 255, 0.08);
             border: 1.5px solid rgba(255, 255, 255, 0.2);
-            padding: 9px 6px;
+            padding: 10px 8px;
             border-radius: 12px;
-            font-size: 11.5px;
-            font-weight: 700;
+            font-size: 13px;
+            font-weight: 800;
             text-align: center;
             cursor: pointer;
             color: #e2e8f0;
@@ -237,14 +237,14 @@
             border: 1.5px solid rgba(255, 255, 255, 0.2);
             padding: 8px 12px;
             border-radius: 10px;
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 700;
             color: #fff;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            height: 38px;
+            height: 40px;
             width: 100%;
             box-sizing: border-box;
         }
@@ -385,9 +385,9 @@
             background: transparent;
             color: var(--text-muted);
             font-family: 'Cairo', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 7px 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
             display: inline-flex;
@@ -505,6 +505,13 @@
         .tbl-pill-sales {
             color: #0369a1;
             font-weight: 900;
+        }
+        .tbl-pill-cost {
+            background: rgba(239, 68, 68, 0.12);
+            color: #dc2626;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 800;
         }
         .tbl-pill-margin {
             background: rgba(16, 185, 129, 0.12);
@@ -642,7 +649,7 @@
         }
         .group-totals-badge span.box-sales { background: rgba(37, 99, 235, 0.08); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
         .group-totals-badge span.box-novat { background: rgba(14, 165, 233, 0.08); color: #0369a1; border-color: rgba(14, 165, 233, 0.2); }
-        .group-totals-badge span.box-cost { background: rgba(234, 88, 12, 0.08); color: #c2410c; border-color: rgba(234, 88, 12, 0.2); }
+        .group-totals-badge span.box-cost { background: rgba(239, 68, 68, 0.09); color: #dc2626; border-color: rgba(239, 68, 68, 0.25); }
         .group-totals-badge span.box-margin { background: rgba(16, 185, 129, 0.08); color: #047857; border-color: rgba(16, 185, 129, 0.2); }
 
         .group-totals-badge span label { font-size: 9.5px; opacity: 0.85; }
@@ -735,7 +742,7 @@
             gap: 2px;
             border: 1px solid transparent;
         }
-        .metric-cell.m-cost { background: rgba(234, 88, 12, 0.06); border-color: rgba(234, 88, 12, 0.15); color: #c2410c; }
+        .metric-cell.m-cost { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.22); color: #dc2626; }
         .metric-cell.m-margin { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.15); color: #047857; }
         .metric-cell.m-qty { background: rgba(37, 99, 235, 0.06); border-color: rgba(37, 99, 235, 0.15); color: #1d4ed8; }
 
@@ -769,8 +776,686 @@
             }
             .suppliers-grid-box { grid-template-columns: repeat(1, 1fr) !important; }
         }
+
+        /* شريط توضيح التاريخ والفترة المفلتر عليها */
+        .active-filter-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(186, 230, 253, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+        .active-filter-main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .active-filter-tag {
+            background: rgba(37, 99, 235, 0.45);
+            border: 1px solid rgba(186, 230, 253, 0.5);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+        .active-filter-dates {
+            color: #fde68a;
+            font-weight: 800;
+            direction: ltr;
+            display: inline-block;
+        }
+        .active-filter-sub {
+            font-size: 11px;
+            color: #e0f2fe;
+            font-weight: 700;
+        }
+        .kpi-profit-amount {
+            font-size: 13px;
+            font-weight: 800;
+            color: #34d399;
+            line-height: 1.2;
+        }
+
+
+        /* زر عرض التقرير الاحترافي تحت مربع الإجمالي */
+        .hero-report-action-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 4px;
+        }
+        .btn-open-matrix-report {
+            width: 100%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #1d4ed8 100%);
+            color: #ffffff;
+            border: 1.5px solid #7dd3fc;
+            border-radius: 13px;
+            padding: 14px 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16.5px;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.45);
+            transition: all 0.22s ease;
+        }
+        .btn-open-matrix-report:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.55);
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+        }
+        .btn-open-matrix-report i.badge-icon {
+            background: rgba(255, 255, 255, 0.18);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-grid;
+            place-items: center;
+            font-size: 15px;
+        }
+
+        /* شاشة/نافذة تقرير مبيعات المجموعة بالمصفوفة (مطابقة لتصميم الـ PDF) */
+        .matrix-report-view {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            border: 2px solid var(--border);
+        }
+        .matrix-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+        }
+        .matrix-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+        .matrix-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-matrix-back {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .btn-matrix-back:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .btn-matrix-print {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1.5px solid #334155;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .btn-matrix-print:hover {
+            background: #1e293b;
+        }
+        .btn-matrix-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            border: 1.5px solid #34d399;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+            transition: 0.2s;
+        }
+        .btn-matrix-whatsapp:hover {
+            background: linear-gradient(135deg, #22c55e 0%, #0f766e 100%);
+            transform: translateY(-1px);
+        }
+        .btn-matrix-whatsapp:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* فلاتر تقرير المصفوفة */
+        .matrix-filters-panel {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1.5px solid #38bdf8;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .matrix-period-chips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (min-width: 768px) {
+            .matrix-period-chips { grid-template-columns: repeat(5, 1fr); }
+        }
+        .m-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            color: #e2e8f0;
+            transition: all 0.2s;
+        }
+        .m-chip:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+        .m-chip.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #60a5fa;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .matrix-custom-date-bar {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(186, 230, 253, 0.25);
+        }
+        .matrix-custom-date-bar.open {
+            display: flex;
+        }
+        .matrix-custom-date-bar label {
+            color: #bae6fd;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+        .matrix-custom-date-bar input[type="date"] {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1.5px solid #38bdf8;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+        }
+        .matrix-custom-date-bar button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .matrix-mode-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .matrix-metric-toggle {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(186, 230, 253, 0.35);
+            border-radius: 11px;
+            padding: 4px;
+            gap: 4px;
+        }
+        .m-metric-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .m-metric-btn.active {
+            background: #facc15;
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+        }
+        .matrix-date-badge {
+            color: #fde68a;
+            font-size: 13px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(253, 230, 138, 0.3);
+            padding: 7px 14px;
+            border-radius: 9px;
+        }
+
+        /* تصميم الجدول المطابق لملف PDF بالملي بدون تمرير أفقي */
+        .pdf-exact-wrapper {
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            overflow-x: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            direction: ltr;
+            color: #000000;
+        }
+        .pdf-sheet-caption {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            font-size: clamp(10px, 1.3vw, 13px);
+            font-weight: 800;
+            color: #000000;
+            text-decoration: underline;
+            margin-bottom: 6px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+        .pdf-exact-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-family: 'Inter', 'Cairo', sans-serif;
+            font-size: clamp(8.5px, 1.05vw, 12px);
+            color: #000000;
+            background: #ffffff;
+        }
+        .pdf-exact-table th,
+        .pdf-exact-table td {
+            border: 1px solid #000000;
+            padding: 3px 2px;
+            text-align: center;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #000000;
+            height: 23px;
+        }
+        /* الصف الأول: QTY SOLD / VALUE SOLD باللون الأصفر الغامق الاحترافي */
+        .pdf-exact-table tr.pdf-row-yellow th,
+        .pdf-exact-table tr.pdf-row-yellow td {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
+            background-color: #ca8a04 !important;
+            color: #0f172a !important;
+            font-weight: 900;
+            font-size: clamp(8.5px, 1.05vw, 12px);
+            border-color: #0f172a !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        /* الصف الثاني: GROUP + أرقام الفروع أو الجنس أو البراند بلون أزرق سماوي احترافي */
+        .pdf-exact-table tr.pdf-row-gray th,
+        .pdf-exact-table tr.pdf-row-gray td {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+            background-color: #0369a1 !important;
+            color: #ffffff !important;
+            font-weight: 800;
+            font-size: clamp(8.5px, 1.05vw, 12px);
+            border-color: #0f172a !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        /* عمود GROUP الأول */
+        .pdf-exact-table td.pdf-group-col,
+        .pdf-exact-table th.pdf-group-col {
+            text-align: center;
+            font-weight: 800;
+            width: 17%;
+            min-width: 0;
+            padding: 3px 4px;
+        }
+        .pdf-exact-table tbody td.pdf-group-col {
+            background-color: #ffffff;
+        }
+        /* عمود Total الأخير */
+        .pdf-exact-table td.pdf-total-col,
+        .pdf-exact-table th.pdf-total-col {
+            font-weight: 800;
+            width: 7.5%;
+            min-width: 0;
+        }
+        @media (max-width: 767px) {
+            .matrix-report-view {
+                padding: 10px 6px;
+            }
+            .pdf-exact-wrapper {
+                padding: 4px;
+            }
+            .pdf-exact-table {
+                font-size: 7.5px;
+            }
+            .pdf-exact-table th,
+            .pdf-exact-table td {
+                padding: 2px 1px;
+                height: 20px;
+                letter-spacing: -0.3px;
+            }
+            .pdf-exact-table tr.pdf-row-yellow th,
+            .pdf-exact-table tr.pdf-row-gray th {
+                font-size: 7.5px;
+            }
+            .pdf-exact-table td.pdf-group-col,
+            .pdf-exact-table th.pdf-group-col {
+                width: 21%;
+                padding: 2px;
+            }
+            .pdf-exact-table td.pdf-total-col,
+            .pdf-exact-table th.pdf-total-col {
+                width: 8.5%;
+            }
+        }
+        /* صف Grand Total السفلي */
+        .pdf-exact-table tr.pdf-row-grand td {
+            background-color: #e0f2fe !important;
+            color: #0c4a6e !important;
+            font-weight: 900;
+            border-top: 2px solid #0369a1 !important;
+            border-bottom: 2px solid #0f172a !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        .pdf-exact-table tbody tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+        .pdf-exact-table tbody tr:hover td {
+            background-color: #e0f2fe;
+        }
+        .pdf-exact-table td.pdf-total-col {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 800;
+        }
+        .pdf-exact-table tr.pdf-row-yellow th.pdf-total-col {
+            background: #a16207 !important;
+            color: #ffffff !important;
+            font-weight: 900;
+        }
+        .pdf-exact-table tr.pdf-row-gray th.pdf-total-col {
+            background: #0c4a6e !important;
+            color: #ffffff !important;
+        }
+
+        /* ترويسة الطباعة الاحترافية (تظهر في الطباعة / PDF) */
+        .print-exec-header {
+            display: none;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 5mm 5mm 5mm 5mm;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                overflow: visible !important;
+            }
+            .sidebar,
+            .sidebar-backdrop,
+            .app-topbar,
+            #mainHeroCard,
+            #mainReportSection,
+            .matrix-topbar,
+            .matrix-topbar-actions,
+            .matrix-filters-panel {
+                display: none !important;
+            }
+            .app-layout,
+            .app-main-content,
+            .mobile-container {
+                display: block !important;
+                position: static !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100% !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            #matrixReportView {
+                display: flex !important;
+                flex-direction: column !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 198mm !important;
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+            .print-exec-header {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
+                border: 1.5px solid #0f172a !important;
+                color: #0f172a !important;
+                padding: 9px 15px !important;
+                border-radius: 7px !important;
+                margin-bottom: 6px !important;
+                flex-shrink: 0 !important;
+                direction: rtl;
+            }
+            .print-exec-header .peh-right {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                text-align: right;
+            }
+            .print-exec-header .peh-company {
+                font-family: 'Cairo', sans-serif;
+                font-size: 14px;
+                font-weight: 900;
+                color: #0f172a !important;
+            }
+            .print-exec-header .peh-sub {
+                font-family: 'Cairo', sans-serif;
+                font-size: 10.5px;
+                font-weight: 800;
+                color: #0f172a !important;
+            }
+            .print-exec-header .peh-left {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 2px;
+                direction: ltr;
+            }
+            .print-exec-header .peh-badge {
+                background: #0f172a !important;
+                color: #facc15 !important;
+                padding: 3px 10px;
+                border-radius: 5px;
+                font-family: 'Inter', 'Cairo', sans-serif;
+                font-size: 10.5px;
+                font-weight: 800;
+            }
+            .print-exec-header .peh-meta {
+                font-family: 'Inter', 'Cairo', sans-serif;
+                font-size: 9px;
+                color: #0f172a !important;
+                font-weight: 800;
+            }
+            .pdf-exact-wrapper {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                border: 1.5px solid #0f172a !important;
+                border-radius: 5px !important;
+                padding: 6px !important;
+                background: #ffffff !important;
+                width: 100% !important;
+                min-height: 178mm !important;
+                overflow: visible !important;
+            }
+            .pdf-sheet-caption {
+                font-size: 10px !important;
+                color: #0f172a !important;
+                text-decoration: none !important;
+                border-bottom: 1.5px solid #ca8a04 !important;
+                padding-bottom: 3px !important;
+                margin-bottom: 5px !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                flex-shrink: 0 !important;
+            }
+            .pdf-exact-table {
+                width: 100% !important;
+                height: 100% !important;
+                flex: 1 1 auto !important;
+                table-layout: fixed !important;
+                font-size: 9px !important;
+                border-collapse: collapse !important;
+            }
+            .pdf-exact-table thead {
+                display: table-header-group !important;
+            }
+            .pdf-exact-table tfoot {
+                display: table-row-group !important;
+            }
+            .pdf-exact-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .pdf-exact-table th,
+            .pdf-exact-table td {
+                border: 0.75pt solid #334155 !important;
+                padding: 4px 2px !important;
+                height: auto !important;
+                font-size: 9px !important;
+                white-space: nowrap !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+            .pdf-exact-table td.pdf-group-col,
+            .pdf-exact-table th.pdf-group-col {
+                width: 16% !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                text-align: left !important;
+                padding-left: 5px !important;
+            }
+            .pdf-exact-table td.pdf-total-col,
+            .pdf-exact-table th.pdf-total-col {
+                width: 7% !important;
+            }
+            .pdf-exact-table tr.pdf-row-yellow th {
+                background: #ca8a04 !important;
+                color: #0f172a !important;
+                font-weight: 900 !important;
+                font-size: 9px !important;
+            }
+            .pdf-exact-table tr.pdf-row-yellow th.pdf-total-col {
+                background: #a16207 !important;
+                color: #ffffff !important;
+            }
+            .pdf-exact-table tr.pdf-row-gray th {
+                background: #0284c7 !important;
+                color: #ffffff !important;
+                font-size: 9px !important;
+            }
+            .pdf-exact-table tr.pdf-row-gray th.pdf-total-col {
+                background: #0c4a6e !important;
+                color: #ffffff !important;
+            }
+            .pdf-exact-table tbody tr:nth-child(even) td {
+                background-color: #f1f5f9 !important;
+            }
+            .pdf-exact-table tbody td.pdf-group-col {
+                font-weight: 800 !important;
+                color: #0f172a !important;
+            }
+            .pdf-exact-table td.pdf-total-col {
+                background-color: #e2e8f0 !important;
+                font-weight: 800 !important;
+            }
+            .pdf-exact-table tr.pdf-row-grand td {
+                background-color: #eab308 !important;
+                color: #0f172a !important;
+                font-weight: 900 !important;
+                border-top: 1.5pt solid #0f172a !important;
+                border-bottom: 1.5pt solid #0f172a !important;
+            }
+        }
+
     </style>
     <script src="app.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body data-theme="light">
 <div class="app-layout" id="appLayout">
@@ -880,7 +1565,18 @@
   <main class="app-main-content">
     <div class="mobile-container">
 
-        <div class="hero-summary-card">
+        <div class="hero-summary-card" id="mainHeroCard">
+            <!-- شريط توضيح الفترة والتاريخ المفلتر عليه -->
+            <div class="active-filter-banner" id="activeFilterBanner">
+                <div class="active-filter-main">
+                    <i class="fa-solid fa-calendar-check" style="color:#38bdf8;"></i>
+                    <span id="filterContextPrefix">معروض حالياً:</span>
+                    <span class="active-filter-tag" id="activeFilterPresetLabel">مبيعات اليوم</span>
+                    <span class="active-filter-dates" id="activeFilterDateRange">2026-12-12</span>
+                </div>
+                <div class="active-filter-sub" id="activeFilterBranchLabel">الفرع: الكل مختار</div>
+            </div>
+
             <div class="hero-filters-top">
                 <div class="period-chips">
                     <div class="chip" data-preset="today" onclick="setPreset('today', this)" data-i18n="chip_today">اليوم</div>
@@ -930,22 +1626,103 @@
                     <label data-i18n="kpi_without_vat">بدون ضريبة (Excl. VAT)</label>
                     <span id="kpiWithoutVat">0.00 SAR</span>
                 </div>
-                <div class="hero-stat-box">
-                    <label data-i18n="kpi_total_cost">إجمالي التكلفة (Cost)</label>
-                    <span id="kpiTotalCost">0.00 SAR</span>
+                <div class="hero-stat-box" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.45);">
+                    <label data-i18n="kpi_total_cost" style="color: #fecaca;">إجمالي التكلفة (Cost)</label>
+                    <span id="kpiTotalCost" style="color: #f87171;">0.00 SAR</span>
                 </div>
-                <div class="hero-stat-box">
-                    <label data-i18n="kpi_margin">هامش الربح (Margin)</label>
-                    <span id="kpiMargin">0.00%</span>
+                <div class="hero-stat-box" style="background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.35);">
+                    <label data-i18n="kpi_margin">الربح الصافي والنسبة (Profit & Margin)</label>
+                    <span id="kpiMargin" style="color: #34d399;">0.00 SAR (0.00%)</span>
                 </div>
                 <div class="hero-stat-box">
                     <label data-i18n="kpi_total_qty">إجمالي القطع</label>
                     <span id="kpiTotalQty">0 Pcs</span>
                 </div>
             </div>
+
+            <!-- أزرار التقارير الاحترافية تحت مربع الإجمالي -->
+            <div class="hero-report-action-row" style="gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-open-matrix-report" style="flex:1 1 260px;" onclick="openMatrixReportView('stores')">
+                    <i class="fa-solid fa-store badge-icon"></i>
+                    <span>Report ( Group &amp; Stores )</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" class="btn-open-matrix-report" style="flex:1 1 260px; background:linear-gradient(135deg, #ca8a04 0%, #a16207 100%); border-color:#fde047; box-shadow:0 8px 20px -4px rgba(202, 138, 4, 0.45);" onclick="openMatrixReportView('gender')">
+                    <i class="fa-solid fa-venus-mars badge-icon"></i>
+                    <span>Report ( Group &amp; Gender )</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" class="btn-open-matrix-report" style="flex:1 1 260px; background:linear-gradient(135deg, #059669 0%, #047857 100%); border-color:#6ee7b7; box-shadow:0 8px 20px -4px rgba(5, 150, 105, 0.45);" onclick="openMatrixReportView('brand')">
+                    <i class="fa-solid fa-tags badge-icon"></i>
+                    <span>Report ( Group &amp; Brand )</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
         </div>
 
-        <div class="report-section">
+        <!-- شاشة تقرير مبيعات المجموعة بالمصفوفة (مطابقة لتصميم الـ PDF) -->
+        <div class="matrix-report-view view-hidden" id="matrixReportView">
+            <div class="matrix-topbar">
+                <div class="matrix-title-wrap">
+                    <i class="fa-solid fa-file-excel" style="color:#16a34a; font-size:20px;"></i>
+                    <span data-i18n="matrix_report_title">تقرير مبيعات المجموعة حسب الفروع</span>
+                </div>
+                <div class="matrix-topbar-actions">
+                    <button type="button" class="btn-matrix-whatsapp" id="btnShareMatrixWhatsapp" onclick="shareMatrixReportViaWhatsApp()">
+                        <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i>
+                        <span data-i18n="btn_send_whatsapp">إرسال واتساب</span>
+                    </button>
+                    <button type="button" class="btn-matrix-print" onclick="printMatrixReport()">
+                        <i class="fa-solid fa-print"></i>
+                        <span data-i18n="btn_print_report">طباعة / PDF</span>
+                    </button>
+                    <button type="button" class="btn-matrix-back" onclick="closeMatrixReportView()">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span data-i18n="btn_back_main">رجوع للتفصيل</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="matrix-filters-panel">
+                <!-- فلاتر: اليوم، أمس، هذا الأسبوع، هذا الشهر، مخصص -->
+                <div class="matrix-period-chips">
+                    <div class="m-chip active" data-mpreset="today" onclick="setMatrixPreset('today', this)" data-i18n="m_chip_today">اليوم</div>
+                    <div class="m-chip" data-mpreset="yesterday" onclick="setMatrixPreset('yesterday', this)" data-i18n="m_chip_yesterday">أمس</div>
+                    <div class="m-chip" data-mpreset="week" onclick="setMatrixPreset('week', this)" data-i18n="m_chip_week">هذا الأسبوع</div>
+                    <div class="m-chip" data-mpreset="month" onclick="setMatrixPreset('month', this)" data-i18n="m_chip_month">هذا الشهر</div>
+                    <div class="m-chip" data-mpreset="custom" onclick="toggleMatrixCustomDate(this)" data-i18n="m_chip_custom">📅 مخصص</div>
+                </div>
+
+                <div class="matrix-custom-date-bar" id="matrixCustomDateBar">
+                    <label data-i18n="lbl_from">من:</label>
+                    <input type="date" id="matrixFromDateInput">
+                    <label data-i18n="lbl_to">إلى:</label>
+                    <input type="date" id="matrixToDateInput">
+                    <button type="button" onclick="applyMatrixCustomDate()" data-i18n="btn_apply">تطبيق</button>
+                </div>
+
+                <!-- التبديل بين عرض بالكمية (الافتراضي) وعرض بالقيمة -->
+                <div class="matrix-mode-bar">
+                    <div class="matrix-metric-toggle" role="group" aria-label="Metric Mode">
+                        <button type="button" class="m-metric-btn active" id="btnMatrixQty" onclick="setMatrixMetricMode('qty')">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span data-i18n="btn_by_qty">عرض بالكمية</span>
+                        </button>
+                        <button type="button" class="m-metric-btn" id="btnMatrixVal" onclick="setMatrixMetricMode('val')">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                            <span data-i18n="btn_by_val">عرض بالقيمة</span>
+                        </button>
+                    </div>
+                    <div class="matrix-date-badge" id="matrixDateBadge">2026-12-12</div>
+                </div>
+            </div>
+
+            <div class="pdf-exact-wrapper" id="pdfExactMatrixContainer">
+                <div class="status-msg" data-i18n="status_loading">جاري تحميل البيانات...</div>
+            </div>
+        </div>
+
+        <div class="report-section" id="mainReportSection">
             <div class="section-header-row">
                 <div class="section-title" data-i18n="section_title_groups">
                     <i class="fa-solid fa-layer-group" style="color: var(--blue-accent);"></i> تفصيل المبيعات حسب المجموعات والموردين (3 أقسام رئيسية)
@@ -1129,7 +1906,15 @@
         kpi_total_sales: "إجمالي المبيعات",
         kpi_without_vat: "بدون ضريبة (Excl. VAT)",
         kpi_total_cost: "إجمالي التكلفة (Cost)",
-        kpi_margin: "هامش الربح (Margin)",
+        kpi_margin: "الربح الصافي والنسبة (Profit & Margin)",
+        filter_context_prefix: "معروض حالياً:",
+        preset_label_today: "مبيعات اليوم",
+        preset_label_yesterday: "مبيعات أمس",
+        preset_label_week: "مبيعات الأسبوع",
+        preset_label_month: "مبيعات الشهر",
+        preset_label_year: "مبيعات السنة",
+        preset_label_custom: "مبيعات فترة مخصصة",
+        filter_branch_prefix: "الفرع:",
         kpi_total_qty: "إجمالي القطع",
         section_title_groups: "تفصيل المبيعات حسب المجموعات والموردين (3 أقسام رئيسية)",
         status_loading: "جاري تحميل البيانات وتحليل المجموعات...",
@@ -1137,7 +1922,22 @@
         qty_label: "الكمية",
         title_refresh: "تحديث البيانات",
         title_darkmode: "الوضع الليلي",
-        title_fullscreen: "ملء الشاشة"
+        title_fullscreen: "ملء الشاشة",
+        btn_view_group_report: "عرض التقرير مبيعات المجموعه",
+        matrix_report_title: "تقرير مبيعات المجموعة حسب الفروع",
+        btn_print_report: "طباعة / PDF",
+        btn_send_whatsapp: "إرسال واتساب",
+        btn_back_main: "رجوع",
+        m_chip_today: "اليوم",
+        m_chip_yesterday: "أمس",
+        m_chip_week: "هذا الأسبوع",
+        m_chip_month: "هذا الشهر",
+        m_chip_custom: "📅 مخصص",
+        lbl_from: "من:",
+        lbl_to: "إلى:",
+        btn_apply: "تطبيق",
+        btn_by_qty: "عرض بالكمية",
+        btn_by_val: "عرض بالقيمة"
       },
       en: {
         sales_group_title: "Group Sales - Almoosa ERP",
@@ -1172,7 +1972,15 @@
         kpi_total_sales: "Total Sales",
         kpi_without_vat: "Excl. VAT",
         kpi_total_cost: "Total Cost",
-        kpi_margin: "Profit Margin",
+        kpi_margin: "Net Profit & Margin",
+        filter_context_prefix: "Showing:",
+        preset_label_today: "Today's Sales",
+        preset_label_yesterday: "Yesterday's Sales",
+        preset_label_week: "Week Sales",
+        preset_label_month: "Month Sales",
+        preset_label_year: "Year Sales",
+        preset_label_custom: "Custom Range Sales",
+        filter_branch_prefix: "Branch:",
         kpi_total_qty: "Total Qty",
         section_title_groups: "Sales Breakdown by Groups and Suppliers (3 Main Sections)",
         status_loading: "Loading data and analyzing groups...",
@@ -1180,7 +1988,22 @@
         qty_label: "Qty",
         title_refresh: "Refresh Data",
         title_darkmode: "Dark Mode",
-        title_fullscreen: "Toggle Fullscreen"
+        title_fullscreen: "Toggle Fullscreen",
+        btn_view_group_report: "View Group Sales Report",
+        matrix_report_title: "Group Sales Report by Branch",
+        btn_print_report: "Print / PDF",
+        btn_send_whatsapp: "Send WhatsApp",
+        btn_back_main: "Back",
+        m_chip_today: "Today",
+        m_chip_yesterday: "Yesterday",
+        m_chip_week: "This Week",
+        m_chip_month: "This Month",
+        m_chip_custom: "📅 Custom",
+        lbl_from: "From:",
+        lbl_to: "To:",
+        btn_apply: "Apply",
+        btn_by_qty: "Show by Quantity",
+        btn_by_val: "Show by Value"
       },
       hi: {
         sales_group_title: "समूह बिक्री - अलमूसा ERP",
@@ -1215,7 +2038,15 @@
         kpi_total_sales: "कुल बिक्री",
         kpi_without_vat: "कर के बिना",
         kpi_total_cost: "कुल लागत",
-        kpi_margin: "लाभ मार्जिन",
+        kpi_margin: "शुद्ध लाभ और मार्जिन",
+        filter_context_prefix: "दिखाया जा रहा है:",
+        preset_label_today: "आज की बिक्री",
+        preset_label_yesterday: "कल की बिक्री",
+        preset_label_week: "सप्ताह की बिक्री",
+        preset_label_month: "महीने की बिक्री",
+        preset_label_year: "साल की बिक्री",
+        preset_label_custom: "कस्टम अवधि की बिक्री",
+        filter_branch_prefix: "शाखा:",
         kpi_total_qty: "कुल मात्रा",
         section_title_groups: "समूहों और आपूर्तिकर्ताओं द्वारा बिक्री विवरण",
         status_loading: "डेटा लोड हो रहा है...",
@@ -1223,7 +2054,22 @@
         qty_label: "मात्रा",
         title_refresh: "डेटा रीफ्रेश करें",
         title_darkmode: "डार्क मोड",
-        title_fullscreen: "फुल स्क्रीन"
+        title_fullscreen: "फुल स्क्रीन",
+        btn_view_group_report: "समूह बिक्री रिपोर्ट देखें",
+        matrix_report_title: "शाखा अनुसार समूह बिक्री रिपोर्ट",
+        btn_print_report: "प्रिंट / PDF",
+        btn_send_whatsapp: "व्हाट्सएप भेजें",
+        btn_back_main: "वापस",
+        m_chip_today: "आज",
+        m_chip_yesterday: "कल",
+        m_chip_week: "इस सप्ताह",
+        m_chip_month: "इस महीने",
+        m_chip_custom: "📅 कस्टम",
+        lbl_from: "से:",
+        lbl_to: "तक:",
+        btn_apply: "लागू करें",
+        btn_by_qty: "मात्रा के अनुसार",
+        btn_by_val: "मूल्य के अनुसार"
       },
       ur: {
         sales_group_title: "گروپ سیلز - الموسیٰ ERP",
@@ -1258,7 +2104,15 @@
         kpi_total_sales: "کل فروخت",
         kpi_without_vat: "بغیر ٹیکس",
         kpi_total_cost: "کل لاگت",
-        kpi_margin: "منافع کا مارجن",
+        kpi_margin: "خالص منافع اور مارجن",
+        filter_context_prefix: "زیرِ نظر:",
+        preset_label_today: "آج کی فروخت",
+        preset_label_yesterday: "گزشتہ روز کی فروخت",
+        preset_label_week: "ہفتے کی فروخت",
+        preset_label_month: "مہینے کی فروخت",
+        preset_label_year: "سال کی فروخت",
+        preset_label_custom: "حسب ضرورت مدت کی فروخت",
+        filter_branch_prefix: "برانچ:",
         kpi_total_qty: "کل مقدار",
         section_title_groups: "گروپس اور سپلائرز کے لحاظ سے فروخت کی تفصیل",
         status_loading: "ڈیٹا لوڈ ہو رہا ہے...",
@@ -1266,7 +2120,22 @@
         qty_label: "مقدار",
         title_refresh: "ڈیٹا تازہ کریں",
         title_darkmode: "ڈارک موڈ",
-        title_fullscreen: "فل سکرین"
+        title_fullscreen: "فل سکرین",
+        btn_view_group_report: "گروپ سیلز رپورٹ دیکھیں",
+        matrix_report_title: "برانچ کے لحاظ سے گروپ سیلز رپورٹ",
+        btn_print_report: "پرنٹ / PDF",
+        btn_send_whatsapp: "واٹس ایپ بھیجیں",
+        btn_back_main: "واپس",
+        m_chip_today: "آج",
+        m_chip_yesterday: "گزشتہ روز",
+        m_chip_week: "اس ہفتے",
+        m_chip_month: "اس مہینے",
+        m_chip_custom: "📅 حسب ضرورت",
+        lbl_from: "سے:",
+        lbl_to: "تک:",
+        btn_apply: "لاگو کریں",
+        btn_by_qty: "مقدار کے لحاظ سے",
+        btn_by_val: "مالیت کے لحاظ سے"
       }
     };
 
@@ -1299,6 +2168,11 @@
 
       updateViewModeTexts();
       processAndRenderGroups();
+      if (!document.getElementById('matrixReportView')?.classList.contains('view-hidden')) {
+        updateMatrixTitleHeading();
+        updateMatrixDateBadge();
+        renderExactPdfMatrixTable();
+      }
     }
 
     function getActiveLang() { 
@@ -1438,6 +2312,51 @@
         document.getElementById(id)?.classList.toggle('open');
     }
 
+    function getCurrentFilterPresetKey() {
+        const activeChip = document.querySelector('.chip.active');
+        if (activeChip && activeChip.dataset.preset) {
+            return activeChip.dataset.preset;
+        }
+        const stored = localStorage.getItem('sales_filter_preset');
+        return stored || 'today';
+    }
+
+    function updateActiveFilterBanner() {
+        const lang = getActiveLang();
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+        const presetKey = getCurrentFilterPresetKey();
+        const presetMap = {
+            today: dict.preset_label_today || "مبيعات اليوم",
+            yesterday: dict.preset_label_yesterday || "مبيعات أمس",
+            week: dict.preset_label_week || "مبيعات الأسبوع",
+            month: dict.preset_label_month || "مبيعات الشهر",
+            year: dict.preset_label_year || "مبيعات السنة",
+            custom: dict.preset_label_custom || "مبيعات فترة مخصصة"
+        };
+
+        const fromStr = currentQueryFrom || formatDateStr(new Date());
+        const toStr = currentQueryTo || fromStr;
+        const isSingleDay = fromStr === toStr;
+
+        let formattedRange = fromStr;
+        if (!isSingleDay) {
+            formattedRange = lang === 'ar' ? `${fromStr}  ←  ${toStr}` : `${fromStr}  →  ${toStr}`;
+        }
+
+        const branchBtnTextEl = document.getElementById('branchBtnText');
+        const branchLabelText = branchBtnTextEl ? branchBtnTextEl.textContent : (dict.all_branches_selected || "الكل مختار");
+
+        const prefixEl = document.getElementById('filterContextPrefix');
+        const presetEl = document.getElementById('activeFilterPresetLabel');
+        const datesEl = document.getElementById('activeFilterDateRange');
+        const branchEl = document.getElementById('activeFilterBranchLabel');
+
+        if (prefixEl) prefixEl.textContent = dict.filter_context_prefix || "معروض حالياً:";
+        if (presetEl) presetEl.textContent = presetMap[presetKey] || presetMap.today;
+        if (datesEl) datesEl.textContent = formattedRange;
+        if (branchEl) branchEl.textContent = `${dict.filter_branch_prefix || "الفرع:"} ${branchLabelText}`;
+    }
+
     function syncWithSalesPageFilter() {
         const salesPreset = localStorage.getItem('sales_filter_preset');
         const salesFrom = localStorage.getItem('sales_filter_from');
@@ -1455,9 +2374,11 @@
             const customChip = document.querySelector('.chip[data-preset="custom"]');
             if (customChip) customChip.classList.add('active');
             document.getElementById('dateButtonText').textContent = currentQueryFrom === currentQueryTo ? currentQueryFrom : `${currentQueryFrom} إلى ${currentQueryTo}`;
+            updateActiveFilterBanner();
             loadGroupSalesData();
         } else {
             setPreset('today', document.querySelector('.chip[data-preset="today"]'), false);
+            updateActiveFilterBanner();
         }
     }
 
@@ -1538,6 +2459,7 @@
                 localStorage.setItem('sales_filter_to', currentQueryTo);
 
                 document.getElementById('dateButtonText').textContent = `${currentQueryFrom} إلى ${currentQueryTo}`;
+                updateActiveFilterBanner();
                 renderCalendar();
                 loadGroupSalesData();
                 toggleCalendar();
@@ -1571,6 +2493,7 @@
         }
 
         document.getElementById('dateButtonText').textContent = currentQueryFrom === currentQueryTo ? currentQueryFrom : `${currentQueryFrom} إلى ${currentQueryTo}`;
+        updateActiveFilterBanner();
         renderCalendar();
         loadGroupSalesData();
     }
@@ -1616,6 +2539,7 @@
 
                     return {
                         supplier: row.supplier || row.Supplier || "مورد غير محدد",
+                        brand: row.brand || row.Brand || row.supplier || row.Supplier || "OTHER",
                         branch: row.branch || row.Branch || row.warehouse || row.pos_profile || "فرع رئيسي",
                         item_group: itemGrp,
                         group: group,
@@ -1700,6 +2624,7 @@
     function processAndRenderGroups() {
         syncViewModeUI();
         updateViewModeTexts();
+        updateActiveFilterBanner();
 
         const lang = getActiveLang();
         const selBranches = getSelectedBranches();
@@ -1749,12 +2674,13 @@
             groupMap[group].genders[genderKey][supplier].qty += qty;
         });
 
-        const grandMargin = grandWithoutVat > 0 ? ((grandWithoutVat - grandCost) / grandWithoutVat) * 100 : 0;
+        const grandProfit = grandWithoutVat - grandCost;
+        const grandMargin = grandWithoutVat > 0 ? (grandProfit / grandWithoutVat) * 100 : 0;
 
         document.getElementById('kpiTotalSales').textContent = grandSales.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
         document.getElementById('kpiWithoutVat').textContent = grandWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
         document.getElementById('kpiTotalCost').textContent = grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' SAR';
-        document.getElementById('kpiMargin').textContent = grandMargin.toFixed(2) + '%';
+        document.getElementById('kpiMargin').textContent = `${grandProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grandMargin.toFixed(2)}%)`;
         document.getElementById('kpiTotalQty').textContent = grandQty.toLocaleString('en-US') + ' Pcs';
 
         const container = document.getElementById('groupAnalyticsContainer');
@@ -1785,7 +2711,8 @@
 
         sortedGroups.forEach(grp => {
             const gData = groupMap[grp];
-            const grpMargin = gData.totalWithoutVat > 0 ? ((gData.totalWithoutVat - gData.totalCost) / gData.totalWithoutVat) * 100 : 0;
+            const grpProfit = gData.totalWithoutVat - gData.totalCost;
+            const grpMargin = gData.totalWithoutVat > 0 ? (grpProfit / gData.totalWithoutVat) * 100 : 0;
 
             const isGrpExpanded = expandedTableGroups.has(grp);
             tableRowsHTML += `
@@ -1797,8 +2724,8 @@
                     <td>${gData.totalQty.toLocaleString('en-US')} Pcs</td>
                     <td class="tbl-pill-sales">${gData.totalSales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                     <td>${gData.totalWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td>${gData.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td><span class="tbl-pill-margin">${grpMargin.toFixed(2)}%</span></td>
+                    <td><span class="tbl-pill-cost">${gData.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                    <td><span class="tbl-pill-margin">${grpProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grpMargin.toFixed(2)}%)</span></td>
                 </tr>
             `;
 
@@ -1837,7 +2764,7 @@
                                 <td>${supTotalQty.toLocaleString('en-US')} Pcs</td>
                                 <td class="tbl-pill-sales">${supTotalSales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                                 <td>${supTotalWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                                <td>${supTotalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                                <td><span class="tbl-pill-cost">${supTotalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
                                 <td><span class="tbl-pill-margin">${supMargin.toFixed(2)}%</span></td>
                             </tr>
                         `;
@@ -1846,7 +2773,8 @@
                     let suppliersCardsHTML = '';
                     supKeys.sort((a, b) => supObj[b].sales - supObj[a].sales).forEach(sup => {
                         let rowData = supObj[sup];
-                        let itemMargin = rowData.withoutVat > 0 ? ((rowData.withoutVat - rowData.cost) / rowData.withoutVat) * 100 : 0;
+                        let itemProfit = rowData.withoutVat - rowData.cost;
+                        let itemMargin = rowData.withoutVat > 0 ? (itemProfit / rowData.withoutVat) * 100 : 0;
                         suppliersCardsHTML += `
                             <div class="supplier-item-card">
                                 <div class="supplier-card-header">
@@ -1860,7 +2788,7 @@
                                     </div>
                                     <div class="metric-cell m-margin">
                                         <label>${tMarginLbl}</label>
-                                        <span>${itemMargin.toFixed(2)}%</span>
+                                        <span>${itemProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} (${itemMargin.toFixed(2)}%)</span>
                                     </div>
                                     <div class="metric-cell m-qty">
                                         <label>${tQtyLbl}</label>
@@ -1877,8 +2805,8 @@
                                     <td>${rowData.qty.toLocaleString('en-US')} Pcs</td>
                                     <td class="tbl-pill-sales">${rowData.sales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                                     <td>${rowData.withoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                                    <td>${rowData.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                                    <td><span class="tbl-pill-margin">${itemMargin.toFixed(2)}%</span></td>
+                                    <td><span class="tbl-pill-cost">${rowData.cost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                                    <td><span class="tbl-pill-margin">${itemProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${itemMargin.toFixed(2)}%)</span></td>
                                 </tr>
                             `;
                         }
@@ -1928,7 +2856,7 @@
                             </span>
                             <span class="box-margin">
                                 <label>${tMarginLbl}</label>
-                                <b>${grpMargin.toFixed(2)}%</b>
+                                <b>${grpProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grpMargin.toFixed(2)}%)</b>
                             </span>
                         </div>
                     </div>
@@ -1960,11 +2888,547 @@
                     <td>${grandQty.toLocaleString('en-US')} Pcs</td>
                     <td>${grandSales.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR</td>
                     <td>${grandWithoutVat.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td>${grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                    <td>${grandMargin.toFixed(2)}%</td>
+                    <td><span class="tbl-pill-cost">${grandCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></td>
+                    <td>${grandProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR (${grandMargin.toFixed(2)}%)</td>
                 </tr>
             `;
         }
+    }
+
+
+    // =========================================================================
+    // تقرير مبيعات المجموعة بالمصفوفة (Group & Stores / Group & Gender / Group & Brand)
+    // =========================================================================
+    let matrixDimensionMode = 'stores'; // 'stores' | 'gender' | 'brand'
+    let matrixMetricMode = 'qty'; // الافتراضي: عرض بالكمية
+    let matrixFromDate = '';
+    let matrixToDate = '';
+    let matrixRawRows = [];
+
+    function extractBranchCode(branchStr) {
+        if (!branchStr) return '000';
+        const str = String(branchStr).trim();
+        const match = str.match(/^(\d{3})\b/) || str.match(/(\d{3})/);
+        if (match) return match[1];
+        return str;
+    }
+
+    function normalizeGenderBucket(row) {
+        const strCheck = `${row.gender || ''} ${row.item_group || ''} ${row.dcs_code || ''}`.toUpperCase();
+        if (strCheck.includes('WOMAN') || strCheck.includes('WOMEN') || strCheck.includes('WMN') || strCheck.includes('FEMALE') || strCheck.includes('WMS')) {
+            return 'WOMEN';
+        }
+        if (strCheck.includes('MAN') || strCheck.includes('MEN') || strCheck.includes('BOY') || strCheck.includes('MENS') || strCheck.includes('MALE')) {
+            return 'MEN';
+        }
+        return 'UNISEX';
+    }
+
+    function normalizeBrandBucket(row) {
+        const rawB = row.brand || row.Brand || row.supplier || row.Supplier || '';
+        const itemGrp = row.item_group || row.Item_Group || '';
+        const dcsCode = row.dcs_code || row.DCS_Code || '';
+        const combined = `${rawB} ${itemGrp} ${dcsCode}`.toUpperCase();
+        const compact = combined.replace(/[^A-Z0-9]/g, '');
+
+        if (
+            compact.includes('FRANCOMARTINI') ||
+            /\bFM\b/.test(combined) ||
+            compact.startsWith('FM') ||
+            compact.includes('FRANCO')
+        ) {
+            return 'FRANCO MARTINI';
+        }
+
+        if (
+            compact.includes('COLINS') ||
+            combined.includes("COLIN'S") ||
+            combined.includes('COLINS')
+        ) {
+            return "COLIN'S";
+        }
+
+        if (
+            /\b361\b/.test(combined) ||
+            compact.includes('361')
+        ) {
+            return '361°';
+        }
+
+        return 'Others';
+    }
+
+    function updateMatrixTitleHeading() {
+        const titleSpan = document.querySelector('#matrixReportView .matrix-title-wrap span');
+        if (!titleSpan) return;
+        if (matrixDimensionMode === 'gender') {
+            titleSpan.textContent = 'Report ( Group & Gender )';
+        } else if (matrixDimensionMode === 'brand') {
+            titleSpan.textContent = 'Report ( Group & Brand )';
+        } else {
+            titleSpan.textContent = 'Report ( Group & Stores )';
+        }
+    }
+
+    function openMatrixReportView(dimMode = 'stores') {
+        matrixDimensionMode = ['gender', 'brand'].includes(dimMode) ? dimMode : 'stores';
+        updateMatrixTitleHeading();
+
+        document.getElementById('mainHeroCard')?.classList.add('view-hidden');
+        document.getElementById('mainReportSection')?.classList.add('view-hidden');
+        document.getElementById('matrixReportView')?.classList.remove('view-hidden');
+
+        matrixMetricMode = 'qty';
+        syncMatrixMetricButtons();
+
+        const activePreset = getCurrentFilterPresetKey();
+        const validPresets = ['today', 'yesterday', 'week', 'month', 'custom'];
+        const targetPreset = validPresets.includes(activePreset) ? activePreset : 'today';
+
+        document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+        const chipEl = document.querySelector(`.m-chip[data-mpreset="${targetPreset}"]`);
+        if (chipEl) chipEl.classList.add('active');
+
+        if (targetPreset === 'custom' && currentQueryFrom && currentQueryTo) {
+            matrixFromDate = currentQueryFrom;
+            matrixToDate = currentQueryTo;
+            document.getElementById('matrixCustomDateBar')?.classList.add('open');
+            document.getElementById('matrixFromDateInput').value = matrixFromDate;
+            document.getElementById('matrixToDateInput').value = matrixToDate;
+            updateMatrixDateBadge();
+            fetchAndRenderMatrixReport();
+        } else {
+            setMatrixPreset(targetPreset === 'custom' ? 'today' : targetPreset, chipEl);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMatrixReportView() {
+        document.getElementById('matrixReportView')?.classList.add('view-hidden');
+        document.getElementById('mainHeroCard')?.classList.remove('view-hidden');
+        document.getElementById('mainReportSection')?.classList.remove('view-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMatrixMetricMode(mode) {
+        matrixMetricMode = mode === 'val' ? 'val' : 'qty';
+        syncMatrixMetricButtons();
+        renderExactPdfMatrixTable();
+    }
+
+    function syncMatrixMetricButtons() {
+        const btnQty = document.getElementById('btnMatrixQty');
+        const btnVal = document.getElementById('btnMatrixVal');
+        if (btnQty) btnQty.classList.toggle('active', matrixMetricMode === 'qty');
+        if (btnVal) btnVal.classList.toggle('active', matrixMetricMode === 'val');
+    }
+
+    function toggleMatrixCustomDate(el) {
+        document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+        if (el) el.classList.add('active');
+        const bar = document.getElementById('matrixCustomDateBar');
+        if (bar) {
+            bar.classList.add('open');
+            const fInput = document.getElementById('matrixFromDateInput');
+            const tInput = document.getElementById('matrixToDateInput');
+            if (fInput && !fInput.value) fInput.value = matrixFromDate || formatDateStr(new Date());
+            if (tInput && !tInput.value) tInput.value = matrixToDate || formatDateStr(new Date());
+        }
+    }
+
+    function applyMatrixCustomDate() {
+        const fVal = document.getElementById('matrixFromDateInput')?.value;
+        const tVal = document.getElementById('matrixToDateInput')?.value;
+        if (!fVal || !tVal) return;
+        matrixFromDate = fVal <= tVal ? fVal : tVal;
+        matrixToDate = fVal <= tVal ? tVal : fVal;
+        updateMatrixDateBadge();
+        fetchAndRenderMatrixReport();
+    }
+
+    function setMatrixPreset(preset, el) {
+        document.querySelectorAll('.m-chip').forEach(c => c.classList.remove('active'));
+        if (el) el.classList.add('active');
+        document.getElementById('matrixCustomDateBar')?.classList.remove('open');
+
+        const today = new Date();
+        let start = new Date(today);
+        let end = new Date(today);
+
+        if (preset === 'today') {
+            start = new Date(today);
+            end = new Date(today);
+        } else if (preset === 'yesterday') {
+            start = new Date(today);
+            start.setDate(today.getDate() - 1);
+            end = new Date(start);
+        } else if (preset === 'week') {
+            const dayOfWeek = today.getDay();
+            const diffToSat = (dayOfWeek + 1) % 7;
+            start = new Date(today);
+            start.setDate(today.getDate() - diffToSat);
+            end = new Date(today);
+        } else if (preset === 'month') {
+            start = new Date(today.getFullYear(), today.getMonth(), 1);
+            end = new Date(today);
+        }
+
+        matrixFromDate = formatDateStr(start);
+        matrixToDate = formatDateStr(end);
+        updateMatrixDateBadge();
+        fetchAndRenderMatrixReport();
+    }
+
+    function updateMatrixDateBadge() {
+        const badge = document.getElementById('matrixDateBadge');
+        if (!badge) return;
+        badge.textContent = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate}  →  ${matrixToDate}`;
+    }
+
+    async function fetchAndRenderMatrixReport() {
+        const container = document.getElementById('pdfExactMatrixContainer');
+        const lang = getActiveLang();
+        const loadingText = TRANSLATIONS[lang].status_loading || "جاري تحميل البيانات...";
+        if (container) {
+            container.innerHTML = `<div class="status-msg"><i class="fa-solid fa-spinner fa-spin"></i> ${loadingText}</div>`;
+        }
+
+        if (matrixFromDate === currentQueryFrom && matrixToDate === currentQueryTo && rawGroupData.length > 0) {
+            matrixRawRows = rawGroupData;
+            renderExactPdfMatrixTable();
+            return;
+        }
+
+        matrixRawRows = [];
+        try {
+            const res = await fetch(`${CONFIG.serverUrl}/api/method/get_supplier_sales_summary?from_date=${encodeURIComponent(matrixFromDate)}&to_date=${encodeURIComponent(matrixToDate)}`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`,
+                    "X-Frappe-Site-Name": window.location.hostname
+                }
+            });
+
+            if (res.ok) {
+                const jsonRes = await res.json();
+                const fetchedRows = jsonRes.message?.data || jsonRes.message || [];
+                matrixRawRows = (Array.isArray(fetchedRows) ? fetchedRows : []).map(row => {
+                    const itemGrp = row.item_group || "";
+                    const parts = itemGrp.split('.');
+                    let group = row.group || row.Group || (parts.length >= 4 ? parts[3] : (parts.length > 0 ? parts[parts.length - 1] : "غير محدد"));
+                    const totalSales = parseFloat(row.total_sales || row.Total_Sales || row.sales || 0);
+                    return {
+                        supplier: row.supplier || row.Supplier || "OTHER",
+                        brand: row.brand || row.Brand || row.supplier || row.Supplier || "OTHER",
+                        branch: row.branch || row.Branch || row.warehouse || row.pos_profile || "000",
+                        item_group: itemGrp,
+                        gender: row.gender || row.Gender || "",
+                        dcs_code: row.dcs_code || row.DCS_Code || "",
+                        group: String(group).trim().toUpperCase(),
+                        total_sales: totalSales,
+                        total_qty: parseFloat(row.total_qty || row.Total_Qty || row.qty || 0)
+                    };
+                });
+            }
+        } catch (err) {
+            console.error("Matrix API Error:", err);
+        }
+
+        renderExactPdfMatrixTable();
+    }
+
+    function renderExactPdfMatrixTable() {
+        const container = document.getElementById('pdfExactMatrixContainer');
+        if (!container) return;
+
+        const lang = getActiveLang();
+        const noDataText = TRANSLATIONS[lang].status_no_data || "لا توجد مبيعات مسجلة في هذه الفترة";
+
+        if (!matrixRawRows || matrixRawRows.length === 0) {
+            container.innerHTML = `<div class="status-msg">${noDataText}</div>`;
+            return;
+        }
+
+        const isGenderMode = matrixDimensionMode === 'gender';
+        const isBrandMode = matrixDimensionMode === 'brand';
+        const colTotalsQty = {};
+        const colTotalsVal = {};
+        const groupStats = {};
+
+        const excludedMatrixGroups = new Set(["SHOPPING BAG", "SUIT COVER"]);
+
+        if (isGenderMode) {
+            ['MEN', 'WOMEN', 'UNISEX'].forEach(gCol => {
+                colTotalsQty[gCol] = 0;
+                colTotalsVal[gCol] = 0;
+            });
+        }
+
+        matrixRawRows.forEach(row => {
+            const grpName = String(row.group || "OTHER").trim().toUpperCase();
+            if (excludedMatrixGroups.has(grpName)) return;
+            const colKey = isGenderMode
+                ? normalizeGenderBucket(row)
+                : (isBrandMode ? normalizeBrandBucket(row) : extractBranchCode(row.branch));
+            const qty = Number(row.total_qty || 0);
+            const val = Number(row.total_sales || 0);
+
+            if (!colTotalsQty[colKey]) {
+                colTotalsQty[colKey] = 0;
+                colTotalsVal[colKey] = 0;
+            }
+            colTotalsQty[colKey] += qty;
+            colTotalsVal[colKey] += val;
+
+            if (!groupStats[grpName]) {
+                groupStats[grpName] = { totalQty: 0, totalVal: 0, cols: {} };
+            }
+            groupStats[grpName].totalQty += qty;
+            groupStats[grpName].totalVal += val;
+
+            if (!groupStats[grpName].cols[colKey]) {
+                groupStats[grpName].cols[colKey] = { qty: 0, val: 0 };
+            }
+            groupStats[grpName].cols[colKey].qty += qty;
+            groupStats[grpName].cols[colKey].val += val;
+        });
+
+        const matrixCols = isGenderMode
+            ? ['MEN', 'WOMEN', 'UNISEX']
+            : (isBrandMode
+                ? ['FRANCO MARTINI', "COLIN'S", '361°', 'Others'].filter(b => (colTotalsQty[b] || 0) > 0 || (colTotalsVal[b] || 0) > 0)
+                : Object.keys(colTotalsQty).sort((a, b) => {
+                    if (matrixMetricMode === 'qty') {
+                        return colTotalsQty[b] - colTotalsQty[a];
+                    }
+                    return colTotalsVal[b] - colTotalsVal[a];
+                }));
+
+        const sortedGroups = Object.keys(groupStats).sort((a, b) => {
+            if (matrixMetricMode === 'qty') {
+                return groupStats[b].totalQty - groupStats[a].totalQty;
+            }
+            return groupStats[b].totalVal - groupStats[a].totalVal;
+        });
+
+        if (sortedGroups.length === 0 || matrixCols.length === 0) {
+            container.innerHTML = `<div class="status-msg">${noDataText}</div>`;
+            return;
+        }
+
+        const formatCell = (num, isVal) => {
+            if (!num || Math.abs(num) < 0.0001) return '';
+            if (isVal) {
+                return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            }
+            return Math.round(num).toLocaleString('en-US');
+        };
+
+        const isValMode = matrixMetricMode === 'val';
+        const topLeftHeader = isValMode ? 'VALUE SOLD (SAR)' : 'QTY SOLD';
+
+        let grandAllCols = 0;
+        const colTopTotalsCells = matrixCols.map(cKey => {
+            const cTotal = isValMode ? (colTotalsVal[cKey] || 0) : (colTotalsQty[cKey] || 0);
+            grandAllCols += cTotal;
+            return `<th>${formatCell(cTotal, isValMode) || '0'}</th>`;
+        }).join('');
+
+        const colHeaderCells = matrixCols.map(cKey => `<th title="${cKey}">${cKey}</th>`).join('');
+
+        const bodyRowsHTML = sortedGroups.map(grp => {
+            const gObj = groupStats[grp];
+            const rowTotal = isValMode ? gObj.totalVal : gObj.totalQty;
+            const dataCells = matrixCols.map(cKey => {
+                const cellObj = gObj.cols[cKey];
+                const rawNum = cellObj ? (isValMode ? cellObj.val : cellObj.qty) : 0;
+                return `<td>${formatCell(rawNum, isValMode)}</td>`;
+            }).join('');
+
+            return `
+                <tr>
+                    <td class="pdf-group-col" title="${grp}">${grp}</td>
+                    ${dataCells}
+                    <td class="pdf-total-col">${formatCell(rowTotal, isValMode) || '0'}</td>
+                </tr>
+            `;
+        }).join('');
+
+        const grandColCells = matrixCols.map(cKey => {
+            const cTotal = isValMode ? (colTotalsVal[cKey] || 0) : (colTotalsQty[cKey] || 0);
+            return `<td>${formatCell(cTotal, isValMode) || '0'}</td>`;
+        }).join('');
+
+        const captionDate = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} TO ${matrixToDate}`;
+        const dimLabelEn = isGenderMode ? 'SALES BY GENDER' : (isBrandMode ? 'SALES BY BRAND' : 'SALES BY GROUP');
+        const modeTitleAr = isGenderMode
+            ? (isValMode ? 'تقرير مبيعات المجموعات حسب الجنس (بالقيمة - SAR)' : 'تقرير مبيعات المجموعات حسب الجنس (بالكمية - QTY)')
+            : (isBrandMode
+                ? (isValMode ? 'تقرير مبيعات المجموعات حسب البراند (بالقيمة - SAR)' : 'تقرير مبيعات المجموعات حسب البراند (بالكمية - QTY)')
+                : (isValMode ? 'تقرير مبيعات المجموعات حسب الفروع (بالقيمة - SAR)' : 'تقرير مبيعات المجموعات حسب الفروع (بالكمية - QTY)'));
+        const modeBadgeEn = isValMode ? 'VALUE SOLD (SAR)' : 'QUANTITY SOLD (PCS)';
+        const printedAtStr = new Date().toLocaleString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+        container.innerHTML = `
+            <div class="print-exec-header">
+                <div class="peh-right">
+                    <div class="peh-company">شركة محمد عبدالله الموسى التجارية — الموسى ERP</div>
+                    <div class="peh-sub">${modeTitleAr}</div>
+                </div>
+                <div class="peh-left">
+                    <div class="peh-badge">${modeBadgeEn} | ${captionDate}</div>
+                    <div class="peh-meta">Printed: ${printedAtStr}</div>
+                </div>
+            </div>
+            <div class="pdf-sheet-caption">
+                <span>${captionDate} — ${dimLabelEn} (${isValMode ? 'VALUE SAR' : 'QTY PCS'})</span>
+                <span>ALMOOSA TRADING CO.</span>
+            </div>
+            <table class="pdf-exact-table">
+                <thead>
+                    <tr class="pdf-row-yellow">
+                        <th class="pdf-group-col">${topLeftHeader}</th>
+                        ${colTopTotalsCells}
+                        <th class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</th>
+                    </tr>
+                    <tr class="pdf-row-gray">
+                        <th class="pdf-group-col">GROUP</th>
+                        ${colHeaderCells}
+                        <th class="pdf-total-col">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bodyRowsHTML}
+                </tbody>
+                <tfoot>
+                    <tr class="pdf-row-grand">
+                        <td class="pdf-group-col">Grand Total</td>
+                        ${grandColCells}
+                        <td class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        `;
+    }
+
+    function buildMatrixWhatsAppText() {
+        const table = document.querySelector('#pdfExactMatrixContainer table.pdf-exact-table');
+        const dateLabel = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} -> ${matrixToDate}`;
+        const dimTitle = matrixDimensionMode === 'gender'
+            ? 'Report ( Group & Gender )'
+            : (matrixDimensionMode === 'brand' ? 'Report ( Group & Brand )' : 'Report ( Group & Stores )');
+        const metricLabel = matrixMetricMode === 'val' ? 'VALUE SOLD (SAR)' : 'QTY SOLD (PCS)';
+
+        let lines = [
+            `*شركة محمد عبدالله الموسى التجارية*`,
+            `*${dimTitle}*`,
+            `📅 *الفترة:* ${dateLabel}`,
+            `📊 *المعيار:* ${metricLabel}`,
+            `------------------------------`
+        ];
+
+        if (table) {
+            const headerCells = Array.from(table.querySelectorAll('thead tr.pdf-row-gray th')).map(th => th.textContent.trim());
+            const bodyRows = Array.from(table.querySelectorAll('tbody tr'));
+            const grandCells = Array.from(table.querySelectorAll('tfoot tr.pdf-row-grand td')).map(td => td.textContent.trim());
+
+            bodyRows.forEach(tr => {
+                const cells = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+                if (cells.length >= 2) {
+                    const grp = cells[0];
+                    const total = cells[cells.length - 1];
+                    const breakdown = [];
+                    for (let i = 1; i < cells.length - 1; i++) {
+                        if (cells[i] && cells[i] !== '0') {
+                            breakdown.push(`${headerCells[i] || ''}: ${cells[i]}`);
+                        }
+                    }
+                    lines.push(`▪ *${grp}*: *${total}*${breakdown.length ? ` (${breakdown.join(' | ')})` : ''}`);
+                }
+            });
+
+            if (grandCells.length >= 2) {
+                lines.push(`------------------------------`);
+                lines.push(`✅ *Grand Total: ${grandCells[grandCells.length - 1]}*`);
+            }
+        }
+        return lines.join('\n');
+    }
+
+    function getMatrixReportBaseName() {
+        const periodPart = matrixFromDate === matrixToDate ? matrixFromDate : `${matrixFromDate} to ${matrixToDate}`;
+        const reportLabel = matrixDimensionMode === 'gender'
+            ? 'SALES Per Group & Gender'
+            : (matrixDimensionMode === 'brand' ? 'SALES Per Group & Brand' : 'SALES PER GROUP & STORES');
+        return `${periodPart} ${reportLabel}`;
+    }
+
+    function printMatrixReport() {
+        const prevTitle = document.title;
+        document.title = getMatrixReportBaseName();
+        window.print();
+        setTimeout(() => { document.title = prevTitle; }, 1000);
+    }
+
+    async function shareMatrixReportViaWhatsApp() {
+        const btn = document.getElementById('btnShareMatrixWhatsapp');
+        const wrapper = document.getElementById('pdfExactMatrixContainer');
+        const textSummary = buildMatrixWhatsAppText();
+        const fileName = `${getMatrixReportBaseName()}.pdf`;
+
+        if (btn) btn.disabled = true;
+
+        try {
+            // Try generating PDF file and sharing directly via Web Share API (works natively on mobile & modern browsers)
+            if (wrapper && window.html2canvas && window.jspdf && navigator.canShare) {
+                const clone = wrapper.cloneNode(true);
+                const execHdr = clone.querySelector('.print-exec-header');
+                if (execHdr) execHdr.style.display = 'flex';
+                clone.style.position = 'fixed';
+                clone.style.left = '-9999px';
+                clone.style.top = '0';
+                clone.style.width = '1120px';
+                clone.style.background = '#ffffff';
+                clone.style.padding = '16px';
+                document.body.appendChild(clone);
+
+                const canvas = await window.html2canvas(clone, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+                document.body.removeChild(clone);
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                const pageW = pdf.internal.pageSize.getWidth() - 10;
+                const pageH = pdf.internal.pageSize.getHeight() - 10;
+                const imgProps = pdf.getImageProperties(canvas.toDataURL('image/png'));
+                const ratio = Math.min(pageW / imgProps.width, pageH / imgProps.height);
+                const renderW = imgProps.width * ratio;
+                const renderH = imgProps.height * ratio;
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 5, 5, renderW, renderH);
+
+                const pdfBlob = pdf.output('blob');
+                const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+                if (navigator.canShare({ files: [pdfFile] })) {
+                    await navigator.share({
+                        files: [pdfFile],
+                        title: fileName,
+                        text: textSummary
+                    });
+                    if (btn) btn.disabled = false;
+                    return;
+                }
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') {
+                if (btn) btn.disabled = false;
+                return;
+            }
+            console.warn('File share fallback to WhatsApp link:', err);
+        }
+
+        if (btn) btn.disabled = false;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(textSummary)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
     function toggleGroupAccordion(headerEl) {
