@@ -407,6 +407,9 @@
             border-radius: 16px;
             border: 2px solid var(--border);
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            touch-action: pan-x pan-y;
             box-shadow: var(--shadow);
         }
 
@@ -1089,17 +1092,27 @@
             border-radius: 9px;
         }
 
-        /* تصميم الجدول المطابق لملف PDF بالملي بدون تمرير أفقي */
+        /* تصميم الجدول المطابق لملف PDF مع إتاحة التحريك الأفقي السلس على الموبايل والتابلت */
         .pdf-exact-wrapper {
             background: #ffffff;
             padding: 8px;
             border-radius: 10px;
             border: 1px solid #cbd5e1;
-            overflow-x: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            touch-action: pan-x pan-y;
             width: 100%;
+            max-width: 100%;
             box-sizing: border-box;
             direction: ltr;
             color: #000000;
+            position: relative;
+        }
+        .pdf-exact-wrapper.is-dragging {
+            cursor: grabbing;
+            user-select: none;
         }
         .pdf-sheet-caption {
             font-family: 'Inter', 'Cairo', sans-serif;
@@ -1175,34 +1188,67 @@
             width: 7.5%;
             min-width: 0;
         }
-        @media (max-width: 767px) {
+        /* إتاحة التحريك الأفقي على الموبايل والتابلت (حتى 991.98px) وحفظ عرض الأعمدة */
+        @media (max-width: 991.98px) {
             .matrix-report-view {
-                padding: 10px 6px;
+                padding: 12px 10px;
+                overflow-x: visible;
             }
             .pdf-exact-wrapper {
-                padding: 4px;
+                padding: 6px;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
             }
             .pdf-exact-table {
-                font-size: 7.5px;
+                width: max-content;
+                min-width: 100%;
+                table-layout: auto !important;
+                font-size: 11px;
             }
             .pdf-exact-table th,
             .pdf-exact-table td {
-                padding: 2px 1px;
-                height: 20px;
-                letter-spacing: -0.3px;
+                padding: 6px 8px;
+                height: 28px;
+                letter-spacing: normal;
+                white-space: nowrap;
+                overflow: visible;
+                text-overflow: clip;
             }
             .pdf-exact-table tr.pdf-row-yellow th,
             .pdf-exact-table tr.pdf-row-gray th {
-                font-size: 7.5px;
+                font-size: 11px;
             }
             .pdf-exact-table td.pdf-group-col,
             .pdf-exact-table th.pdf-group-col {
-                width: 21%;
-                padding: 2px;
+                width: auto;
+                min-width: 135px;
+                padding: 6px 10px;
+                position: sticky;
+                left: 0;
+                z-index: 2;
+                box-shadow: 2px 0 6px rgba(15, 23, 42, 0.12);
+            }
+            .pdf-exact-table tr.pdf-row-yellow th.pdf-group-col {
+                background: #ca8a04 !important;
+                z-index: 3;
+            }
+            .pdf-exact-table tr.pdf-row-gray th.pdf-group-col {
+                background: #0369a1 !important;
+                z-index: 3;
+            }
+            .pdf-exact-table tbody td.pdf-group-col {
+                background-color: #ffffff;
+            }
+            .pdf-exact-table tbody tr:nth-child(even) td.pdf-group-col {
+                background-color: #f8fafc;
+            }
+            .pdf-exact-table tr.pdf-row-grand td.pdf-group-col {
+                background-color: #e0f2fe !important;
             }
             .pdf-exact-table td.pdf-total-col,
             .pdf-exact-table th.pdf-total-col {
-                width: 8.5%;
+                width: auto;
+                min-width: 78px;
             }
         }
         /* صف Grand Total السفلي */
@@ -3014,6 +3060,7 @@
         matrixMetricMode = mode === 'val' ? 'val' : 'qty';
         syncMatrixMetricButtons();
         renderExactPdfMatrixTable();
+        enableHorizontalTableDragScroll();
     }
 
     function syncMatrixMetricButtons() {
@@ -3309,6 +3356,7 @@
                 </tfoot>
             </table>
         `;
+        enableHorizontalTableDragScroll();
     }
 
     function buildMatrixWhatsAppText() {
@@ -3448,6 +3496,52 @@
             body.style.display = acc.classList.contains('open') ? 'flex' : 'none';
         }
     }
+
+    // إتاحة التحريك الأفقي السلس باللمس والماوس على الجداول (المصفوفة وتقرير الفروع/المجموعات)
+    function enableHorizontalTableDragScroll() {
+        const targets = document.querySelectorAll('#pdfExactMatrixContainer, .table-view-card');
+        targets.forEach((el) => {
+            if (el.dataset.dragScrollBound === '1') return;
+            el.dataset.dragScrollBound = '1';
+
+            let isMouseDown = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            el.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || e.target.closest('button, input, select, a')) return;
+                isMouseDown = true;
+                el.classList.add('is-dragging');
+                startX = e.pageX - el.getBoundingClientRect().left;
+                startScrollLeft = el.scrollLeft;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isMouseDown) return;
+                isMouseDown = false;
+                el.classList.remove('is-dragging');
+            });
+
+            el.addEventListener('mouseleave', () => {
+                if (!isMouseDown) return;
+                isMouseDown = false;
+                el.classList.remove('is-dragging');
+            });
+
+            el.addEventListener('mousemove', (e) => {
+                if (!isMouseDown) return;
+                e.preventDefault();
+                const x = e.pageX - el.getBoundingClientRect().left;
+                const walk = (x - startX) * 1.35;
+                el.scrollLeft = startScrollLeft - walk;
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        enableHorizontalTableDragScroll();
+    });
+
 </script>
 <script>
 document.addEventListener("click", function(e) {
