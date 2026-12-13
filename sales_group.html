@@ -1092,17 +1092,16 @@
             border-radius: 9px;
         }
 
-        /* تصميم الجدول المطابق لملف PDF مع إتاحة التحريك الأفقي السلس على الموبايل والتابلت */
+        /* حاوية التمرير بدون فجوات علوية تسمح بمرور النص فوق الهيدر */
         .pdf-exact-wrapper {
             background: #ffffff;
-            padding: 8px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            overflow-x: auto;
-            overflow-y: hidden;
+            padding: 0;
+            border-radius: 0;
+            border: 2px solid #000000;
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: calc(100vh - 175px);
             -webkit-overflow-scrolling: touch;
-            overscroll-behavior-x: contain;
-            touch-action: pan-x pan-y;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -1116,56 +1115,91 @@
         }
         .pdf-sheet-caption {
             font-family: 'Inter', 'Cairo', sans-serif;
-            font-size: clamp(10px, 1.3vw, 13px);
-            font-weight: 800;
+            font-size: clamp(11px, 1.35vw, 14px);
+            font-weight: 900;
             color: #000000;
-            text-decoration: underline;
-            margin-bottom: 6px;
+            background: #ffffff;
+            border: none;
+            border-radius: 0;
+            padding: 6px 4px;
+            margin: 0;
             text-align: left;
+            text-decoration: underline;
             text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            direction: ltr;
         }
         .pdf-exact-table {
             width: 100%;
             table-layout: fixed;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             font-family: 'Inter', 'Cairo', sans-serif;
             font-size: clamp(8.5px, 1.05vw, 12px);
             color: #000000;
             background: #ffffff;
+            --pdf-row1-h: 28px;
         }
         .pdf-exact-table th,
         .pdf-exact-table td {
-            border: 1px solid #000000;
-            padding: 3px 2px;
+            border-right: 1.5px solid #000000 !important;
+            border-bottom: 1.5px solid #000000 !important;
+            padding: 5px 4px;
             text-align: center;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: #000000;
-            height: 23px;
+            color: #000000 !important;
+            background-color: #ffffff;
+            height: 27px;
+            box-sizing: border-box;
         }
-        /* الصف الأول: QTY SOLD / VALUE SOLD باللون الأصفر الغامق الاحترافي */
-        .pdf-exact-table tr.pdf-row-yellow th,
-        .pdf-exact-table tr.pdf-row-yellow td {
-            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
-            background-color: #ca8a04 !important;
-            color: #0f172a !important;
+        .pdf-exact-table th:first-child,
+        .pdf-exact-table td:first-child {
+            border-left: none;
+        }
+        .pdf-exact-table th:last-child,
+        .pdf-exact-table td:last-child {
+            border-right: none !important;
+        }
+        /* الصف الأول: QTY SOLD / VALUE SOLD مثبت في الأعلى باللون الأصفر (#ffff00) */
+        .pdf-exact-table thead tr.pdf-row-yellow th {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: var(--pdf-row1-h);
+            background: #ffff00 !important;
+            background-image: none !important;
+            color: #000000 !important;
             font-weight: 900;
             font-size: clamp(8.5px, 1.05vw, 12px);
-            border-color: #0f172a !important;
+            border-bottom: 1.5px solid #000000 !important;
+            border-right: 1.5px solid #000000 !important;
+            background-clip: padding-box;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
-        /* الصف الثاني: GROUP + أرقام الفروع أو الجنس أو البراند بلون أزرق سماوي احترافي */
-        .pdf-exact-table tr.pdf-row-gray th,
-        .pdf-exact-table tr.pdf-row-gray td {
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
-            background-color: #0369a1 !important;
-            color: #ffffff !important;
-            font-weight: 800;
+        .pdf-exact-table thead tr.pdf-row-yellow th:first-child {
+            font-weight: 700;
+        }
+        /* الصف الثاني: GROUP + أرقام الفروع أو الجنس أو البراند باللون الأزرق الرمادي الفاتح (#dce6f1) */
+        .pdf-exact-table thead tr.pdf-row-gray th {
+            position: sticky;
+            top: var(--pdf-row1-h);
+            z-index: 49;
+            height: 27px;
+            background: #dce6f1 !important;
+            background-image: none !important;
+            color: #000000 !important;
+            font-weight: 900;
             font-size: clamp(8.5px, 1.05vw, 12px);
-            border-color: #0f172a !important;
+            border-bottom: 2px solid #000000 !important;
+            border-right: 1.5px solid #000000 !important;
+            box-shadow: none;
+            background-clip: padding-box;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -1173,113 +1207,147 @@
         .pdf-exact-table td.pdf-group-col,
         .pdf-exact-table th.pdf-group-col {
             text-align: center;
-            font-weight: 800;
+            font-weight: 700;
             width: 17%;
             min-width: 0;
-            padding: 3px 4px;
+            padding: 4px 8px;
+        }
+        .pdf-exact-table thead th.pdf-group-col {
+            text-align: center;
+            font-weight: 900;
+        }
+        .pdf-exact-table thead tr.pdf-row-yellow th.pdf-group-col {
+            font-weight: 700;
         }
         .pdf-exact-table tbody td.pdf-group-col {
-            background-color: #ffffff;
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            position: relative;
+            z-index: 1;
         }
         /* عمود Total الأخير */
         .pdf-exact-table td.pdf-total-col,
         .pdf-exact-table th.pdf-total-col {
-            font-weight: 800;
+            font-weight: 700;
             width: 7.5%;
             min-width: 0;
         }
-        /* إتاحة التحريك الأفقي على الموبايل والتابلت (حتى 991.98px) وحفظ عرض الأعمدة */
+        .pdf-exact-table thead th.pdf-total-col {
+            font-weight: 900;
+        }
+        /* عرض جميع الأعمدة والبيانات في صفحة واحدة على الموبايل والتابلت بدون تمرير يمين ويسار */
         @media (max-width: 991.98px) {
+            .app-main-content {
+                padding: 8px 6px !important;
+            }
             .matrix-report-view {
-                padding: 12px 10px;
-                overflow-x: visible;
+                padding: 10px 6px;
+                overflow-x: hidden;
             }
             .pdf-exact-wrapper {
-                padding: 6px;
-                overflow-x: auto !important;
+                padding: 0;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                max-height: calc(100vh - 155px);
                 -webkit-overflow-scrolling: touch;
             }
+            .pdf-sheet-caption {
+                font-size: 9.5px;
+                padding: 6px 4px;
+            }
             .pdf-exact-table {
-                width: max-content;
-                min-width: 100%;
-                table-layout: auto !important;
-                font-size: 11px;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+                font-size: clamp(7px, 1.95vw, 9.5px);
+                --pdf-row1-h: 24px;
             }
             .pdf-exact-table th,
             .pdf-exact-table td {
-                padding: 6px 8px;
-                height: 28px;
-                letter-spacing: normal;
+                padding: 3px 1px;
+                height: 24px;
+                letter-spacing: -0.25px;
                 white-space: nowrap;
-                overflow: visible;
-                text-overflow: clip;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
-            .pdf-exact-table tr.pdf-row-yellow th,
-            .pdf-exact-table tr.pdf-row-gray th {
-                font-size: 11px;
+            .pdf-exact-table thead tr.pdf-row-yellow th,
+            .pdf-exact-table thead tr.pdf-row-gray th {
+                font-size: clamp(7px, 1.95vw, 9.5px);
+                padding: 3px 1px;
             }
             .pdf-exact-table td.pdf-group-col,
             .pdf-exact-table th.pdf-group-col {
-                width: auto;
-                min-width: 135px;
-                padding: 6px 10px;
-                position: sticky;
-                left: 0;
-                z-index: 2;
-                box-shadow: 2px 0 6px rgba(15, 23, 42, 0.12);
+                width: 19% !important;
+                min-width: 0 !important;
+                padding: 3px 3px;
+                text-align: center;
+                position: static;
+                box-shadow: none;
             }
-            .pdf-exact-table tr.pdf-row-yellow th.pdf-group-col {
-                background: #ca8a04 !important;
-                z-index: 3;
+            .pdf-exact-table thead tr.pdf-row-yellow th.pdf-group-col {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 51;
             }
-            .pdf-exact-table tr.pdf-row-gray th.pdf-group-col {
-                background: #0369a1 !important;
-                z-index: 3;
-            }
-            .pdf-exact-table tbody td.pdf-group-col {
-                background-color: #ffffff;
-            }
-            .pdf-exact-table tbody tr:nth-child(even) td.pdf-group-col {
-                background-color: #f8fafc;
-            }
-            .pdf-exact-table tr.pdf-row-grand td.pdf-group-col {
-                background-color: #e0f2fe !important;
+            .pdf-exact-table thead tr.pdf-row-gray th.pdf-group-col {
+                position: sticky !important;
+                top: var(--pdf-row1-h) !important;
+                z-index: 50;
             }
             .pdf-exact-table td.pdf-total-col,
             .pdf-exact-table th.pdf-total-col {
-                width: auto;
-                min-width: 78px;
+                width: 8.5% !important;
+                min-width: 0 !important;
+                padding: 3px 1px;
             }
         }
-        /* صف Grand Total السفلي */
-        .pdf-exact-table tr.pdf-row-grand td {
-            background-color: #e0f2fe !important;
-            color: #0c4a6e !important;
+        /* صف Grand Total في نهاية الجدول (غير مثبت) */
+        .pdf-exact-table tfoot tr.pdf-row-grand td {
+            position: static !important;
+            bottom: auto !important;
+            z-index: 1;
+            background-color: #dce6f1 !important;
+            color: #000000 !important;
             font-weight: 900;
-            border-top: 2px solid #0369a1 !important;
-            border-bottom: 2px solid #0f172a !important;
+            padding: 7px 3px;
+            border-top: 2px solid #000000 !important;
+            border-right: 1.5px solid #000000 !important;
+            border-bottom: none !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
+        .pdf-exact-table tfoot tr.pdf-row-grand td.pdf-group-col {
+            text-align: center;
+            background-color: #dce6f1 !important;
+            color: #000000 !important;
+        }
+        .pdf-exact-table tfoot tr.pdf-row-grand td.pdf-total-col {
+            background-color: #dce6f1 !important;
+            color: #000000 !important;
+        }
         .pdf-exact-table tbody tr:nth-child(even) td {
-            background-color: #f8fafc;
+            background-color: #ffffff !important;
         }
         .pdf-exact-table tbody tr:hover td {
-            background-color: #e0f2fe;
+            background-color: #fef9c3 !important;
         }
         .pdf-exact-table td.pdf-total-col {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            font-weight: 800;
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            font-weight: 700;
+            border-left: 1.5px solid #000000 !important;
         }
         .pdf-exact-table tr.pdf-row-yellow th.pdf-total-col {
-            background: #a16207 !important;
-            color: #ffffff !important;
+            background: #ffff00 !important;
+            color: #000000 !important;
             font-weight: 900;
         }
         .pdf-exact-table tr.pdf-row-gray th.pdf-total-col {
-            background: #0c4a6e !important;
-            color: #ffffff !important;
+            background: #dce6f1 !important;
+            color: #000000 !important;
+            font-weight: 900;
         }
 
         /* ترويسة الطباعة الاحترافية (تظهر في الطباعة / PDF) */
@@ -1347,11 +1415,11 @@
                 display: flex !important;
                 justify-content: space-between;
                 align-items: center;
-                background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
-                border: 1.5px solid #0f172a !important;
-                color: #0f172a !important;
+                background: #ffff00 !important;
+                border: 1.5px solid #000000 !important;
+                color: #000000 !important;
                 padding: 9px 15px !important;
-                border-radius: 7px !important;
+                border-radius: 0 !important;
                 margin-bottom: 6px !important;
                 flex-shrink: 0 !important;
                 direction: rtl;
@@ -1366,13 +1434,13 @@
                 font-family: 'Cairo', sans-serif;
                 font-size: 14px;
                 font-weight: 900;
-                color: #0f172a !important;
+                color: #000000 !important;
             }
             .print-exec-header .peh-sub {
                 font-family: 'Cairo', sans-serif;
                 font-size: 10.5px;
                 font-weight: 800;
-                color: #0f172a !important;
+                color: #000000 !important;
             }
             .print-exec-header .peh-left {
                 display: flex;
@@ -1382,10 +1450,10 @@
                 direction: ltr;
             }
             .print-exec-header .peh-badge {
-                background: #0f172a !important;
-                color: #facc15 !important;
+                background: #000000 !important;
+                color: #ffff00 !important;
                 padding: 3px 10px;
-                border-radius: 5px;
+                border-radius: 0;
                 font-family: 'Inter', 'Cairo', sans-serif;
                 font-size: 10.5px;
                 font-weight: 800;
@@ -1393,28 +1461,32 @@
             .print-exec-header .peh-meta {
                 font-family: 'Inter', 'Cairo', sans-serif;
                 font-size: 9px;
-                color: #0f172a !important;
+                color: #000000 !important;
                 font-weight: 800;
             }
             .pdf-exact-wrapper {
                 flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
-                border: 1.5px solid #0f172a !important;
-                border-radius: 5px !important;
-                padding: 6px !important;
+                border: 2px solid #000000 !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
                 background: #ffffff !important;
                 width: 100% !important;
-                min-height: 178mm !important;
+                max-height: none !important;
+                min-height: 172mm !important;
                 overflow: visible !important;
             }
             .pdf-sheet-caption {
-                font-size: 10px !important;
-                color: #0f172a !important;
-                text-decoration: none !important;
-                border-bottom: 1.5px solid #ca8a04 !important;
-                padding-bottom: 3px !important;
-                margin-bottom: 5px !important;
+                font-size: 11px !important;
+                font-weight: 900 !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+                text-decoration: underline !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 4px 2px !important;
+                margin-bottom: 2px !important;
                 display: flex !important;
                 justify-content: space-between !important;
                 flex-shrink: 0 !important;
@@ -1439,10 +1511,12 @@
             }
             .pdf-exact-table th,
             .pdf-exact-table td {
-                border: 0.75pt solid #334155 !important;
+                border: 1.25pt solid #000000 !important;
                 padding: 4px 2px !important;
                 height: auto !important;
                 font-size: 9px !important;
+                color: #000000 !important;
+                background-color: #ffffff !important;
                 white-space: nowrap !important;
                 overflow: visible !important;
                 text-overflow: clip !important;
@@ -1452,49 +1526,52 @@
                 width: 16% !important;
                 overflow: hidden !important;
                 text-overflow: ellipsis !important;
-                text-align: left !important;
-                padding-left: 5px !important;
+                text-align: center !important;
+                padding-left: 4px !important;
             }
             .pdf-exact-table td.pdf-total-col,
             .pdf-exact-table th.pdf-total-col {
                 width: 7% !important;
             }
             .pdf-exact-table tr.pdf-row-yellow th {
-                background: #ca8a04 !important;
-                color: #0f172a !important;
+                background: #ffff00 !important;
+                color: #000000 !important;
                 font-weight: 900 !important;
                 font-size: 9px !important;
             }
             .pdf-exact-table tr.pdf-row-yellow th.pdf-total-col {
-                background: #a16207 !important;
-                color: #ffffff !important;
+                background: #ffff00 !important;
+                color: #000000 !important;
             }
             .pdf-exact-table tr.pdf-row-gray th {
-                background: #0284c7 !important;
-                color: #ffffff !important;
+                background: #dce6f1 !important;
+                color: #000000 !important;
+                font-weight: 900 !important;
                 font-size: 9px !important;
             }
             .pdf-exact-table tr.pdf-row-gray th.pdf-total-col {
-                background: #0c4a6e !important;
-                color: #ffffff !important;
+                background: #dce6f1 !important;
+                color: #000000 !important;
             }
             .pdf-exact-table tbody tr:nth-child(even) td {
-                background-color: #f1f5f9 !important;
+                background-color: #ffffff !important;
             }
             .pdf-exact-table tbody td.pdf-group-col {
-                font-weight: 800 !important;
-                color: #0f172a !important;
+                font-weight: 700 !important;
+                color: #000000 !important;
+                background-color: #ffffff !important;
             }
             .pdf-exact-table td.pdf-total-col {
-                background-color: #e2e8f0 !important;
-                font-weight: 800 !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-weight: 700 !important;
             }
             .pdf-exact-table tr.pdf-row-grand td {
-                background-color: #eab308 !important;
-                color: #0f172a !important;
+                background-color: #dce6f1 !important;
+                color: #000000 !important;
                 font-weight: 900 !important;
-                border-top: 1.5pt solid #0f172a !important;
-                border-bottom: 1.5pt solid #0f172a !important;
+                border-top: 1.5pt solid #000000 !important;
+                border-bottom: 1.5pt solid #000000 !important;
             }
         }
 
@@ -1763,7 +1840,7 @@
                 </div>
             </div>
 
-            <div class="pdf-exact-wrapper" id="pdfExactMatrixContainer">
+            <div id="pdfExactMatrixContainer">
                 <div class="status-msg" data-i18n="status_loading">جاري تحميل البيانات...</div>
             </div>
         </div>
@@ -3331,30 +3408,32 @@
                 <span>${captionDate} — ${dimLabelEn} (${isValMode ? 'VALUE SAR' : 'QTY PCS'})</span>
                 <span>ALMOOSA TRADING CO.</span>
             </div>
-            <table class="pdf-exact-table">
-                <thead>
-                    <tr class="pdf-row-yellow">
-                        <th class="pdf-group-col">${topLeftHeader}</th>
-                        ${colTopTotalsCells}
-                        <th class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</th>
-                    </tr>
-                    <tr class="pdf-row-gray">
-                        <th class="pdf-group-col">GROUP</th>
-                        ${colHeaderCells}
-                        <th class="pdf-total-col">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${bodyRowsHTML}
-                </tbody>
-                <tfoot>
-                    <tr class="pdf-row-grand">
-                        <td class="pdf-group-col">Grand Total</td>
-                        ${grandColCells}
-                        <td class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</td>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="pdf-exact-wrapper">
+                <table class="pdf-exact-table">
+                    <thead>
+                        <tr class="pdf-row-yellow">
+                            <th class="pdf-group-col">${topLeftHeader}</th>
+                            ${colTopTotalsCells}
+                            <th class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</th>
+                        </tr>
+                        <tr class="pdf-row-gray">
+                            <th class="pdf-group-col">GROUP</th>
+                            ${colHeaderCells}
+                            <th class="pdf-total-col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bodyRowsHTML}
+                    </tbody>
+                    <tfoot>
+                        <tr class="pdf-row-grand">
+                            <td class="pdf-group-col">Grand Total</td>
+                            ${grandColCells}
+                            <td class="pdf-total-col">${formatCell(grandAllCols, isValMode) || '0'}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         `;
         enableHorizontalTableDragScroll();
     }
@@ -3598,7 +3677,7 @@
 
     // إتاحة التحريك الأفقي السلس باللمس والماوس على الجداول (المصفوفة وتقرير الفروع/المجموعات)
     function enableHorizontalTableDragScroll() {
-        const targets = document.querySelectorAll('#pdfExactMatrixContainer, .table-view-card');
+        const targets = document.querySelectorAll('.pdf-exact-wrapper, .table-view-card');
         targets.forEach((el) => {
             if (el.dataset.dragScrollBound === '1') return;
             el.dataset.dragScrollBound = '1';

@@ -510,6 +510,12 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   margin-bottom: 25px;
   border: 2px solid var(--border);
 }
+@media (max-width: 991.98px) {
+  .matrix-report-view {
+    padding: 10px;
+    border-radius: 12px;
+  }
+}
 .matrix-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -708,10 +714,10 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   color: #ffffff;
 }
 .m-cat-chip.active {
-  background: #eab308;
-  color: #0f172a;
-  border-color: #fde047;
-  box-shadow: 0 3px 10px rgba(234, 179, 8, 0.35);
+  background: #ffff00;
+  color: #000000;
+  border-color: #000000;
+  box-shadow: 0 3px 10px rgba(255, 255, 0, 0.35);
 }
 
 .matrix-mode-bar {
@@ -745,9 +751,9 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   transition: 0.2s;
 }
 .m-metric-btn.active {
-  background: #facc15;
-  color: #0f172a;
-  box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+  background: #ffff00;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(255, 255, 0, 0.35);
 }
 .matrix-date-badge {
   color: #fde68a;
@@ -759,51 +765,59 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   border-radius: 9px;
 }
 
-/* جدول المصفوفة المطابق للـ PDF المرفق + تحرك أفقي سلس على الموبايل والتابلت */
+/* =========================================================================
+   جدول المصفوفة (هيدر مثبت نظيف + ألوان مطابقة للصورة + إجمالي في النهاية)
+   ========================================================================= */
 .mobile-scroll-hint {
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px dashed rgba(37, 99, 235, 0.45);
-  color: var(--text-main);
-  font-size: 11.5px;
+  background: #d9e1f2;
+  border: 1px solid #000000;
+  color: #000000;
+  font-size: 11px;
   font-weight: 800;
-  padding: 7px 12px;
-  border-radius: 9px;
+  padding: 6px 10px;
+  border-radius: 8px;
   margin-bottom: 8px;
-}
-[data-theme="dark"] .mobile-scroll-hint {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
 }
 @media (max-width: 991.98px) {
   .mobile-scroll-hint {
     display: flex;
   }
 }
+
 .pdf-exact-wrapper {
   background: #ffffff;
   padding: 8px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  overflow-x: auto;
-  overflow-y: hidden;
+  border-radius: 8px;
+  border: 1.5px solid #000000;
+  overflow: auto;
+  max-height: calc(100vh - 150px);
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   direction: ltr;
   color: #000000;
+  position: relative;
 }
+
+@media (max-width: 991.98px) {
+  .pdf-exact-wrapper {
+    padding: 4px;
+    max-height: 76vh;
+    width: 100%;
+    border-radius: 6px;
+  }
+}
+
 .pdf-sheet-caption {
   font-family: 'Inter', 'Cairo', sans-serif;
   font-size: clamp(10px, 1.3vw, 13px);
-  font-weight: 800;
+  font-weight: 900;
   color: #000000;
   text-decoration: underline;
   margin-bottom: 6px;
@@ -812,146 +826,235 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #ffffff;
+  padding: 2px 0;
 }
+
 .pdf-exact-table {
   width: 100%;
-  min-width: 920px;
-  table-layout: auto;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 1.5px solid #000000;
+  border-left: 1.5px solid #000000;
   font-family: 'Inter', 'Cairo', sans-serif;
   font-size: clamp(10px, 1.05vw, 12px);
   color: #000000;
   background: #ffffff;
 }
+
 @media (min-width: 992px) {
   .pdf-exact-table {
     min-width: 100%;
     table-layout: fixed;
   }
 }
+
+@media (max-width: 991.98px) {
+  .pdf-exact-table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+  }
+}
+
 .pdf-exact-table th,
 .pdf-exact-table td {
-  border: 1px solid #000000;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
   padding: 5px 6px;
   text-align: center;
   font-weight: 700;
   white-space: nowrap;
   color: #000000;
-  min-width: 54px;
-  height: 26px;
+  height: 28px;
+  box-sizing: border-box;
+  background-clip: padding-box;
 }
-@media (max-width: 991.98px) {
-  .pdf-exact-table th,
-  .pdf-exact-table td {
-    padding: 6px 7px;
-    font-size: 11px;
-    min-width: 60px;
-  }
-  .pdf-exact-table th.pdf-group-col,
-  .pdf-exact-table td.pdf-group-col {
-    position: sticky;
-    left: 0;
-    z-index: 3;
-    min-width: 155px;
-    max-width: 185px;
-    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.14);
-  }
-  .pdf-exact-table tr.pdf-row-yellow th.pdf-group-col {
-    background: #facc15 !important;
-    z-index: 4;
-  }
-  .pdf-exact-table tr.pdf-row-gray th.pdf-group-col {
-    background: #e2e8f0 !important;
-    z-index: 4;
-  }
-  .pdf-exact-table tbody td.pdf-group-col {
-    background: #ffffff !important;
-  }
-  .pdf-exact-table tbody tr:nth-child(even) td.pdf-group-col {
-    background: #f8fafc !important;
-  }
-  .pdf-exact-table tr.pdf-row-grand td.pdf-group-col {
-    background: #dbeafe !important;
-    z-index: 4;
-  }
+
+/* تثبيت الهيدر (صف الإجمالي الأصفر + صف أسماء الفروع) في الأعلى ومنع تسرّب الكلام من تحته */
+.pdf-exact-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
 }
+.pdf-exact-table thead tr.pdf-row-yellow th {
+  position: sticky;
+  top: 0;
+  z-index: 21;
+  height: 28px;
+  box-shadow: 0 -8px 0 #ffffff, inset 0 1px 0 #000000;
+}
+.pdf-exact-table thead tr.pdf-row-gray th {
+  position: sticky;
+  top: 28px;
+  z-index: 21;
+  height: 28px;
+  box-shadow: inset 0 1px 0 #000000;
+}
+
+/* ألوان الهيدر المطابقة تماماً للصورة (#ffff00 و #d9e1f2) */
 .pdf-exact-table tr.pdf-row-yellow th,
 .pdf-exact-table tr.pdf-row-yellow td {
-  background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
-  background-color: #facc15 !important;
+  background: #ffff00 !important;
+  background-color: #ffff00 !important;
   color: #000000 !important;
   font-weight: 900;
-  font-size: clamp(8.5px, 1.05vw, 12px);
-  border-color: #000000 !important;
+  font-size: clamp(9.5px, 1.05vw, 12px);
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
+
 .pdf-exact-table tr.pdf-row-gray th,
 .pdf-exact-table tr.pdf-row-gray td {
-  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
-  background-color: #e2e8f0 !important;
+  background: #d9e1f2 !important;
+  background-color: #d9e1f2 !important;
   color: #000000 !important;
   font-weight: 800;
-  font-size: clamp(8.5px, 1.05vw, 12px);
-  border-color: #000000 !important;
+  font-size: clamp(9.5px, 1.05vw, 12px);
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
+
+/* عمود الموردين الأول */
 .pdf-exact-table td.pdf-group-col,
 .pdf-exact-table th.pdf-group-col {
   text-align: center;
   font-weight: 800;
   width: 24%;
-  min-width: 0;
-  padding: 3px 5px;
+  padding: 4px 6px;
   white-space: pre;
 }
+
 .pdf-exact-table tbody td.pdf-group-col {
-  background-color: #ffffff;
-  text-align: left;
+  background-color: #ffffff !important;
+  text-align: center;
   white-space: pre;
 }
+
+/* تثبيت العمود الأول أفقياً على كل الشاشات */
+.pdf-exact-table th.pdf-group-col,
+.pdf-exact-table td.pdf-group-col {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  border-right: 1.5px solid #000000;
+}
+.pdf-exact-table thead tr.pdf-row-yellow th.pdf-group-col {
+  z-index: 25 !important;
+  background: #ffff00 !important;
+}
+.pdf-exact-table thead tr.pdf-row-gray th.pdf-group-col {
+  z-index: 25 !important;
+  background: #d9e1f2 !important;
+}
+
+/* عمود الإجمالي لكل صف مع منع خروج النص خارج الخلية */
 .pdf-exact-table td.pdf-total-col,
 .pdf-exact-table th.pdf-total-col {
   font-weight: 800;
-  width: 6.5%;
-  min-width: 0;
+  width: 9%;
+  min-width: 68px;
+  padding-inline: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: #ffffff;
+}
+.pdf-exact-table tr.pdf-row-yellow th.pdf-total-col {
+  background-color: #ffff00 !important;
+}
+.pdf-exact-table tr.pdf-row-gray th.pdf-total-col {
+  background-color: #d9e1f2 !important;
+}
+
+/* صف الإجمالي السفلي Grand Total في نهاية الجدول (غير مثبت ليتحرك طبيعياً مع الصفوف) */
+.pdf-exact-table tfoot {
+  position: static;
+  z-index: 1;
 }
 .pdf-exact-table tr.pdf-row-grand td {
-  background-color: #dbeafe !important;
+  position: static;
+  background-color: #d9e1f2 !important;
   color: #000000 !important;
   font-weight: 900;
-  border-top: 2px solid #000000 !important;
-  border-bottom: 2px solid #000000 !important;
+  border-top: 1.5px solid #000000 !important;
+  border-bottom: 1.5px solid #000000 !important;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
-.pdf-exact-table tbody tr:nth-child(even) td { background-color: #f8fafc; }
-.pdf-exact-table tbody tr:hover td { background-color: #e0f2fe; }
-.pdf-exact-table td.pdf-total-col { background-color: #f1f5f9; color: #000000; font-weight: 800; }
+.pdf-exact-table tr.pdf-row-grand td.pdf-group-col {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background-color: #d9e1f2 !important;
+}
+
+.pdf-exact-table tbody td {
+  background-color: #ffffff;
+}
+.pdf-exact-table tbody tr:hover td,
+.pdf-exact-table tbody tr:hover td.pdf-group-col {
+  background-color: #eef2ff !important;
+}
+
+/* تحسين مقاسات الجدول على شاشة الموبايل ليظهر بالكامل وبوضوح */
+@media (max-width: 991.98px) {
+  .pdf-exact-table th,
+  .pdf-exact-table td {
+    padding: 4px 6px;
+    font-size: 10.5px;
+    min-width: 50px;
+    height: 26px;
+  }
+  .pdf-exact-table thead tr.pdf-row-yellow th {
+    top: 0;
+    height: 26px;
+  }
+  .pdf-exact-table thead tr.pdf-row-gray th {
+    top: 26px;
+    height: 26px;
+  }
+  .pdf-exact-table th.pdf-group-col,
+  .pdf-exact-table td.pdf-group-col {
+    min-width: 120px;
+    max-width: 145px;
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.12);
+  }
+  .pdf-exact-table th.pdf-total-col,
+  .pdf-exact-table td.pdf-total-col {
+    min-width: 74px;
+    width: auto;
+  }
+}
 
 .print-exec-header { display: none; }
 @page { size: A4 landscape; margin: 5mm; }
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box !important; }
   html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
-  .sidebar, .sidebar-backdrop, .app-topbar, #mainHeroCard, #mainReportSection, .matrix-topbar, .matrix-topbar-actions, .matrix-filters-panel { display: none !important; }
+  .sidebar, .sidebar-backdrop, .app-topbar, #mainHeroCard, #mainReportSection, .matrix-topbar, .matrix-topbar-actions, .matrix-filters-panel, .mobile-scroll-hint { display: none !important; }
   .app-layout, .app-main-content, .main-container { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; background: #ffffff !important; }
   #matrixReportView { display: flex !important; flex-direction: column !important; width: 100% !important; background: #ffffff !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
   .print-exec-header {
     display: flex !important; justify-content: space-between; align-items: center;
-    background: #facc15 !important; border: 1.5px solid #000000 !important; color: #000000 !important;
-    padding: 8px 14px !important; border-radius: 6px !important; margin-bottom: 6px !important; direction: rtl;
+    background: #ffff00 !important; border: 1.5px solid #000000 !important; color: #000000 !important;
+    padding: 8px 14px !important; border-radius: 4px !important; margin-bottom: 6px !important; direction: rtl;
   }
   .print-exec-header .peh-company { font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 900; color: #000 !important; }
   .print-exec-header .peh-sub { font-family: 'Cairo', sans-serif; font-size: 10.5px; font-weight: 800; color: #000 !important; }
-  .print-exec-header .peh-badge { background: #0f172a !important; color: #facc15 !important; padding: 3px 10px; border-radius: 5px; font-size: 10.5px; font-weight: 800; }
+  .print-exec-header .peh-badge { background: #0f172a !important; color: #ffff00 !important; padding: 3px 10px; border-radius: 5px; font-size: 10.5px; font-weight: 800; }
   .print-exec-header .peh-meta { font-size: 9px; color: #000 !important; font-weight: 800; }
-  .pdf-exact-wrapper { border: 1.5px solid #000000 !important; border-radius: 4px !important; padding: 5px !important; }
+  .pdf-exact-wrapper { border: none !important; padding: 0 !important; max-height: none !important; overflow: visible !important; }
+  .pdf-exact-table { width: 100% !important; table-layout: fixed !important; }
+  .pdf-exact-table thead, .pdf-exact-table tfoot, .pdf-exact-table th, .pdf-exact-table td { position: static !important; }
   .pdf-exact-table th, .pdf-exact-table td { border: 0.75pt solid #000000 !important; padding: 3px 2px !important; height: auto !important; font-size: 8.5px !important; }
 }
 
 .status-msg { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
+
 </style>
 </head>
 <body data-theme="light">
@@ -1187,7 +1290,7 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 
       </div>
 
-      <!-- شاشة تقرير مبيعات الموردين حسب الفروع (مطابقة للـ PDF المرفق + فلتر Category) -->
+      <!-- شاشة تقرير مبيعات الموردين حسب الفروع (هيدر مثبت + ألوان مطابقة للصورة + عرض كامل على الموبايل) -->
       <div class="matrix-report-view view-hidden" id="matrixReportView">
         <div class="matrix-topbar">
           <div class="matrix-title-wrap">
@@ -1230,7 +1333,7 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
           <!-- فلتر Category (اختيار واحد فقط) تحت التاريخ في شاشة التقرير -->
           <div class="matrix-category-filter-row">
             <span class="matrix-cat-label">
-              <i class="fa-solid fa-layer-group" style="color:#facc15;"></i>
+              <i class="fa-solid fa-layer-group" style="color:#ffff00;"></i>
               <span data-i18n="label_category">الفئة (Category):</span>
             </span>
             <div class="matrix-cat-chips" id="matrixCategoryChips"></div>
@@ -1252,8 +1355,8 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
         </div>
 
         <div class="mobile-scroll-hint" id="matrixMobileScrollHint">
-          <span><i class="fa-solid fa-arrows-left-right" style="color:#2563eb;"></i> اسحب الجدول يميناً ويساراً لمشاهدة جميع الفروع (Swipe horizontally for all stores)</span>
-          <span style="opacity:0.75;">← →</span>
+          <span><i class="fa-solid fa-arrows-left-right"></i> اسحب الجدول يميناً ويساراً لمشاهدة جميع الفروع مع بقاء الهيدر مثبتاً</span>
+          <span>← →</span>
         </div>
         <div class="pdf-exact-wrapper" id="pdfExactMatrixContainer">
           <div class="status-msg" data-i18n="status_loading">جاري تحضير البيانات...</div>
@@ -2797,7 +2900,7 @@ function renderSupplierMatrixTable() {
                 <tr class="pdf-row-gray">
                     <th class="pdf-group-col">SUPPLIER</th>
                     ${colHeaderCells}
-                    <th class="pdf-total-col">Total</th>
+                    <th class="pdf-total-col">Grand Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -2813,6 +2916,7 @@ function renderSupplierMatrixTable() {
         </table>
     `;
     container.scrollLeft = 0;
+    container.scrollTop = 0;
 }
 
 function getSupplierMatrixBaseName() {
@@ -2889,6 +2993,8 @@ async function shareSupplierMatrixViaWhatsApp() {
             clone.style.left = '-9999px';
             clone.style.top = '0';
             clone.style.width = '1120px';
+            clone.style.maxHeight = 'none';
+            clone.style.overflow = 'visible';
             clone.style.background = '#ffffff';
             clone.style.padding = '16px';
             document.body.appendChild(clone);
