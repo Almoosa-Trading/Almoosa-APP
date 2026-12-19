@@ -82,15 +82,7 @@
                 ur: "روزانہ سیلز"
               }
             },
-            {
-              href: "./hourly_branch_sales-v7.html",
-              label: {
-                ar: "مبيعات الفروع بالساعه",
-                en: "Hourly Branch Sales",
-                hi: "प्रति घंटा शाखा बिक्री",
-                ur: "فی گھنٹہ برانچ سیلز"
-              }
-            },
+     
             {
               href: "./sales_invoices_offers.html",
               label: {
