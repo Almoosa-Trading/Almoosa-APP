@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مبيعات الفروع بالساعة - الموسى ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css?v=2026.20">
+<script src="app.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --navy-sidebar: #0f172a;
+  --navy-topbar: #0b1120;
+  --blue-primary: #1d4ed8;
+  --blue-accent: #2563eb;
+  --bg-body: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(15,23,42,0.05);
+}
+[data-theme="dark"] {
+  --bg-body: #0b1120;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+body {
+  font-family: 'Cairo', 'Inter', sans-serif;
+  background: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  transition: background 0.25s, color 0.25s;
+}
+#sharedTopbar, header.app-topbar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 250px;
+  inset-inline-end: 0;
+  height: 60px;
+  background: var(--navy-topbar);
+  color: #ffffff;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+  z-index: 1050 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: inset-inline-start 0.25s ease;
+}
+
+.app-main-content {
+  margin-inline-start: 250px;
+  margin-top: 60px;
+  padding: 22px;
+  background: var(--bg-body);
+  min-height: calc(100vh - 60px);
+  transition: margin-inline-start 0.25s ease;
+}
+body.sidebar-hidden aside.sidebar { transform: translateX(100%); }
+html[dir="ltr"] body.sidebar-hidden aside.sidebar { transform: translateX(-100%); }
+body.sidebar-hidden #sharedTopbar,
+body.sidebar-hidden header.app-topbar,
+body.sidebar-hidden .app-main-content {
+  inset-inline-start: 0;
+  margin-inline-start: 0;
+}
+@media (max-width: 991.98px) {
+  aside.sidebar { transform: translateX(100%); }
+  html[dir="ltr"] aside.sidebar { transform: translateX(-100%); }
+  body.sidebar-open aside.sidebar { transform: translateX(0); }
+  #sharedTopbar, header.app-topbar { inset-inline-start: 0 !important; padding-inline: 12px; }
+  .app-main-content { margin-inline-start: 0 !important; padding: 14px; }
+}
+
+.mobile-container { width: 100%; max-width: 1350px; margin: 0 auto; }
+.view-hidden { display: none !important; }
+
+.hero-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #1d4ed8 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 15px 35px -8px rgba(29, 78, 216, 0.45);
+  border: 2px solid #3b82f6;
+  position: relative;
+}
+.hero-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media(min-width: 992px) {
+  .hero-top-row { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+}
+.hero-title { font-size: 12px; color: #93c5fd; font-weight: 800; margin: 0 0 4px 0; }
+.hero-amount { font-size: 30px; font-weight: 800; color: #ffffff; line-height: 1.15; }
+.hero-sub-window { font-size: 12px; color: #fde68a; font-weight: 700; margin-top: 6px; }
+.hero-badges-wrapper { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-stat-pill {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: #f8fafc;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-stat-pill i { color: #38bdf8; }
+
+.active-filter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.active-filter-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.active-filter-tag {
+  background: rgba(37, 99, 235, 0.5);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+.active-filter-dates { color: #fde68a; direction: ltr; display: inline-block; }
+
+.hero-embedded-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 16px;
+}
+.period-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .period-chips { grid-template-columns: repeat(6, 1fr); }
+}
+.chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 6px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: all 0.2s;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.chip.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.hero-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+}
+@media(min-width: 992px) {
+  .hero-controls-grid {
+    grid-template-columns: 1.2fr 1.1fr 0.85fr 0.85fr;
+    align-items: end;
+    gap: 12px;
+  }
+}
+.hero-control-group { display: flex; flex-direction: column; gap: 5px; position: relative; width: 100%; }
+.hero-control-label { font-size: 11px; color: #cbd5e1; font-weight: 700; }
+.hero-select, .hero-date-btn {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  height: 38px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.hero-select option { background: #1e293b; color: #ffffff; }
+
+.calendar-container {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--bg-card);
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.35);
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+.calendar-container.open { display: block; }
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.calendar-header button {
+  background: var(--bg-body);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  min-width: 34px;
+  height: 32px;
+  cursor: pointer;
+  color: var(--text-main);
+  font-weight: 800;
+}
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.calendar-day-name { font-size: 10.5px; color: var(--text-muted); font-weight: 800; padding: 4px 1px 6px; }
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-body);
+  color: var(--text-main);
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+.calendar-day.empty { background: transparent; border-color: transparent; cursor: default; }
+.calendar-day.selected { background: var(--blue-accent); color: #ffffff; border-color: var(--blue-accent); }
+.calendar-day.in-range { background: rgba(37, 99, 235, 0.22); border-color: rgba(37, 99, 235, 0.35); }
+.calendar-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.calendar-footer-btn {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.calendar-footer-btn.primary { background: var(--blue-accent); border-color: var(--blue-accent); color: #ffffff; }
+
+.hero-grid-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media(min-width: 768px) { .hero-grid-stats { grid-template-columns: repeat(4, 1fr); } }
+.hero-sub-stat-box {
+  background: rgba(255, 255, 255, 0.09);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+.hero-sub-stat-box label { font-size: 11px; color: #cbd5e1; display: block; margin-bottom: 4px; font-weight: 700; }
+.hero-sub-stat-box span { font-size: 13.5px; font-weight: 800; color: #ffffff; }
+.hero-sub-stat-box.highlight-box { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); }
+.hero-sub-stat-box.highlight-box span { color: #34d399; }
+
+.main-chart-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  margin-bottom: 22px;
+}
+.main-chart-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.section-header { font-size: 15px; font-weight: 800; }
+.view-toggle-group {
+  display: flex;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.view-mode-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+}
+.view-mode-btn.active { background: var(--blue-accent); color: #ffffff; }
+
+.branches-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+@media (min-width: 768px) {
+  .branches-list:not(.view-hidden) { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+}
+.branch-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.branch-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--border);
+  gap: 10px;
+}
+.branch-title-area h3 { font-size: 14.5px; font-weight: 800; margin: 0 0 6px 0; }
+.branch-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--text-muted); }
+.branch-meta-badge {
+  background: var(--bg-body);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+.branch-sales-total { text-align: left; }
+.branch-sales-total .amount { font-size: 16px; font-weight: 800; color: var(--blue-accent); }
+.branch-sales-total .label { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+.branch-ratio-box {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.branch-ratio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.branch-ratio-top .ratio-label { color: var(--text-muted); }
+.branch-ratio-top .ratio-pill {
+  background: var(--blue-accent);
+  color: #ffffff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+}
+.branch-ratio-bar-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.branch-ratio-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.branch-period-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.branch-period-total-row .pt-label { color: var(--text-muted); }
+.branch-period-total-row .pt-value { color: var(--text-main); font-weight: 900; direction: ltr; }
+
+.branch-hourly-toggle-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.branch-hourly-toggle-btn:hover {
+  border-color: var(--blue-accent);
+  color: var(--blue-accent);
+}
+.branch-hourly-toggle-btn.open {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: var(--blue-accent);
+  color: var(--blue-accent);
+}
+.branch-hourly-collapse {
+  display: none;
+}
+.branch-hourly-collapse.open {
+  display: block;
+}
+
+.branch-hourly-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.hour-pill-item {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.hour-pill-item.in-window {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+.hour-pill-item .hr-time { color: var(--text-muted); font-weight: 800; }
+.hour-pill-item .hr-right { display: inline-flex; align-items: center; gap: 5px; }
+.hour-pill-item .hr-val { color: var(--text-main); font-weight: 900; }
+.hour-pill-item .hr-pct {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--blue-accent);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.full-table-wrapper {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  margin-bottom: 28px;
+}
+.exec-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+.exec-table th, .exec-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 11px 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.exec-table th { background: var(--navy-sidebar); color: #ffffff; font-weight: 800; }
+.exec-table tfoot td { background: var(--bg-body); font-weight: 900; }
+.status-msg { text-align: center; padding: 28px; color: var(--text-muted); font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
+
+.branch-decision-btn {
+  width: 100%;
+  margin-top: 2px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid #1e3a8a;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.branch-decision-btn:hover {
+  background: #172554;
+  border-color: #172554;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Decision Modal */
+.decision-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.decision-modal-backdrop.open {
+  display: flex;
+}
+.decision-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px rgba(2, 8, 23, 0.45);
+  overflow: hidden;
+  animation: modalFadeIn 0.18s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.decision-modal-header {
+  padding: 15px 18px;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.decision-modal-header h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.decision-modal-close {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+.decision-modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+.decision-verdict-banner {
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid transparent;
+}
+.decision-verdict-banner.open {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #065f46;
+}
+.decision-verdict-banner.review {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #92400e;
+}
+.decision-verdict-banner.close {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #991b1b;
+}
+[data-theme="dark"] .decision-verdict-banner.open { color: #6ee7b7; }
+[data-theme="dark"] .decision-verdict-banner.review { color: #fcd34d; }
+[data-theme="dark"] .decision-verdict-banner.close { color: #fca5a5; }
+.decision-verdict-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.decision-verdict-title {
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+.decision-verdict-desc {
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.92;
+  line-height: 1.5;
+}
+.decision-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.decision-metric-card {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.decision-metric-card label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.decision-metric-card span {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text-main);
+  direction: ltr;
+  display: inline-block;
+}
+.decision-cost-input-box {
+  background: var(--bg-body);
+  border: 1.5px solid rgba(37, 99, 235, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.decision-cost-input-box label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.decision-cost-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.decision-cost-input {
+  flex: 1;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  outline: none;
+  font-family: inherit;
+  direction: ltr;
+  text-align: center;
+}
+.decision-cost-input:focus {
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+.decision-cost-calc-btn {
+  background: var(--blue-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.decision-cost-calc-btn:hover { background: var(--blue-primary); }
+.decision-cost-hint {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.decision-formulas-box {
+  background: var(--bg-body);
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.decision-formulas-box h4 {
+  margin: 0 0 2px 0;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--blue-accent);
+}
+.formula-line {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-weight: 700;
+}
+.formula-line strong { color: var(--text-main); }
+.formula-code {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  margin-top: 2px;
+  direction: ltr;
+  text-align: left;
+}
+
+/* أخذ الألوان والخطوط والتنسيقات مباشرة من shared-nav */
+aside.sidebar,
+aside.sidebar *,
+#sharedTopbar,
+#sharedTopbar *,
+.app-main-content,
+.app-main-content button,
+.app-main-content select,
+.app-main-content input,
+.app-main-content .chip,
+.app-main-content .hero-select,
+.app-main-content .hero-date-btn,
+.app-main-content .view-mode-btn,
+.app-main-content .calendar-container,
+.app-main-content .exec-table {
+  font-family: 'Cairo', 'Inter', sans-serif !important;
+}
+:root {
+  --sidebar-w: 250px;
+}
+aside.sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  inset-inline-start: 0 !important;
+  width: var(--sidebar-w) !important;
+  min-width: var(--sidebar-w) !important;
+  max-width: var(--sidebar-w) !important;
+  background: var(--menu-bg, #090d16) !important;
+  color: var(--menu-text, #cbd5e1) !important;
+  z-index: 1040 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.sidebar-scroll-area {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 10px 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+aside.sidebar a {
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+aside.sidebar button:not(.lang-option-btn):not(.lang-switcher-btn) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+aside.sidebar .nav-section-caption {
+  padding: 10px 8px 6px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+aside.sidebar .nav-item {
+  display: block !important;
+  width: 100% !important;
+  margin-bottom: 3px !important;
+}
+aside.sidebar .nav-link-btn,
+aside.sidebar .nav-accordion-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: var(--menu-text, #cbd5e1) !important;
+  background: transparent !important;
+  border-radius: 9px !important;
+  cursor: pointer !important;
+}
+aside.sidebar .nav-link-btn:hover,
+aside.sidebar .nav-accordion-btn:hover {
+  background: var(--menu-hover, rgba(255, 255, 255, 0.06)) !important;
+  color: #ffffff !important;
+}
+aside.sidebar .nav-link-btn.active {
+  background: var(--menu-active-bg, rgba(37, 99, 235, 0.2)) !important;
+  color: var(--menu-active-text, #ffffff) !important;
+}
+aside.sidebar .nav-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+aside.sidebar .submenu {
+  display: none !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 4px 10px 6px 10px !important;
+  margin-top: 2px !important;
+  background: var(--submenu-bg, rgba(2, 6, 23, 0.45)) !important;
+}
+aside.sidebar .nav-item.open > .submenu {
+  display: flex !important;
+}
+aside.sidebar .submenu a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 12px !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+  width: 100% !important;
+  color: var(--submenu-text, #94a3b8) !important;
+}
+aside.sidebar .submenu a:hover {
+  background: var(--menu-hover, rgba(255, 255, 255, 0.06)) !important;
+  color: #f8fafc !important;
+}
+aside.sidebar .submenu a.sub-active,
+aside.sidebar .submenu a.active {
+  color: var(--submenu-active, #60a5fa) !important;
+}
+#sharedTopbar, header.app-topbar {
+  inset-inline-start: var(--sidebar-w) !important;
+}
+.app-main-content {
+  margin-inline-start: var(--sidebar-w) !important;
+}
+body.sidebar-hidden aside.sidebar {
+  transform: translateX(100%) !important;
+}
+html[dir="ltr"] body.sidebar-hidden aside.sidebar {
+  transform: translateX(-100%) !important;
+}
+body.sidebar-hidden #sharedTopbar,
+body.sidebar-hidden header.app-topbar,
+body.sidebar-hidden .app-main-content {
+  inset-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+@media (max-width: 991.98px) {
+  aside.sidebar {
+    transform: translateX(100%) !important;
+  }
+  html[dir="ltr"] aside.sidebar {
+    transform: translateX(-100%) !important;
+  }
+  body.sidebar-open aside.sidebar {
+    transform: translateX(0) !important;
+  }
+  #sharedTopbar, header.app-topbar {
+    inset-inline-start: 0 !important;
+  }
+  .app-main-content {
+    margin-inline-start: 0 !important;
+  }
+}
+</style>
+<link rel="stylesheet" href="./shared-nav.css">
+</head>
+<body data-theme="light">
+<div id="shared-nav-root"></div>
+
+<main class="app-main-content">
+  <div class="mobile-container">
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div>
+          <span class="hero-title" id="windowSalesTitle">إجمالي المبيعات في الفترة الزمنية والساعات المحددة (شامل الضريبة)</span>
+          <div class="hero-amount" id="windowSalesAmount">0.00 SAR</div>
+          <div class="hero-sub-window" id="windowHourSummary">النطاق الزمني للساعات: 12 AM إلى 11 PM (00:00 - 23:00)</div>
+        </div>
+        <div class="hero-badges-wrapper">
+          <div class="hero-stat-pill"><i class="fa-solid fa-receipt"></i><span id="windowInvoiceBadge">0 فاتورة</span></div>
+          <div class="hero-stat-pill"><i class="fa-solid fa-box"></i><span id="windowQtyBadge">0 قطعة</span></div>
+        </div>
+      </div>
+
+      <div class="active-filter-banner">
+        <div class="active-filter-main">
+          <i class="fa-solid fa-clock" style="color:#38bdf8;"></i>
+          <span>معروض حالياً:</span>
+          <span class="active-filter-tag" id="activePresetBadge">مبيعات اليوم</span>
+          <span class="active-filter-dates" id="activeDateRangeBadge"></span>
+          <span class="active-filter-tag" id="activeHourBadge">00:00 → 23:00</span>
+          <span class="active-filter-tag" id="activeHourShareBadge">نسبة الساعات: 0.0%</span>
+        </div>
+        <div id="activeBranchBadge">الفرع: جميع الفروع</div>
+      </div>
+
+      <div class="hero-embedded-controls">
+        <div class="period-chips">
+          <div class="chip active" data-preset="today" onclick="setPreset('today', this)">اليوم</div>
+          <div class="chip" data-preset="yesterday" onclick="setPreset('yesterday', this)">أمس</div>
+          <div class="chip" data-preset="week" onclick="setPreset('week', this)">الأسبوع</div>
+          <div class="chip" data-preset="month" onclick="setPreset('month', this)">الشهر</div>
+          <div class="chip" data-preset="year" onclick="setPreset('year', this)">السنة</div>
+          <div class="chip" data-preset="custom" onclick="toggleCalendar()">📅 مخصص</div>
+        </div>
+
+        <div class="hero-controls-grid">
+          <div class="hero-control-group">
+            <label class="hero-control-label">النطاق الزمني للتاريخ:</label>
+            <div class="hero-date-btn" onclick="toggleCalendar()">
+              <span id="dateButtonText">اختر التاريخ...</span>
+              <span>▼</span>
+            </div>
+            <div class="calendar-container" id="calendarContainer" onclick="event.stopPropagation()">
+              <div class="calendar-header">
+                <button type="button" onclick="changeMonth(-1)">&#9664;</button>
+                <span id="calendarTitle">ديسمبر 2026</span>
+                <button type="button" onclick="changeMonth(1)">&#9654;</button>
+              </div>
+              <div class="calendar-grid" id="calendarDaysGrid"></div>
+              <div class="calendar-footer">
+                <button type="button" class="calendar-footer-btn primary" onclick="selectTodayInCalendar()">اليوم</button>
+                <button type="button" class="calendar-footer-btn" onclick="resetCustomCalendar()">إعادة ضبط</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-control-group">
+            <label class="hero-control-label">الفرع:</label>
+            <select id="branchSelect" class="hero-select" onchange="processAndRenderData()">
+              <option value="ALL">جميع الفروع</option>
+            </select>
+          </div>
+
+          <div class="hero-control-group">
+            <label class="hero-control-label">من الساعة:</label>
+            <select id="fromHourSelect" class="hero-select" onchange="processAndRenderData()"></select>
+          </div>
+
+          <div class="hero-control-group">
+            <label class="hero-control-label">إلى الساعة:</label>
+            <select id="toHourSelect" class="hero-select" onchange="processAndRenderData()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid-stats">
+        <div class="hero-sub-stat-box highlight-box">
+          <label>مبيعات (من - إلى الساعة):</label>
+          <span id="statSelectedHoursSales">0.00 SAR</span>
+        </div>
+        <div class="hero-sub-stat-box highlight-box">
+          <label>نسبة الساعات المعروضة من إجمالي المبيعات:</label>
+          <span id="statHoursShareOfTotal">0.0%</span>
+        </div>
+        <div class="hero-sub-stat-box">
+          <label>إجمالي مبيعات الفترة (كل الساعات):</label>
+          <span id="statAllHoursSales">0.00 SAR</span>
+        </div>
+        <div class="hero-sub-stat-box">
+          <label>متوسط الفاتورة (للساعات المحددة):</label>
+          <span id="statAvgInvoiceHours">0.00 SAR</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-chart-card">
+      <div class="main-chart-title">
+        <span>📈 توزيع المبيعات بالساعات لكل الفروع / الفرع المحدد</span>
+        <span id="chartWindowCaption" style="font-size:11.5px; color:var(--blue-accent); font-weight:800;">الساعات المحددة: 12 AM - 11 PM</span>
+      </div>
+      <div style="height: 250px; position: relative; width: 100%;">
+        <canvas id="hourlySalesChart"></canvas>
+      </div>
+    </div>
+
+    <div class="section-header-row">
+      <div class="section-header">تفاصيل مبيعات الفروع في الساعات المحددة</div>
+      <div class="view-toggle-group">
+        <button type="button" class="view-mode-btn active" id="btnViewCards" onclick="setViewMode('cards')">
+          <i class="fa-solid fa-border-all"></i> مربعات
+        </button>
+        <button type="button" class="view-mode-btn" id="btnViewTable" onclick="setViewMode('table')">
+          <i class="fa-solid fa-table"></i> صفوف وأعمدة
+        </button>
+      </div>
+    </div>
+
+    <div class="branches-list" id="branchesContainer">
+      <div class="status-msg">جاري تحميل البيانات...</div>
+    </div>
+
+    <div class="full-table-wrapper view-hidden" id="branchesTableContainer">
+      <table class="exec-table">
+        <thead>
+          <tr>
+            <th>الفرع</th>
+            <th>مبيعات الساعات المحددة</th>
+            <th>فواتير الساعات المحددة</th>
+            <th>كمية الساعات المحددة</th>
+            <th>إجمالي مبيعات الفترة (كل الساعات)</th>
+            <th>نسبة الساعات من الفرع</th>
+          </tr>
+        </thead>
+        <tbody id="branchesTableBody"></tbody>
+        <tfoot id="branchesTableFoot"></tfoot>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="decision-modal-backdrop" id="decisionModalBackdrop" onclick="closeDecisionModal(event)">
+  <div class="decision-modal" onclick="event.stopPropagation()">
+    <div class="decision-modal-header">
+      <h3 id="decisionModalTitle">تقرير قرار التشغيل</h3>
+      <button type="button" class="decision-modal-close" onclick="closeDecisionModal()">&times;</button>
+    </div>
+    <div class="decision-modal-body" id="decisionModalBody"></div>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  serverUrl: "https://87-237-225-155.nip.io",
+  apiKey: "6f039a5a6130b79",
+  apiSecret: "4aa784b3c05cf64"
+};
+
+let allInvoicesCache = [];
+let currentQueryFrom = "";
+let currentQueryTo = "";
+let selectionState = { startDate: null, endDate: null };
+let viewDate = new Date();
+let viewMode = "cards";
+let hourlyChartInstance = null;
+let branchDecisionMap = {};
+let expandedHourlyBranches = new Set();
+
+function formatDateStr(d) {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function fmtNum(num) {
+  return Number(num || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatHour12(hr) {
+  const h = Number(hr);
+  const suffix = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12} ${suffix}`;
+}
+
+function formatHour24Label(hr) {
+  const h = Number(hr);
+  const hh = String(h).padStart(2, "0");
+  return `${hh}:00 (${formatHour12(h)})`;
+}
+
+function populateHourSelects() {
+  const fromSel = document.getElementById("fromHourSelect");
+  const toSel = document.getElementById("toHourSelect");
+  if (!fromSel || !toSel) return;
+
+  let optionsHtml = "";
+  for (let h = 0; h <= 23; h++) {
+    optionsHtml += `<option value="${h}">${formatHour24Label(h)}</option>`;
+  }
+  fromSel.innerHTML = optionsHtml;
+  toSel.innerHTML = optionsHtml;
+
+  // افتراضياً اليوم بالكامل (من الساعة 0 إلى 23)
+  fromSel.value = "0";
+  toSel.value = "23";
+}
+
+function getSelectedHourRange() {
+  const fromVal = parseInt(document.getElementById("fromHourSelect")?.value ?? "0", 10);
+  const toVal = parseInt(document.getElementById("toHourSelect")?.value ?? "23", 10);
+  return {
+    fromHour: isNaN(fromVal) ? 0 : Math.min(fromVal, toVal),
+    toHour: isNaN(toVal) ? 23 : Math.max(fromVal, toVal),
+    rawFrom: isNaN(fromVal) ? 0 : fromVal,
+    rawTo: isNaN(toVal) ? 23 : toVal
+  };
+}
+
+function getInvoiceHour(inv) {
+  if (!inv || !inv.posting_time) return null;
+  const parts = String(inv.posting_time).split(":");
+  const hr = parseInt(parts[0], 10);
+  return isNaN(hr) ? null : hr;
+}
+
+function setPreset(type, element) {
+  if (element) {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    element.classList.add("active");
+  }
+  const today = new Date();
+  let start = new Date(today);
+  let end = new Date(today);
+
+  if (type === "today") {
+    start = new Date(today);
+    end = new Date(today);
+  } else if (type === "yesterday") {
+    start = new Date(today);
+    start.setDate(today.getDate() - 1);
+    end = new Date(start);
+  } else if (type === "week") {
+    start = new Date(today);
+    start.setDate(today.getDate() - 6);
+    end = new Date(today);
+  } else if (type === "month") {
+    start = new Date(today.getFullYear(), today.getMonth(), 1);
+    end = new Date(today);
+  } else if (type === "year") {
+    start = new Date(today.getFullYear(), 0, 1);
+    end = new Date(today);
+  }
+
+  currentQueryFrom = formatDateStr(start);
+  currentQueryTo = formatDateStr(end);
+  selectionState.startDate = currentQueryFrom;
+  selectionState.endDate = currentQueryTo;
+  viewDate = new Date(end);
+
+  updateDateButtonText();
+  renderCalendar();
+  loadInvoicesData();
+}
+
+function toggleCalendar() {
+  const cal = document.getElementById("calendarContainer");
+  if (!cal) return;
+  const willOpen = !cal.classList.contains("open");
+  cal.classList.toggle("open", willOpen);
+  if (willOpen) {
+    renderCalendar();
+    positionCalendarPopup();
+  }
+}
+
+function positionCalendarPopup() {
+  const cal = document.getElementById("calendarContainer");
+  const btn = document.querySelector(".hero-date-btn");
+  if (!cal || !btn || !cal.classList.contains("open")) return;
+  const rect = btn.getBoundingClientRect();
+  const popupWidth = Math.min(320, window.innerWidth - 24);
+  cal.style.width = `${popupWidth}px`;
+  let left = rect.right - popupWidth;
+  if (left < 12) left = 12;
+  if (left + popupWidth > window.innerWidth - 12) left = window.innerWidth - popupWidth - 12;
+  cal.style.left = `${Math.round(left)}px`;
+  cal.style.top = `${Math.round(rect.bottom + 8)}px`;
+}
+
+function changeMonth(direction) {
+  viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + direction, 1);
+  renderCalendar();
+  positionCalendarPopup();
+}
+
+function selectTodayInCalendar() {
+  const todayStr = formatDateStr(new Date());
+  selectionState.startDate = todayStr;
+  selectionState.endDate = todayStr;
+  currentQueryFrom = todayStr;
+  currentQueryTo = todayStr;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  document.querySelector('.chip[data-preset="custom"]')?.classList.add("active");
+  updateDateButtonText();
+  renderCalendar();
+  loadInvoicesData();
+  document.getElementById("calendarContainer").classList.remove("open");
+}
+
+function resetCustomCalendar() {
+  setPreset("today", document.querySelector('.chip[data-preset="today"]'));
+  document.getElementById("calendarContainer").classList.remove("open");
+}
+
+function renderCalendar() {
+  const grid = document.getElementById("calendarDaysGrid");
+  const titleEl = document.getElementById("calendarTitle");
+  if (!grid || !titleEl) return;
+  grid.innerHTML = "";
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const arMonths = ["يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  titleEl.textContent = `${arMonths[month]} ${year}`;
+  const daysShort = ["أحد", "إثن", "ثلا", "أرب", "خميس", "جمع", "سبت"];
+  daysShort.forEach(d => {
+    const div = document.createElement("div");
+    div.className = "calendar-day-name";
+    div.textContent = d;
+    grid.appendChild(div);
+  });
+  const firstDayIndex = new Date(year, month, 1).getDay();
+  const totalDays = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < firstDayIndex; i++) {
+    const empty = document.createElement("div");
+    empty.className = "calendar-day empty";
+    grid.appendChild(empty);
+  }
+  for (let day = 1; day <= totalDays; day++) {
+    const div = document.createElement("div");
+    div.className = "calendar-day";
+    div.textContent = day;
+    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    if (dateStr === selectionState.startDate || dateStr === selectionState.endDate) div.classList.add("selected");
+    if (selectionState.startDate && selectionState.endDate && dateStr > selectionState.startDate && dateStr < selectionState.endDate) {
+      div.classList.add("in-range");
+    }
+    div.onclick = (e) => { e.stopPropagation(); onCalendarDayClick(dateStr); };
+    grid.appendChild(div);
+  }
+}
+
+function onCalendarDayClick(dateStr) {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  document.querySelector('.chip[data-preset="custom"]')?.classList.add("active");
+
+  if (!selectionState.startDate || (selectionState.startDate && selectionState.endDate)) {
+    selectionState.startDate = dateStr;
+    selectionState.endDate = null;
+    currentQueryFrom = dateStr;
+    currentQueryTo = "";
+    document.getElementById("dateButtonText").textContent = `${currentQueryFrom} (اختر نهاية الفترة)`;
+    renderCalendar();
+  } else {
+    if (dateStr < selectionState.startDate) {
+      selectionState.startDate = dateStr;
+      currentQueryFrom = dateStr;
+      currentQueryTo = "";
+      document.getElementById("dateButtonText").textContent = `${currentQueryFrom} (اختر نهاية الفترة)`;
+      renderCalendar();
+    } else {
+      selectionState.endDate = dateStr;
+      currentQueryTo = dateStr;
+      updateDateButtonText();
+      renderCalendar();
+      loadInvoicesData();
+      document.getElementById("calendarContainer").classList.remove("open");
+    }
+  }
+}
+
+function updateDateButtonText() {
+  const toStr = currentQueryTo || currentQueryFrom;
+  document.getElementById("dateButtonText").textContent =
+    currentQueryFrom === toStr ? currentQueryFrom : `${currentQueryFrom} إلى ${toStr}`;
+}
+
+async function loadInvoicesData() {
+  const container = document.getElementById("branchesContainer");
+  const tbody = document.getElementById("branchesTableBody");
+  if (container) container.innerHTML = `<div class="status-msg">جاري تحميل البيانات...</div>`;
+  if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="padding:20px;">جاري تحميل البيانات...</td></tr>`;
+
+  const toDate = currentQueryTo || currentQueryFrom;
+  allInvoicesCache = [];
+
+  try {
+    const res = await fetch(`${CONFIG.serverUrl}/api/method/frappe.client.get_list`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`
+      },
+      body: JSON.stringify({
+        doctype: "POS Invoice",
+        fields: ["name", "set_warehouse", "grand_total", "total_qty", "posting_time", "posting_date"],
+        filters: [
+          ["posting_date", ">=", currentQueryFrom],
+          ["posting_date", "<=", toDate],
+          ["docstatus", "=", 1]
+        ],
+        limit_page_length: 0
+      })
+    });
+    if (res.ok) {
+      const jsonRes = await res.json();
+      allInvoicesCache = jsonRes.message || [];
+    }
+  } catch (err) {
+    console.warn("Error loading POS invoices:", err);
+  }
+
+  populateBranchSelect();
+  processAndRenderData();
+}
+
+function populateBranchSelect() {
+  const select = document.getElementById("branchSelect");
+  if (!select) return;
+  const prevVal = select.value;
+  const branches = new Set();
+  allInvoicesCache.forEach(inv => {
+    if (inv.set_warehouse) branches.add(inv.set_warehouse);
+  });
+  const sorted = Array.from(branches).sort();
+  select.innerHTML = `<option value="ALL">جميع الفروع</option>`;
+  sorted.forEach(b => {
+    const opt = document.createElement("option");
+    opt.value = b;
+    opt.textContent = b;
+    select.appendChild(opt);
+  });
+  if (sorted.includes(prevVal)) select.value = prevVal;
+  else select.value = "ALL";
+}
+
+function setViewMode(mode) {
+  viewMode = mode === "table" ? "table" : "cards";
+  const isTable = viewMode === "table";
+  document.getElementById("btnViewCards")?.classList.toggle("active", !isTable);
+  document.getElementById("btnViewTable")?.classList.toggle("active", isTable);
+  document.getElementById("branchesContainer")?.classList.toggle("view-hidden", isTable);
+  document.getElementById("branchesTableContainer")?.classList.toggle("view-hidden", !isTable);
+}
+
+function processAndRenderData() {
+  const selectedBranch = document.getElementById("branchSelect")?.value || "ALL";
+  const { fromHour, toHour } = getSelectedHourRange();
+  const toDate = currentQueryTo || currentQueryFrom;
+
+  const activeChip = document.querySelector(".chip.active");
+  const presetText = activeChip ? activeChip.textContent.trim() : "مخصص";
+  document.getElementById("activePresetBadge").textContent = presetText;
+  document.getElementById("activeDateRangeBadge").textContent =
+    currentQueryFrom === toDate ? currentQueryFrom : `${currentQueryFrom}  ←  ${toDate}`;
+  document.getElementById("activeHourBadge").textContent =
+    `${String(fromHour).padStart(2, "0")}:00 → ${String(toHour).padStart(2, "0")}:00`;
+  document.getElementById("activeBranchBadge").textContent =
+    `الفرع: ${selectedBranch === "ALL" ? "جميع الفروع" : selectedBranch}`;
+
+  document.getElementById("windowHourSummary").textContent =
+    `النطاق الزمني للساعات: ${formatHour12(fromHour)} إلى ${formatHour12(toHour)} (${String(fromHour).padStart(2, "0")}:00 - ${String(toHour).padStart(2, "0")}:00)`;
+  document.getElementById("chartWindowCaption").textContent =
+    `الساعات المحددة: ${formatHour12(fromHour)} - ${formatHour12(toHour)}`;
+
+  const branchScopedInvoices = allInvoicesCache.filter(inv =>
+    selectedBranch === "ALL" || inv.set_warehouse === selectedBranch
+  );
+
+  let allHoursSales = 0;
+  let windowSales = 0;
+  let windowInvoicesCount = 0;
+  let windowQty = 0;
+
+  const branchMap = {};
+  const hourlyTotalsAll = Array(24).fill(0);
+  const hourlyTotalsWindow = Array(24).fill(0);
+
+  branchScopedInvoices.forEach(inv => {
+    const wh = inv.set_warehouse || "غير محدد";
+    const sales = parseFloat(inv.grand_total || 0);
+    const qty = parseFloat(inv.total_qty || 0);
+    const hr = getInvoiceHour(inv);
+
+    if (!branchMap[wh]) {
+      branchMap[wh] = {
+        branch: wh,
+        allSales: 0,
+        windowSales: 0,
+        windowInvoices: 0,
+        windowQty: 0,
+        hours: {}
+      };
+    }
+
+    branchMap[wh].allSales += sales;
+    allHoursSales += sales;
+
+    if (hr !== null && hr >= 0 && hr <= 23) {
+      hourlyTotalsAll[hr] += sales;
+      if (!branchMap[wh].hours[hr]) branchMap[wh].hours[hr] = 0;
+      branchMap[wh].hours[hr] += sales;
+
+      if (hr >= fromHour && hr <= toHour) {
+        windowSales += sales;
+        windowInvoicesCount += 1;
+        windowQty += qty;
+        hourlyTotalsWindow[hr] += sales;
+
+        branchMap[wh].windowSales += sales;
+        branchMap[wh].windowInvoices += 1;
+        branchMap[wh].windowQty += qty;
+      }
+    }
+  });
+
+  const avgInvWindow = windowInvoicesCount > 0 ? windowSales / windowInvoicesCount : 0;
+  const hoursSharePct = allHoursSales > 0 ? (windowSales / allHoursSales) * 100 : 0;
+  const hoursShareFormatted = `${hoursSharePct.toFixed(1)}%`;
+
+  document.getElementById("windowSalesAmount").textContent = `${fmtNum(windowSales)} SAR`;
+  document.getElementById("windowInvoiceBadge").textContent = `${windowInvoicesCount.toLocaleString("en-US")} فاتورة`;
+  document.getElementById("windowQtyBadge").textContent = `${windowQty.toLocaleString("en-US")} قطعة`;
+  document.getElementById("activeHourShareBadge").textContent = `نسبة الساعات: ${hoursShareFormatted}`;
+
+  document.getElementById("statSelectedHoursSales").textContent = `${fmtNum(windowSales)} SAR`;
+  document.getElementById("statHoursShareOfTotal").textContent = hoursShareFormatted;
+  document.getElementById("statAllHoursSales").textContent = `${fmtNum(allHoursSales)} SAR`;
+  document.getElementById("statAvgInvoiceHours").textContent = `${fmtNum(avgInvWindow)} SAR`;
+
+  const sortedBranches = Object.values(branchMap).sort((a, b) => b.windowSales - a.windowSales);
+  renderBranchesCardsAndTable(sortedBranches, fromHour, toHour, windowSales, allHoursSales, windowInvoicesCount, windowQty);
+  renderHourlyChart(fromHour, toHour, hourlyTotalsWindow, hourlyTotalsAll);
+}
+
+function renderBranchesCardsAndTable(branchesList, fromHour, toHour, totalWindowSales, totalAllSales, totalWindowInv, totalWindowQty) {
+  const container = document.getElementById("branchesContainer");
+  const tbody = document.getElementById("branchesTableBody");
+  const tfoot = document.getElementById("branchesTableFoot");
+
+  if (!branchesList.length) {
+    if (container) container.innerHTML = `<div class="status-msg">لا توجد مبيعات مسجلة في هذه الفترة</div>`;
+    if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="padding:20px;">لا توجد مبيعات مسجلة في هذه الفترة</td></tr>`;
+    if (tfoot) tfoot.innerHTML = "";
+    return;
+  }
+
+  const hoursArr = [];
+  for (let h = fromHour; h <= toHour; h++) hoursArr.push(h);
+
+  let cardsHtml = "";
+  let rowsHtml = "";
+  branchDecisionMap = {};
+
+  branchesList.forEach(item => {
+    const shareOfWindow = totalWindowSales > 0 ? (item.windowSales / totalWindowSales) * 100 : 0;
+    const shareOfBranchAll = item.allSales > 0 ? (item.windowSales / item.allSales) * 100 : 0;
+
+    const activeInvoiceHours = hoursArr.filter(h => (item.hours[h] || 0) > 0);
+    const pillsHtml = activeInvoiceHours.length
+      ? activeInvoiceHours.map(h => {
+          const val = item.hours[h] || 0;
+          const hrPct = item.allSales > 0 ? (val / item.allSales) * 100 : 0;
+          return `
+            <div class="hour-pill-item in-window">
+              <span class="hr-time">${formatHour12(h)}</span>
+              <span class="hr-right">
+                <span class="hr-val">${fmtNum(val)}</span>
+                <span class="hr-pct">${hrPct.toFixed(1)}%</span>
+              </span>
+            </div>
+          `;
+        }).join("")
+      : `<div style="grid-column:1/-1; text-align:center; font-size:11px; color:var(--text-muted); padding:8px;">لا توجد فواتير مسجلة في أي ساعة ضمن النطاق المحدد</div>`;
+
+    const presetLabelText = document.getElementById("activePresetBadge")?.textContent?.trim() || "الفترة المحددة";
+    const activeHoursCount = hoursArr.length || 1;
+    const avgPerSelectedHour = item.windowSales / activeHoursCount;
+    const DAILY_OPERATING_HOURS = 11.5;
+    const avgAllHoursForBranch = item.allSales / DAILY_OPERATING_HOURS; // عدد ساعات التشغيل اليومية الفعلية 11.5 ساعة
+    const hourlyEfficiencyRatio = avgAllHoursForBranch > 0 ? (avgPerSelectedHour / avgAllHoursForBranch) * 100 : 0;
+    const activeHoursWithSales = hoursArr.filter(h => (item.hours[h] || 0) > 0).length;
+    const decision = evaluateBranchDecision({
+      branch: item.branch,
+      presetLabelText,
+      fromHour,
+      toHour,
+      activeHoursCount,
+      activeHoursWithSales,
+      windowSales: item.windowSales,
+      windowInvoices: item.windowInvoices,
+      windowQty: item.windowQty,
+      allSales: item.allSales,
+      shareOfBranchAll,
+      avgPerSelectedHour,
+      hourlyEfficiencyRatio
+    });
+    branchDecisionMap[item.branch] = decision;
+    const clampedPct = Math.max(0, Math.min(100, shareOfBranchAll));
+    const safeId = btoa(unescape(encodeURIComponent(item.branch))).replace(/[^a-zA-Z0-9]/g, "");
+    const isExpanded = expandedHourlyBranches.has(item.branch);
+
+
+    cardsHtml += `
+      <div class="branch-card">
+        <div class="branch-card-header">
+          <div class="branch-title-area">
+            <h3>${item.branch}</h3>
+            <div class="branch-meta-badges">
+              <span class="branch-meta-badge">🧾 <strong>${item.windowInvoices}</strong> فاتورة</span>
+              <span class="branch-meta-badge">📦 <strong>${item.windowQty.toLocaleString("en-US")}</strong> قطعة</span>
+            </div>
+          </div>
+          <div class="branch-sales-total">
+            <div class="amount">${fmtNum(item.windowSales)} <small style="font-size:10px;">SAR</small></div>
+            <div class="label">مبيعات الساعات المحددة</div>
+          </div>
+        </div>
+        <div class="branch-period-total-row">
+          <span class="pt-label">إجمالي مبيعات الفرع (${presetLabelText}):</span>
+          <span class="pt-value">${fmtNum(item.allSales)} SAR</span>
+        </div>
+        <div class="branch-ratio-box">
+          <div class="branch-ratio-top">
+            <span class="ratio-label">نسبة الساعات المحددة من إجمالي الفرع</span>
+            <span class="ratio-pill">${shareOfBranchAll.toFixed(1)}%</span>
+          </div>
+          <div class="branch-ratio-bar-track">
+            <div class="branch-ratio-bar-fill" style="width:${clampedPct.toFixed(1)}%;"></div>
+          </div>
+        </div>
+        <button type="button" class="branch-hourly-toggle-btn ${isExpanded ? "open" : ""}" id="hourly-btn-${safeId}" onclick="toggleBranchHourlyBreakdown('${encodeURIComponent(item.branch)}')">
+          <span><i class="fa-solid fa-clock"></i> مبيعات كل ساعة (${activeInvoiceHours.length} ساعات بها فواتير)</span>
+          <i class="fa-solid ${isExpanded ? "fa-chevron-up" : "fa-chevron-down"} hr-chevron"></i>
+        </button>
+        <div class="branch-hourly-collapse ${isExpanded ? "open" : ""}" id="hourly-panel-${safeId}">
+          <div class="branch-hourly-list">${pillsHtml}</div>
+        </div>
+        <button type="button" class="branch-decision-btn" onclick="openBranchDecisionModal('${encodeURIComponent(item.branch)}')">
+          <i class="fa-solid ${decision.icon}"></i>
+          <span>الاطلاع على حالة الفرع</span>
+        </button>
+      </div>
+    `;
+
+    rowsHtml += `
+      <tr>
+        <td><strong>${item.branch}</strong></td>
+        <td><strong>${fmtNum(item.windowSales)} SAR</strong></td>
+        <td>${item.windowInvoices.toLocaleString("en-US")}</td>
+        <td>${item.windowQty.toLocaleString("en-US")}</td>
+        <td>${fmtNum(item.allSales)} SAR</td>
+        <td>${shareOfBranchAll.toFixed(1)}%</td>
+      </tr>
+    `;
+  });
+
+  if (container) container.innerHTML = cardsHtml;
+  if (tbody) tbody.innerHTML = rowsHtml;
+  if (tfoot) {
+    const totalPct = totalAllSales > 0 ? (totalWindowSales / totalAllSales) * 100 : 0;
+    tfoot.innerHTML = `
+      <tr>
+        <td>الإجمالي</td>
+        <td>${fmtNum(totalWindowSales)} SAR</td>
+        <td>${totalWindowInv.toLocaleString("en-US")}</td>
+        <td>${totalWindowQty.toLocaleString("en-US")}</td>
+        <td>${fmtNum(totalAllSales)} SAR</td>
+        <td>${totalPct.toFixed(1)}%</td>
+      </tr>
+    `;
+  }
+}
+
+function evaluateBranchDecision(m) {
+  let status = "open";
+  let shortLabel = "يفضل الفتح";
+  let title = "التوصية: إبقاء الفرع مفتوحاً خلال هذه الساعات";
+  let description = `أداء الفرع خلال (${formatHour12(m.fromHour)} - ${formatHour12(m.toHour)}) قوي ومجدٍ تشغيلياً، حيث يحقق مساهمة واضحة من إجمالي المبيعات.`;
+  let icon = "fa-circle-check";
+  let btnClass = "status-open";
+
+  if (m.shareOfBranchAll < 5 || m.windowInvoices <= 2 || m.hourlyEfficiencyRatio < 35) {
+    status = "close";
+    shortLabel = "مقترح الإغلاق / تقليص";
+    title = "التوصية: دراسة إغلاق الفرع أو تقليص الدوام في هذه الساعات";
+    description = `مبيعات الفرع خلال (${formatHour12(m.fromHour)} - ${formatHour12(m.toHour)}) منخفضة جداً مقارنة بباقي ساعات اليوم. استمرار الفتح قد لا يغطي تكاليف التشغيل (كهرباء وموظفين).`;
+    icon = "fa-circle-xmark";
+    btnClass = "status-close";
+  } else if (m.shareOfBranchAll < 12 || m.hourlyEfficiencyRatio < 65) {
+    status = "review";
+    shortLabel = "تحت المراجعة";
+    title = "التوصية: مراجعة الجدوى التشغيلية (فتح بموظف واحد أو تقليص جزئي)";
+    description = `الأداء متوسط إلى منخفض خلال (${formatHour12(m.fromHour)} - ${formatHour12(m.toHour)}). يُنصح بتجربة تقليل عدد الموظفين أو متابعة البيانات لأسبوعين قبل قرار الإغلاق.`;
+    icon = "fa-triangle-exclamation";
+    btnClass = "status-review";
+  }
+
+  return { ...m, status, shortLabel, title, description, icon, btnClass };
+}
+
+function getSavedBranchMonthlyCost(branchName) {
+  try {
+    const val = localStorage.getItem("branch_monthly_op_cost_" + branchName);
+    const num = parseFloat(val);
+    return (!isNaN(num) && num >= 0) ? num : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function saveBranchMonthlyCost(branchName, costVal) {
+  try {
+    localStorage.setItem("branch_monthly_op_cost_" + branchName, String(costVal));
+  } catch (_) {}
+}
+
+
+function toggleBranchHourlyBreakdown(encodedBranch) {
+  const branchName = decodeURIComponent(encodedBranch);
+  if (expandedHourlyBranches.has(branchName)) {
+    expandedHourlyBranches.delete(branchName);
+  } else {
+    expandedHourlyBranches.add(branchName);
+  }
+  const safeId = btoa(unescape(encodeURIComponent(branchName))).replace(/[^a-zA-Z0-9]/g, "");
+  const panel = document.getElementById("hourly-panel-" + safeId);
+  const btn = document.getElementById("hourly-btn-" + safeId);
+  const isOpen = expandedHourlyBranches.has(branchName);
+  if (panel) panel.classList.toggle("open", isOpen);
+  if (btn) {
+    btn.classList.toggle("open", isOpen);
+    const chevron = btn.querySelector(".hr-chevron");
+    if (chevron) chevron.className = isOpen ? "fa-solid fa-chevron-up hr-chevron" : "fa-solid fa-chevron-down hr-chevron";
+  }
+}
+
+function openBranchDecisionModal(encodedBranch) {
+  const branchName = decodeURIComponent(encodedBranch);
+  const d = branchDecisionMap[branchName];
+  if (!d) return;
+
+  const titleEl = document.getElementById("decisionModalTitle");
+  const bodyEl = document.getElementById("decisionModalBody");
+  const backdrop = document.getElementById("decisionModalBackdrop");
+  if (!titleEl || !bodyEl || !backdrop) return;
+
+  const savedMonthlyCost = getSavedBranchMonthlyCost(branchName);
+  titleEl.textContent = `الاطلاع على حالة الفرع — ${d.branch}`;
+  bodyEl.innerHTML = `
+    <div class="decision-cost-input-box">
+      <label for="manualMonthlyCostInput">
+        <i class="fa-solid fa-bolt" style="color:#f59e0b;"></i>
+        أدخل إجمالي التكلفة الشهرية للتشغيل (كهرباء + عمالة) بالريال:
+      </label>
+      <div class="decision-cost-row">
+        <input type="number" id="manualMonthlyCostInput" class="decision-cost-input" min="0" step="100" placeholder="مثال: 45000" value="${savedMonthlyCost !== "" ? savedMonthlyCost : ""}">
+        <button type="button" class="decision-cost-calc-btn" onclick="recalcBranchDecisionWithCost('${encodeURIComponent(d.branch)}')">
+          <i class="fa-solid fa-calculator"></i> احسب القرار
+        </button>
+      </div>
+      <div class="decision-cost-hint">
+        يحسب النظام تلقائياً تكلفة الساعة الواحدة على أساس 30 يوماً × 11.5 ساعة تشغيل يومياً (345 ساعة/شهر)، ثم يقارن تكلفة الـ ${d.activeHoursCount} ساعات بمبيعات الفرع.
+      </div>
+    </div>
+    <div id="decisionDynamicResult"></div>
+  `;
+  backdrop.classList.add("open");
+
+  if (savedMonthlyCost !== "") {
+    recalcBranchDecisionWithCost(encodedBranch);
+  } else {
+    setTimeout(() => document.getElementById("manualMonthlyCostInput")?.focus(), 100);
+  }
+}
+
+function recalcBranchDecisionWithCost(encodedBranch) {
+  const branchName = decodeURIComponent(encodedBranch);
+  const d = branchDecisionMap[branchName];
+  const resultEl = document.getElementById("decisionDynamicResult");
+  const inputEl = document.getElementById("manualMonthlyCostInput");
+  if (!d || !resultEl || !inputEl) return;
+
+  const monthlyCost = parseFloat(inputEl.value);
+  if (isNaN(monthlyCost) || monthlyCost <= 0) {
+    resultEl.innerHTML = `<div class="decision-verdict-banner review"><div class="decision-verdict-icon"><i class="fa-solid fa-circle-info"></i></div><div><div class="decision-verdict-title">يرجى إدخال التكلفة الشهرية بشكل صحيح</div><div class="decision-verdict-desc">أدخل رقماً أكبر من صفر (إجمالي الكهرباء والعمالة شهرياً) ثم اضغط "احسب القرار".</div></div></div>`;
+    return;
+  }
+
+  saveBranchMonthlyCost(branchName, monthlyCost);
+
+  const DAILY_HOURS = 11.5;
+  const DAYS_IN_MONTH = 30;
+  const dailyCost = monthlyCost / DAYS_IN_MONTH;
+  const hourlyCost = dailyCost / DAILY_HOURS;
+  const totalWindowCost = hourlyCost * d.activeHoursCount;
+  const netMarginAfterCost = d.windowSales - totalWindowCost;
+  const costCoverageRatio = totalWindowCost > 0 ? (d.windowSales / totalWindowCost) * 100 : 0;
+
+  // تقييم الـ 3 شروط معاً
+  const cond1Pass = d.shareOfBranchAll >= 12;          // نسبة الساعات من إجمالي الفرع
+  const cond1Warn = d.shareOfBranchAll >= 5;
+  const cond2Pass = d.hourlyEfficiencyRatio >= 65;     // كفاءة الساعة مقارنة بـ 11.5 ساعة
+  const cond2Warn = d.hourlyEfficiencyRatio >= 35;
+  const cond3Pass = d.windowSales >= totalWindowCost;  // تغطية تكلفة الكهرباء والعمالة
+
+  const reasons = [];
+  if (!cond3Pass) {
+    reasons.push(`مبيعات الساعات (${fmtNum(d.windowSales)} SAR) أقل من تكلفة التشغيل المقدرة (${fmtNum(totalWindowCost)} SAR)، أي بعجز قدره ${fmtNum(Math.abs(netMarginAfterCost))} SAR.`);
+  } else {
+    reasons.push(`مبيعات الساعات (${fmtNum(d.windowSales)} SAR) تغطي تكلفة التشغيل (${fmtNum(totalWindowCost)} SAR) بفائض قدره ${fmtNum(netMarginAfterCost)} SAR.`);
+  }
+
+  if (!cond1Warn) {
+    reasons.push(`نسبة مساهمة الساعات المحددة من إجمالي الفرع منخفضة جداً (${d.shareOfBranchAll.toFixed(1)}% أقل من 5%).`);
+  } else if (!cond1Pass) {
+    reasons.push(`نسبة مساهمة الساعات متوسطة (${d.shareOfBranchAll.toFixed(1)}% بين 5% و 12%).`);
+  } else {
+    reasons.push(`نسبة مساهمة الساعات قوية (${d.shareOfBranchAll.toFixed(1)}%).`);
+  }
+
+  if (!cond2Warn) {
+    reasons.push(`كفاءة الساعة منخفضة جداً (${d.hourlyEfficiencyRatio.toFixed(0)}% مقارنة بمتوسط 11.5 ساعة تشغيل يومياً).`);
+  } else if (!cond2Pass) {
+    reasons.push(`كفاءة الساعة متوسطة (${d.hourlyEfficiencyRatio.toFixed(0)}% مقارنة بمتوسط 11.5 ساعة تشغيل يومياً).`);
+  } else {
+    reasons.push(`كفاءة الساعة ممتازة (${d.hourlyEfficiencyRatio.toFixed(0)}% مقارنة بمتوسط 11.5 ساعة تشغيل يومياً).`);
+  }
+
+  if (d.windowInvoices <= 2) {
+    reasons.push(`عدد الفواتير منخفض جداً (${d.windowInvoices} فاتورة فقط).`);
+  }
+
+  let status = "open";
+  let title = "القرار النهائي: يفضل إبقاء الفرع مفتوحاً";
+  let icon = "fa-circle-check";
+  if (!cond3Pass || (!cond1Warn) || (!cond2Warn) || d.windowInvoices <= 2) {
+    status = "close";
+    title = "القرار النهائي: مقترح الإغلاق أو تقليص الدوام في هذه الساعات";
+    icon = "fa-circle-xmark";
+  } else if (!cond1Pass || !cond2Pass) {
+    status = "review";
+    title = "القرار النهائي: تحت المراجعة (تقليل العمالة أو المتابعة)";
+    icon = "fa-triangle-exclamation";
+  }
+
+  resultEl.innerHTML = `
+    <div class="decision-verdict-banner ${status}" style="margin-bottom:12px;">
+      <div class="decision-verdict-icon"><i class="fa-solid ${icon}"></i></div>
+      <div>
+        <div class="decision-verdict-title">${title}</div>
+        <div class="decision-verdict-desc">${reasons.join(" ")}</div>
+      </div>
+    </div>
+
+    <div class="decision-metrics-grid" style="margin-bottom:12px;">
+      <div class="decision-metric-card">
+        <label>مبيعات الساعات (${formatHour12(d.fromHour)} - ${formatHour12(d.toHour)})</label>
+        <span>${fmtNum(d.windowSales)} SAR</span>
+      </div>
+      <div class="decision-metric-card">
+        <label>تكلفة التشغيل المقدرة (${d.activeHoursCount} ساعات)</label>
+        <span>${fmtNum(totalWindowCost)} SAR</span>
+      </div>
+      <div class="decision-metric-card">
+        <label>الفائض / العجز بعد التكلفة</label>
+        <span style="color:${netMarginAfterCost >= 0 ? '#059669' : '#dc2626'};">${netMarginAfterCost >= 0 ? '+' : ''}${fmtNum(netMarginAfterCost)} SAR</span>
+      </div>
+      <div class="decision-metric-card">
+        <label>نسبة تغطية التكلفة</label>
+        <span>${costCoverageRatio.toFixed(0)}%</span>
+      </div>
+      <div class="decision-metric-card">
+        <label>نسبة الساعات من إجمالي الفرع</label>
+        <span>${d.shareOfBranchAll.toFixed(1)}%</span>
+      </div>
+      <div class="decision-metric-card">
+        <label>مؤشر كفاءة الساعة (11.5 س/يوم)</label>
+        <span>${d.hourlyEfficiencyRatio.toFixed(0)}%</span>
+      </div>
+    </div>
+
+    <div class="decision-formulas-box">
+      <h4>📐 المعادلات التي اعتمد عليها النظام في القرار (الشروط الـ 3):</h4>
+      <div class="formula-line">
+        <strong>1. نسبة الساعات المحددة من إجمالي الفرع:</strong>
+        <span class="formula-code">(${fmtNum(d.windowSales)} ÷ ${fmtNum(d.allSales)}) × 100 = ${d.shareOfBranchAll.toFixed(1)}%</span>
+      </div>
+      <div class="formula-line">
+        <strong>2. مؤشر كفاءة الساعة (على أساس 11.5 ساعة تشغيل يومياً):</strong>
+        <span class="formula-code">(${fmtNum(d.avgPerSelectedHour)} ÷ (${fmtNum(d.allSales)} ÷ 11.5)) × 100 = ${d.hourlyEfficiencyRatio.toFixed(0)}%</span>
+      </div>
+      <div class="formula-line">
+        <strong>3. حساب تكلفة الساعة من التكلفة الشهرية (30 يوم × 11.5 س):</strong>
+        <span class="formula-code">اليوم: ${fmtNum(monthlyCost)} ÷ 30 = ${fmtNum(dailyCost)} SAR | الساعة: ${fmtNum(dailyCost)} ÷ 11.5 = ${fmtNum(hourlyCost)} SAR/hr</span>
+        <span class="formula-code">تكلفة ${d.activeHoursCount} ساعات: ${fmtNum(hourlyCost)} × ${d.activeHoursCount} = ${fmtNum(totalWindowCost)} SAR | الفارق: ${fmtNum(netMarginAfterCost)} SAR</span>
+      </div>
+    </div>
+  `;
+}
+
+function closeDecisionModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById("decisionModalBackdrop")?.classList.remove("open");
+}
+
+function renderHourlyChart(fromHour, toHour, windowArr, allArr) {
+  const ctx = document.getElementById("hourlySalesChart")?.getContext("2d");
+  if (!ctx) return;
+
+  const labels = [];
+  const selectedData = [];
+  const allData = [];
+
+  for (let h = fromHour; h <= toHour; h++) {
+    labels.push(formatHour12(h));
+    selectedData.push(windowArr[h] || 0);
+    allData.push(allArr[h] || 0);
+  }
+
+  if (hourlyChartInstance) hourlyChartInstance.destroy();
+  const activeFontFamily = "Cairo";
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+  gradient.addColorStop(0, "rgba(37, 99, 235, 0.42)");
+  gradient.addColorStop(1, "rgba(37, 99, 235, 0.02)");
+
+  const avgValue = selectedData.length > 0
+    ? selectedData.reduce((s, v) => s + v, 0) / selectedData.length
+    : 0;
+  const avgLineData = selectedData.map(() => avgValue);
+
+  hourlyChartInstance = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "مبيعات الساعة (SAR)",
+          data: selectedData,
+          fill: true,
+          backgroundColor: gradient,
+          borderColor: "#2563eb",
+          borderWidth: 3,
+          tension: 0.38,
+          pointBackgroundColor: "#ffffff",
+          pointBorderColor: "#2563eb",
+          pointBorderWidth: 3,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          label: "متوسط الساعات المحددة",
+          data: avgLineData,
+          fill: false,
+          borderColor: "#10b981",
+          borderWidth: 2,
+          borderDash: [6, 6],
+          pointRadius: 0,
+          tension: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          position: "top",
+          labels: {
+            usePointStyle: true,
+            padding: 14,
+            font: { family: activeFontFamily, size: 11.5, weight: "bold" }
+          }
+        },
+        tooltip: {
+          backgroundColor: "rgba(15, 23, 42, 0.92)",
+          titleFont: { family: activeFontFamily, size: 12, weight: "bold" },
+          bodyFont: { family: activeFontFamily, size: 11.5, weight: "bold" },
+          padding: 10,
+          cornerRadius: 10,
+          callbacks: {
+            label: (c) => ` ${c.dataset.label}: ${fmtNum(c.parsed.y)} SAR`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: "rgba(148, 163, 184, 0.18)" },
+          ticks: {
+            font: { family: "Cairo", size: 10.5, weight: "bold" },
+            callback: v => Number(v).toLocaleString("en-US")
+          }
+        },
+        x: {
+          ticks: { font: { family: "Cairo", size: 11.5, weight: "bold" } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+window.SHARED_HEADER_CONFIG = {
+  title: "مبيعات الفروع بالساعة",
+  onRefresh: function() {
+    loadInvoicesData();
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("app_theme") || "light";
+  document.body.setAttribute("data-theme", savedTheme);
+
+  populateHourSelects();
+  setPreset("today", document.querySelector('.chip[data-preset="today"]'));
+
+  window.addEventListener("click", (event) => {
+    if (!event.target.closest(".hero-control-group") && !event.target.closest(".period-chips") && !event.target.closest(".calendar-container")) {
+      document.getElementById("calendarContainer")?.classList.remove("open");
+    }
+  });
+  window.addEventListener("resize", positionCalendarPopup);
+  window.addEventListener("scroll", positionCalendarPopup, true);
+});
+</script>
+<script src="./shared-nav.js"></script>
+</body>
+</html>
