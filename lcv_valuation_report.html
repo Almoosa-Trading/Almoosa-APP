@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">الموسى ERP — تقرير متابعة تقييم الأصناف بعد Landed Cost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --navy-sidebar: #0f172a;
+      --navy-topbar: #0b1120;
+      --blue-primary: #1d4ed8;
+      --blue-accent: #2563eb;
+      --indigo-accent: #4338ca;
+      --slate-dark: #1e293b;
+      --slate-muted: #64748b;
+      --bg-canvas: #f1f5f9;
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --muted: #475569;
+      --border-card: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --border-soft: #cbd5e1;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-bd: #86efac;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-bd: #fca5a5;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+      --orange-bd: #fdba74;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-bd: #93c5fd;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-lg: 14px;
+      --radius-md: 11px;
+      --sidebar-w: 245px;
+      --topbar-h: 60px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: var(--sidebar-w);
+      background: var(--navy-sidebar);
+      color: #cbd5e1;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.25s ease;
+    }
+
+    body.sidebar-hidden .sidebar {
+      transform: translateX(100%);
+    }
+
+    html[dir="ltr"] body.sidebar-hidden .sidebar {
+      transform: translateX(-100%);
+    }
+
+    body.sidebar-hidden .topbar {
+      inset-inline-start: 0;
+    }
+
+    body.sidebar-hidden .main-content {
+      margin-inline-start: 0;
+    }
+
+    .sidebar-brand-header {
+      height: var(--topbar-h);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--navy-topbar);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      flex-shrink: 0;
+    }
+
+    .brand-fogo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-group .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-text-group .brand-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #60a5fa;
+      display: block;
+    }
+
+    .sidebar-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .sidebar-scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+    }
+
+    .nav-section-caption {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 12px 12px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-link-btn,
+    .nav-accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9.5px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-left i {
+      width: 18px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+
+    .nav-link-btn:hover,
+    .nav-accordion-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .nav-link-btn:hover .nav-left i,
+    .nav-accordion-btn:hover .nav-left i {
+      color: #60a5fa;
+    }
+
+    .nav-link-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-link-btn.active .nav-left i {
+      color: #ffffff;
+    }
+
+    .chevron-icon {
+      font-size: 10px;
+      color: #94a3b8;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-item.open > .nav-accordion-btn .chevron-icon {
+      transform: rotate(-90deg);
+    }
+
+    html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon {
+      transform: rotate(90deg);
+    }
+
+    .submenu {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 3px;
+      margin-bottom: 6px;
+      padding-inline-start: 14px;
+      border-inline-start: 1.5px solid rgba(255, 255, 255, 0.12);
+      margin-inline-start: 16px;
+    }
+
+    .nav-item.open > .submenu {
+      display: flex;
+    }
+
+    .submenu a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6.5px 10px;
+      border-radius: 7px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .submenu a:hover,
+    .submenu a.sub-active {
+      background: rgba(37, 99, 235, 0.22);
+      color: #ffffff;
+    }
+
+    .submenu a i {
+      font-size: 5px;
+      color: #60a5fa;
+    }
+
+    .sidebar-blue-promo-card {
+      margin: 10px 12px 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sidebar-promo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .sidebar-stat-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .sidebar-stat-row .s-label {
+      color: #cbd5e1;
+    }
+
+    .sidebar-stat-row .s-val {
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .sidebar-updated-note {
+      margin-top: 6px;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      inset-inline-start: var(--sidebar-w);
+      inset-inline-end: 0;
+      height: var(--topbar-h);
+      background: var(--navy-topbar);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 20px 24px;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: inset-inline-start 0.25s ease;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 35px;
+      height: 35px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-toggle-btn:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .topbar-page-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .topbar-page-heading span {
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .lang-select-top {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      height: 35px;
+      padding-inline: 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select-top option {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .icon-action-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-action-btn:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .user-pill-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      height: 35px;
+      padding-inline: 7px 12px;
+      border-radius: 20px;
+    }
+
+    .user-avatar {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .u-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.55);
+      z-index: 105;
+    }
+
+    /* Main Content */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-top: var(--topbar-h);
+      margin-inline-start: var(--sidebar-w);
+      padding: 16px 20px 38px;
+      min-width: 0;
+      transition: margin 0.25s ease;
+    }
+
+    .report-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--slate-muted);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button,
+    input,
+    select {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: var(--card-bg);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    button.primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    }
+
+    .progress-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a 0%, #2563eb 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      border: 1.5px solid var(--border-card);
+      border-inline-start: 4px solid var(--blue-accent);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .card .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .card .sub {
+      font-size: 0.76rem;
+      margin-top: 4px;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .c-green {
+      color: var(--green);
+      border-color: var(--green-bd);
+      border-inline-start-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .c-red {
+      color: var(--red);
+      border-color: var(--red-bd);
+      border-inline-start-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .c-orange {
+      color: var(--orange);
+      border-color: var(--orange-bd);
+      border-inline-start-color: var(--orange);
+      background: var(--orange-bg);
+    }
+
+    .c-blue {
+      color: var(--blue);
+      border-color: var(--blue-bd);
+      border-inline-start-color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .filter-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .status-bar {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border-card);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      word-break: break-word;
+    }
+
+    /* Single-screen fit without horizontal scroll + sticky header while scrolling down */
+    .table-wrap {
+      width: 100%;
+      overflow-x: clip;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      border-inline-start: 1px solid #f1f5f9;
+      padding: 8px 6px;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+
+    th:first-child,
+    td:first-child {
+      border-inline-start: none;
+    }
+
+    th {
+      position: sticky;
+      top: var(--topbar-h);
+      z-index: 20;
+      background: var(--navy-sidebar);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tbody tr:hover td {
+      background: #eff6ff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border: 1px solid currentColor;
+      max-width: 100%;
+    }
+
+    a.doc-link {
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px solid #94a3b8;
+    }
+
+    a.doc-link:hover {
+      color: var(--blue-accent);
+      border-bottom-color: var(--blue-accent);
+    }
+
+    @media (max-width: 900px) {
+      th {
+        top: var(--topbar-h);
+      }
+
+      .topbar {
+        inset-inline-start: 0;
+      }
+
+      .sidebar {
+        transform: translateX(100%);
+      }
+
+      html[dir="ltr"] .sidebar {
+        transform: translateX(-100%);
+      }
+
+      body.sidebar-open .sidebar {
+        transform: translateX(0);
+      }
+
+      body.sidebar-open .sidebar-backdrop {
+        display: block;
+      }
+
+      .main-content {
+        margin-inline-start: 0;
+        padding: 12px;
+      }
+
+      .report-panel {
+        padding: 12px;
+      }
+
+      table {
+        font-size: 0.7rem;
+      }
+
+      th,
+      td {
+        padding: 6px 4px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      body {
+        zoom: 0.9;
+      }
+    }
+
+    @media print {
+      .sidebar,
+      .topbar,
+      .sidebar-backdrop,
+      .actions,
+      .filters {
+        display: none !important;
+      }
+
+      body {
+        padding: 0;
+        background: #ffffff;
+        zoom: 1;
+      }
+
+      .main-content {
+        margin: 0;
+        padding: 0;
+      }
+
+      .report-panel {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      th {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebarMenu">
+      <div class="sidebar-brand-header">
+        <div class="brand-fogo-icon"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="brand-text-group">
+          <span class="brand-name" data-i18n="brand_name">الموسى ERP</span>
+          <span class="brand-sub" data-i18n="brand_sub">Financial &amp; Retail</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll-area">
+        <div class="nav-section-caption" data-i18n="menu_caption">القائمة الرئيسية</div>
+
+        <div class="nav-item">
+          <a href="./index.html" class="nav-link-btn">
+            <span class="nav-left"><i class="fa-solid fa-table-cells-large"></i><span data-i18n="nav_dashboard">لوحة التحكم</span></span>
+          </a>
+        </div>
+
+        <div class="nav-item open">
+          <button type="button" class="nav-accordion-btn">
+            <span class="nav-left"><i class="fa-solid fa-cart-shopping"></i><span data-i18n="nav_sales">المبيعات</span></span>
+            <i class="fa-solid fa-chevron-left chevron-icon"></i>
+          </button>
+          <div class="submenu">
+            <a href="./sales.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_summary">ملخص المبيعات</span></a>
+            <a href="./sales_group.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_group">المبيعات حسب المجموعة</span></a>
+            <a href="./supplier_sales.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_supplier">المبيعات حسب المورد</span></a>
+            <a href="./sales_per_day.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_per_day">المبيعات اليومية</span></a>
+            <a href="./sales_invoices_offers.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_invoices_offers">فواتير المبيعات والعروض</span></a>
+          </div>
+        </div>
+
+        <div class="nav-item open">
+          <button type="button" class="nav-accordion-btn">
+            <span class="nav-left"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="nav_purchase">المشتريات</span></span>
+            <i class="fa-solid fa-chevron-left chevron-icon"></i>
+          </button>
+          <div class="submenu">
+            <a href="./purchases.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchases_list">قوائم المشتريات</span></a>
+            <a href="./purchase_comparieso.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchase_comparison">تحليل المشتريات والمبيعات</span></a>
+            <a href="./LCV_Valuation_Report.html" class="sub-active"><i class="fa-solid fa-circle"></i><span data-i18n="nav_lcv_valuation">تقييم Landed Cost</span></a>
+          </div>
+        </div>
+
+        <div class="nav-item open">
+          <button type="button" class="nav-accordion-btn">
+            <span class="nav-left"><i class="fa-solid fa-warehouse"></i><span data-i18n="nav_warehouse">إدارة المستودعات</span></span>
+            <i class="fa-solid fa-chevron-left chevron-icon"></i>
+          </button>
+          <div class="submenu">
+            <a href="./warhouse.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_warehouse_staff">أداء موظفي المستودع</span></a>
+          </div>
+        </div>
+
+        <div class="nav-section-caption" data-i18n="support_caption">الحساب والنظام</div>
+
+        <div class="nav-item">
+          <a href="./index.html" class="nav-link-btn">
+            <span class="nav-left"><i class="fa-solid fa-arrow-right-from-bracket"></i><span data-i18n="nav_back_home">العودة للوحة الرئيسية</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-blue-promo-card">
+        <div class="sidebar-promo-head">
+          <span><i class="fa-solid fa-bolt"></i> <span data-i18n="queue_live_status">حالة طابور التقييم</span></span>
+        </div>
+        <div class="sidebar-stat-row">
+          <span class="s-label" data-i18n="side_queued">في الانتظار</span>
+          <span class="s-val" id="sideQueuedVal">--</span>
+        </div>
+        <div class="sidebar-stat-row">
+          <span class="s-label" data-i18n="side_completed">المنفّذ</span>
+          <span class="s-val" id="sideCompletedVal">--</span>
+        </div>
+        <div class="sidebar-updated-note" id="lastSyncTime">آخر تحديث: --:--</div>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" data-i18n-title="toggle_sidebar" title="إخفاء / إظهار القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="topbar-page-heading">
+          <strong data-i18n="brand_ar">الموسى التجارية</strong>
+          <span data-i18n="page_sub_title"> / متابعة تقييم Landed Cost</span>
+        </h1>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-action-btn" id="refreshTopBtn" onclick="loadData()" data-i18n-title="title_refresh" title="تحديث البيانات">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+        <select id="langSelect" class="lang-select-top" aria-label="Language Selector">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ur">اردو</option>
+        </select>
+        <button type="button" class="icon-action-btn" id="fullscreenBtn" data-i18n-title="title_fullscreen" title="ملء الشاشة">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <div class="user-pill-top">
+          <div class="user-avatar" id="headerUserAvatar">A</div>
+          <span class="u-name" id="headerUserName">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <main class="main-content">
+        <div class="report-panel">
+          <div class="header">
+            <div class="title-wrap">
+              <h2 id="pageTitle">تقرير متابعة تقييم الأصناف بعد Landed Cost</h2>
+              <div class="subtitle" id="pageSubtitle">متابعة فورية لحالة إعادة التقييم وترتيب الانتظار</div>
+            </div>
+            <div class="actions">
+              <button class="primary" onclick="loadData()" id="refreshBtn"><i class="fa-solid fa-rotate"></i><span>تحديث البيانات</span></button>
+              <button onclick="clearFilters()" id="clearBtn"><i class="fa-solid fa-eraser"></i><span>مسح الفلاتر</span></button>
+              <button id="langBtn" onclick="toggleLang()"><i class="fa-solid fa-language"></i><span>English</span></button>
+              <button onclick="exportCSV()" id="csvBtn"><i class="fa-solid fa-file-csv"></i><span>تصدير CSV</span></button>
+              <button onclick="window.print()" id="printBtn"><i class="fa-solid fa-print"></i><span>طباعة / PDF</span></button>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-top">
+              <span id="progressLabel">نسبة إنجاز إعادة التقييم: 0%</span>
+              <span id="progressDetail">0 من 0 مهمة</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="cards" id="summaryCards"></div>
+
+          <div class="filters">
+            <div class="filter-group">
+              <label id="lblFrom" for="fFromDate">من تاريخ</label>
+              <input type="date" id="fFromDate" onchange="loadData()" />
+            </div>
+            <div class="filter-group">
+              <label id="lblTo" for="fToDate">إلى تاريخ</label>
+              <input type="date" id="fToDate" onchange="loadData()" />
+            </div>
+            <div class="filter-group">
+              <label id="lblItem" for="fItem">رقم الصنف</label>
+              <input type="text" id="fItem" placeholder="بحث برقم الصنف (اضغط Enter أو تحديث)" onkeydown="if(event.key==='Enter') loadData()" />
+            </div>
+            <div class="filter-group">
+              <label id="lblPr" for="fPr">Purchase Receipt</label>
+              <input type="text" id="fPr" placeholder="بحث برقم Purchase Receipt" onkeydown="if(event.key==='Enter') loadData()" />
+            </div>
+            <div class="filter-group">
+              <label id="lblLcv" for="fLcv">Landed Cost</label>
+              <input type="text" id="fLcv" placeholder="بحث برقم Landed Cost" onkeydown="if(event.key==='Enter') loadData()" />
+            </div>
+            <div class="filter-group">
+              <label id="lblStatus" for="fStatus">الحالة</label>
+              <select id="fStatus" onchange="loadData()">
+                <option value="">كل الحالات</option>
+                <option value="Completed">Completed</option>
+                <option value="Queued">Queued</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Failed">Failed</option>
+                <option value="No RIV">No RIV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-bar" id="statusBar"></div>
+
+          <div class="table-wrap" id="tableWrap">
+            <table>
+              <thead>
+                <tr id="tableHead"></tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      serverUrl: "https://87-237-225-155.nip.io",
+      apiKey: "6f039a5a6130b79",
+      apiSecret: "4aa784b3c05cf64"
+    };
+
+    const LANG_STORAGE_KEY = "app_lang";
+    const SIDEBAR_HIDDEN_KEY = "almoosa_sidebar_hidden_v1";
+    const SESSION_KEY = "almoosa_erp_session_v1";
+
+    let currentRows = [];
+    let queueMeta = {
+      total_queued: 0,
+      total_completed: 0,
+      total_in_progress: 0,
+      total_failed: 0,
+      completion_pct: 0,
+      server_now: ""
+    };
+    let lang = localStorage.getItem(LANG_STORAGE_KEY) || "ar";
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        page_title: "الموسى ERP — تقرير متابعة تقييم الأصناف بعد Landed Cost",
+        brand_name: "الموسى ERP",
+        brand_sub: "Financial & Retail",
+        brand_ar: "الموسى التجارية",
+        page_sub_title: " / متابعة تقييم Landed Cost",
+        menu_caption: "القائمة الرئيسية",
+        support_caption: "الحساب والنظام",
+        toggle_sidebar: "إخفاء / إظهار القائمة",
+        title_refresh: "تحديث البيانات من السيرفر",
+        title_fullscreen: "ملء الشاشة",
+        nav_dashboard: "لوحة التحكم",
+        nav_sales: "المبيعات",
+        nav_sales_summary: "ملخص المبيعات",
+        nav_sales_group: "المبيعات حسب المجموعة",
+        nav_sales_supplier: "المبيعات حسب المورد",
+        nav_sales_per_day: "المبيعات اليومية",
+        nav_sales_invoices_offers: "فواتير المبيعات والعروض",
+        nav_purchase: "المشتريات",
+        nav_purchases_list: "قوائم المشتريات",
+        nav_purchase_comparison: "تحليل المشتريات والمبيعات",
+        nav_lcv_valuation: "تقييم Landed Cost",
+        nav_warehouse: "إدارة المستودعات",
+        nav_warehouse_staff: "أداء موظفي المستودع",
+        nav_back_home: "العودة للوحة الرئيسية",
+        queue_live_status: "حالة طابور التقييم",
+        side_queued: "في الانتظار",
+        side_completed: "المنفّذ",
+        last_sync_prefix: "آخر تحديث:",
+        title: "تقرير متابعة تقييم الأصناف بعد Landed Cost",
+        subtitle: "متابعة فورية لحالة إعادة التقييم وترتيب الانتظار",
+        refreshBtn: "تحديث البيانات",
+        clearBtn: "مسح الفلاتر",
+        langBtn: "English",
+        csvBtn: "تصدير CSV",
+        printBtn: "طباعة / PDF",
+        lblFrom: "من تاريخ",
+        lblTo: "إلى تاريخ",
+        lblItem: "رقم الصنف",
+        lblPr: "Purchase Receipt",
+        lblLcv: "Landed Cost",
+        lblStatus: "الحالة",
+        fItem: "بحث برقم الصنف (اضغط Enter أو تحديث)",
+        fPr: "بحث برقم Purchase Receipt",
+        fLcv: "بحث برقم Landed Cost",
+        allStatus: "كل الحالات",
+        totalRows: "إجمالي البنود المعروضة",
+        appliedYes: "تم التحديث بالكامل",
+        queuedCnt: "في الانتظار (Queued)",
+        diffOnly: "بفارق سعر (> 0.02)",
+        executedQueue: "المنفّذ من إعادة التقييم",
+        progressLabel: (pct) => `نسبة إنجاز إعادة التقييم: ${pct}%`,
+        progressDetail: (done, total) => `${Number(done).toLocaleString()} من ${Number(total).toLocaleString()} مهمة`,
+        loading: "جاري جلب البيانات من الخادم...",
+        noRows: "لا توجد بيانات مطابقة للبحث الحالي.",
+        loaded: (cnt, meta, fromD, toD) =>
+          `تم تحميل ${cnt} بند (${fromD} → ${toD}) | المنفّذ: ${Number(meta.total_completed || 0).toLocaleString()} (${meta.completion_pct || 0}%) | في الانتظار: ${Number(meta.total_queued || 0).toLocaleString()} | جاري: ${Number(meta.total_in_progress || 0).toLocaleString()}`,
+        headers: [
+          "الصنف",
+          "Purchase Receipt",
+          "Landed Cost",
+          "المستودع",
+          "سعر الاستلام",
+          "سعر المستودع",
+          "المتوقع",
+          "الفارق",
+          "الحالة",
+          "الدور",
+          "مستند RIV",
+          "تم التطبيق؟"
+        ]
+      },
+      en: {
+        dir: "ltr",
+        page_title: "Almoosa ERP — Landed Cost Valuation Tracker",
+        brand_name: "Almoosa ERP",
+        brand_sub: "Financial & Retail",
+        brand_ar: "Almoosa Trading",
+        page_sub_title: " / Landed Cost Valuation Tracker",
+        menu_caption: "Menu",
+        support_caption: "System",
+        toggle_sidebar: "Toggle Sidebar",
+        title_refresh: "Refresh data from server",
+        title_fullscreen: "Toggle fullscreen",
+        nav_dashboard: "Dashboard",
+        nav_sales: "Sales",
+        nav_sales_summary: "Sales Summary",
+        nav_sales_group: "Sales by Group",
+        nav_sales_supplier: "Sales per Supplier",
+        nav_sales_per_day: "Sales per Day",
+        nav_sales_invoices_offers: "Sales Invoices & Offers",
+        nav_purchase: "Purchase",
+        nav_purchases_list: "Purchases List",
+        nav_purchase_comparison: "Purchase & Sales Analysis",
+        nav_lcv_valuation: "Landed Cost Valuation",
+        nav_warehouse: "Warehouse Management",
+        nav_warehouse_staff: "Warehouse Staff Performance",
+        nav_back_home: "Back to Dashboard",
+        queue_live_status: "Valuation Queue Status",
+        side_queued: "Queued",
+        side_completed: "Completed",
+        last_sync_prefix: "Last Sync:",
+        title: "Landed Cost Valuation Tracker",
+        subtitle: "Live repost tracking and queue positions",
+        refreshBtn: "Refresh",
+        clearBtn: "Clear Filters",
+        langBtn: "العربية",
+        csvBtn: "Export CSV",
+        printBtn: "Print / PDF",
+        lblFrom: "From Date",
+        lblTo: "To Date",
+        lblItem: "Item Code",
+        lblPr: "Purchase Receipt",
+        lblLcv: "Landed Cost",
+        lblStatus: "Status",
+        fItem: "Filter by Item Code (Enter or Refresh)",
+        fPr: "Filter by Purchase Receipt",
+        fLcv: "Filter by Landed Cost Voucher",
+        allStatus: "All Statuses",
+        totalRows: "Shown Rows",
+        appliedYes: "Fully Applied",
+        queuedCnt: "Queued (Rows)",
+        diffOnly: "Rate Diff (> 0.02)",
+        executedQueue: "Completed Reposts",
+        progressLabel: (pct) => `Repost Completion Progress: ${pct}%`,
+        progressDetail: (done, total) => `${Number(done).toLocaleString()} of ${Number(total).toLocaleString()} tasks`,
+        loading: "Loading data from server...",
+        noRows: "No matching records found.",
+        loaded: (cnt, meta, fromD, toD) =>
+          `Loaded ${cnt} rows (${fromD} → ${toD}) | Completed: ${Number(meta.total_completed || 0).toLocaleString()} (${meta.completion_pct || 0}%) | Queued: ${Number(meta.total_queued || 0).toLocaleString()} | In Progress: ${Number(meta.total_in_progress || 0).toLocaleString()}`,
+        headers: [
+          "Item Code",
+          "Purchase Receipt",
+          "Landed Cost",
+          "Warehouse",
+          "PR Rate",
+          "Bin Rate",
+          "Expected",
+          "Diff",
+          "Status",
+          "Queue Pos",
+          "RIV Doc",
+          "Applied"
+        ]
+      }
+    };
+
+    if (!i18n[lang]) lang = "ar";
+
+    function formatDateInput(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function setDefaultDates() {
+      const today = new Date();
+      const past = new Date();
+      past.setDate(today.getDate() - 60);
+      document.getElementById("fFromDate").value = formatDateInput(past);
+      document.getElementById("fToDate").value = formatDateInput(today);
+    }
+
+    function docUrl(doctype, name) {
+      if (!name) return "";
+      const slug = doctype.toLowerCase().replace(/\s+/g, "-");
+      return `${CONFIG.serverUrl}/app/${slug}/${encodeURIComponent(name)}`;
+    }
+
+    function applyShellLanguage() {
+      const t = i18n[lang] || i18n.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      const langSelect = document.getElementById("langSelect");
+      if (langSelect && (lang === "ar" || lang === "en")) {
+        langSelect.value = lang;
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-title");
+        if (t[k]) el.title = t[k];
+      });
+
+      document.getElementById("pageTitle").textContent = t.title;
+      document.getElementById("pageSubtitle").textContent = t.subtitle;
+      document.getElementById("refreshBtn").innerHTML = `<i class="fa-solid fa-rotate"></i><span>${t.refreshBtn}</span>`;
+      document.getElementById("clearBtn").innerHTML = `<i class="fa-solid fa-eraser"></i><span>${t.clearBtn}</span>`;
+      document.getElementById("langBtn").innerHTML = `<i class="fa-solid fa-language"></i><span>${t.langBtn}</span>`;
+      document.getElementById("csvBtn").innerHTML = `<i class="fa-solid fa-file-csv"></i><span>${t.csvBtn}</span>`;
+      document.getElementById("printBtn").innerHTML = `<i class="fa-solid fa-print"></i><span>${t.printBtn}</span>`;
+      document.getElementById("lblFrom").textContent = t.lblFrom;
+      document.getElementById("lblTo").textContent = t.lblTo;
+      document.getElementById("lblItem").textContent = t.lblItem;
+      document.getElementById("lblPr").textContent = t.lblPr;
+      document.getElementById("lblLcv").textContent = t.lblLcv;
+      document.getElementById("lblStatus").textContent = t.lblStatus;
+      document.getElementById("fItem").placeholder = t.fItem;
+      document.getElementById("fPr").placeholder = t.fPr;
+      document.getElementById("fLcv").placeholder = t.fLcv;
+      document.getElementById("fStatus").options[0].textContent = t.allStatus;
+    }
+
+    function toggleLang() {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+      applyShellLanguage();
+      renderAll();
+    }
+
+    function clearFilters() {
+      setDefaultDates();
+      document.getElementById("fItem").value = "";
+      document.getElementById("fPr").value = "";
+      document.getElementById("fLcv").value = "";
+      document.getElementById("fStatus").value = "";
+      loadData();
+    }
+
+    function updateSidebarQueueStats() {
+      const t = i18n[lang] || i18n.ar;
+      document.getElementById("sideQueuedVal").textContent = Number(queueMeta.total_queued || 0).toLocaleString();
+      document.getElementById("sideCompletedVal").textContent = Number(queueMeta.total_completed || 0).toLocaleString();
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("lastSyncTime").textContent = `${t.last_sync_prefix} ${nowStr}`;
+    }
+
+    async function loadData() {
+      const t = i18n[lang] || i18n.ar;
+      const statusEl = document.getElementById("statusBar");
+      statusEl.textContent = t.loading;
+
+      try {
+        const fromDateVal = document.getElementById("fFromDate").value;
+        const toDateVal = document.getElementById("fToDate").value;
+        const params = new URLSearchParams({
+          from_date: fromDateVal,
+          to_date: toDateVal,
+          item_code: document.getElementById("fItem").value.trim(),
+          purchase_receipt: document.getElementById("fPr").value.trim(),
+          landed_cost_voucher: document.getElementById("fLcv").value.trim(),
+          repost_status: document.getElementById("fStatus").value
+        });
+
+        const baseUrl = CONFIG.serverUrl.replace(/\/+$/, "");
+        const url = `${baseUrl}/api/method/get_lcv_valuation_data?${params.toString()}`;
+
+        const res = await fetch(url, {
+          method: "GET",
+          headers: {
+            "Authorization": `token ${CONFIG.apiKey}:${CONFIG.apiSecret}`,
+            "Accept": "application/json"
+          }
+        });
+
+        const rawText = await res.text();
+        let json = {};
+        try {
+          json = JSON.parse(rawText);
+        } catch (e) {
+          statusEl.textContent = `HTTP ${res.status}: ${rawText.slice(0, 240)}`;
+          currentRows = [];
+          renderAll();
+          return;
+        }
+
+        if (!res.ok || json.exc || json.exception) {
+          const errMsg = json.exception || json._server_messages || json.message || `HTTP ${res.status}`;
+          const formattedErr = typeof errMsg === "string" ? errMsg : JSON.stringify(errMsg);
+          statusEl.textContent = `Error (${res.status}): ${formattedErr.slice(0, 280)}`;
+          currentRows = [];
+          renderAll();
+          return;
+        }
+
+        const payload = json.message || {};
+        currentRows = payload.rows || [];
+        queueMeta = {
+          total_queued: payload.total_queued || 0,
+          total_completed: payload.total_completed || 0,
+          total_in_progress: payload.total_in_progress || 0,
+          total_failed: payload.total_failed || 0,
+          completion_pct: payload.completion_pct || 0,
+          server_now: payload.server_now || ""
+        };
+        updateSidebarQueueStats();
+        statusEl.textContent = t.loaded(
+          currentRows.length,
+          queueMeta,
+          payload.from_date || fromDateVal || "-",
+          payload.to_date || toDateVal || "-"
+        );
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = `Network / CORS Error: ${err.message}`;
+        currentRows = [];
+        renderAll();
+      }
+    }
+
+    function badgeClass(status) {
+      if (status === "Completed") return "c-green";
+      if (status === "Failed") return "c-red";
+      return "c-orange";
+    }
+
+    function renderProgress() {
+      const t = i18n[lang] || i18n.ar;
+      const done = Number(queueMeta.total_completed || 0);
+      const queued = Number(queueMeta.total_queued || 0);
+      const prog = Number(queueMeta.total_in_progress || 0);
+      const fail = Number(queueMeta.total_failed || 0);
+      const total = done + queued + prog + fail;
+      const pct = Number(queueMeta.completion_pct || 0);
+
+      document.getElementById("progressLabel").textContent = t.progressLabel(pct);
+      document.getElementById("progressDetail").textContent = t.progressDetail(done, total);
+      document.getElementById("progressFill").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    }
+
+    function renderSummary(rows) {
+      const t = i18n[lang] || i18n.ar;
+      renderProgress();
+
+      const applied = rows.filter((r) => r.applied_status === "Yes").length;
+      const queuedRows = rows.filter((r) => r.repost_status === "Queued").length;
+      const diffRows = rows.filter((r) => Math.abs(Number(r.rate_diff || 0)) > 0.02).length;
+
+      document.getElementById("summaryCards").innerHTML = `
+        <div class="card">
+          <div class="label">${t.totalRows}</div>
+          <div class="val">${rows.length}</div>
+        </div>
+        <div class="card c-green">
+          <div class="label">${t.appliedYes}</div>
+          <div class="val">${applied}</div>
+        </div>
+        <div class="card c-green">
+          <div class="label">${t.executedQueue}</div>
+          <div class="val">${Number(queueMeta.total_completed || 0).toLocaleString()}</div>
+          <div class="sub">${queueMeta.completion_pct || 0}% / ${Number(queueMeta.total_queued || 0).toLocaleString()} Queued</div>
+        </div>
+        <div class="card c-orange">
+          <div class="label">${t.queuedCnt}</div>
+          <div class="val">${queuedRows}</div>
+          <div class="sub">System Queued: ${Number(queueMeta.total_queued || 0).toLocaleString()}</div>
+        </div>
+        <div class="card c-blue">
+          <div class="label">${t.diffOnly}</div>
+          <div class="val">${diffRows}</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const t = i18n[lang] || i18n.ar;
+      renderSummary(currentRows);
+
+      document.getElementById("tableHead").innerHTML =
+        t.headers.map((h) => `<th>${h}</th>`).join("");
+
+      if (!currentRows.length) {
+        document.getElementById("tableBody").innerHTML = `
+          <tr>
+            <td colspan="${t.headers.length}" style="text-align:center;padding:20px;font-weight:700;">
+              ${t.noRows}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      document.getElementById("tableBody").innerHTML = currentRows
+        .map((r) => {
+          const diffVal = Number(r.rate_diff || 0);
+          const diffColor = Math.abs(diffVal) <= 0.02 ? "var(--green)" : "var(--red)";
+          const itemHtml = r.item_code
+            ? `<a class="doc-link" target="_blank" href="${docUrl("Item", r.item_code)}">${r.item_code}</a>`
+            : "-";
+          const prHtml = r.pr_no
+            ? `<a class="doc-link" target="_blank" href="${docUrl("Purchase Receipt", r.pr_no)}">${r.pr_no}</a>`
+            : "-";
+          const lcvHtml = r.lcv_no
+            ? `<a class="doc-link" target="_blank" href="${docUrl("Landed Cost Voucher", r.lcv_no)}">${r.lcv_no}</a>`
+            : "-";
+          const rivHtml = r.riv_doc
+            ? `<a class="doc-link" target="_blank" href="${docUrl("Repost Item Valuation", r.riv_doc)}">${r.riv_doc}</a>`
+            : "-";
+
+          return `
+            <tr>
+              <td>${itemHtml}</td>
+              <td>${prHtml}</td>
+              <td>${lcvHtml}</td>
+              <td>${r.warehouse || "-"}</td>
+              <td>${Number(r.pr_rate_now || 0).toFixed(2)}</td>
+              <td>${Number(r.bin_rate_now || 0).toFixed(2)}</td>
+              <td><strong>${Number(r.expected_rate || 0).toFixed(2)}</strong></td>
+              <td style="color:${diffColor};font-weight:800;">${diffVal.toFixed(2)}</td>
+              <td><span class="badge ${badgeClass(r.repost_status)}">${r.repost_status || "-"}</span></td>
+              <td>${r.queue_position || "-"}</td>
+              <td>${rivHtml}</td>
+              <td>${r.applied_status || "-"}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function exportCSV() {
+      if (!currentRows.length) return;
+      const headers = Object.keys(currentRows[0]);
+      const csv = [
+        headers.join(","),
+        ...currentRows.map((r) =>
+          headers.map((k) => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(",")
+        )
+      ].join("\n");
+
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lcv_valuation_tracker.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function bindShellControls() {
+      document.querySelectorAll(".nav-accordion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.closest(".nav-item").classList.toggle("open");
+        });
+      });
+
+      document.getElementById("sidebarToggleBtn").addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("sidebar-open");
+          return;
+        }
+        const nextHidden = !document.body.classList.contains("sidebar-hidden");
+        document.body.classList.toggle("sidebar-hidden", nextHidden);
+        localStorage.setItem(SIDEBAR_HIDDEN_KEY, nextHidden ? "1" : "0");
+      });
+
+      document.getElementById("sidebarBackdrop").addEventListener("click", () => {
+        document.body.classList.remove("sidebar-open");
+      });
+
+      document.getElementById("fullscreenBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        lang = e.target.value === "en" ? "en" : "ar";
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+        applyShellLanguage();
+        renderAll();
+      });
+
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const sess = JSON.parse(raw);
+          if (sess && sess.user) {
+            document.getElementById("headerUserName").textContent = sess.user;
+            document.getElementById("headerUserAvatar").textContent = sess.user.charAt(0).toUpperCase();
+          }
+        }
+      } catch (_) {}
+
+      const isSidebarHidden = localStorage.getItem(SIDEBAR_HIDDEN_KEY) === "1";
+      if (window.innerWidth > 900) {
+        document.body.classList.toggle("sidebar-hidden", isSidebarHidden);
+      }
+    }
+
+    bindShellControls();
+    applyShellLanguage();
+    setDefaultDates();
+    loadData();
+  </script>
+</body>
+</html>

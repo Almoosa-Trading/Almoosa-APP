@@ -86,7 +86,7 @@ body {
 .sidebar-scroll-area { flex: 1; overflow-y: auto; padding: 12px; }
 .sidebar-scroll-area::-webkit-scrollbar { width: 4px; }
 .sidebar-scroll-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
-.nav-section-caption { font-size: 10.5px; font-weight: 700; color: #64748b; padding: 12px 12px 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+.nav-section-caption { font-size: 10.5px; font-weight: 700; color: #64748b; padding: 6px 12px 6px; text-transform: uppercase; letter-spacing: 0.4px; }
 .nav-item { margin-bottom: 4px; }
 .nav-link-btn, .nav-accordion-btn {
   width: 100%;
@@ -1055,116 +1055,96 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 
 .status-msg { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; font-weight: 700; grid-column: 1 / -1; }
 
+
+/* مواءمة الهيدر والسايدبار مع shared-nav.js */
+#sharedTopbar,
+header.app-topbar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 250px;
+  inset-inline-end: 0;
+  height: 60px;
+  background: var(--navy-topbar, #0b1120);
+  color: #ffffff;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+  z-index: 1050 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: inset-inline-start 0.25s ease;
+}
+aside.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 250px;
+  background: var(--navy-sidebar, #0f172a);
+  color: #cbd5e1;
+  z-index: 1040 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-direction: column;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.25s ease;
+}
+.sidebar-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 12px 12px;
+  margin-top: 0;
+}
+.app-main-content {
+  margin-inline-start: 250px;
+  margin-top: 60px;
+  padding: 22px;
+  background: var(--bg-body);
+  min-height: calc(100vh - 60px);
+  transition: margin-inline-start 0.25s ease;
+}
+body.sidebar-hidden aside.sidebar {
+  transform: translateX(100%);
+}
+html[dir="ltr"] body.sidebar-hidden aside.sidebar {
+  transform: translateX(-100%);
+}
+body.sidebar-hidden #sharedTopbar,
+body.sidebar-hidden header.app-topbar,
+body.sidebar-hidden .app-main-content {
+  inset-inline-start: 0;
+  margin-inline-start: 0;
+}
+@media (max-width: 991.98px) {
+  aside.sidebar {
+    transform: translateX(100%);
+  }
+  html[dir="ltr"] aside.sidebar {
+    transform: translateX(-100%);
+  }
+  body.sidebar-open aside.sidebar {
+    transform: translateX(0);
+  }
+  #sharedTopbar,
+  header.app-topbar {
+    inset-inline-start: 0 !important;
+    padding-inline: 12px;
+  }
+  .app-main-content {
+    margin-inline-start: 0 !important;
+    padding: 14px;
+  }
+}
+
 </style>
 </head>
 <body data-theme="light">
-<div class="app-layout" id="appLayout">
-  <!-- القائمة الجانبية الموحدة والمترجمة بالكامل -->
-  <aside class="sidebar" id="sidebarMenu">
-    <div class="sidebar-brand-header">
-      <div class="brand-fogo-icon"><i class="fa-solid fa-chart-simple"></i></div>
-      <div class="brand-text-group">
-        <span class="brand-name" data-i18n="brand_name">الموسى ERP</span>
-        <span class="brand-sub" data-i18n="brand_sub">Financial &amp; Retail</span>
-      </div>
-    </div>
-    <div class="sidebar-scroll-area">
-      <div class="nav-section-caption" data-i18n="menu_caption">القائمة الرئيسية</div>
-      
-      <div class="nav-item">
-        <a href="./index.html" class="nav-link-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-table-cells-large"></i>
-            <span data-i18n="nav_dashboard">لوحة التحكم</span>
-          </span>
-        </a>
-      </div>
+<div id="shared-nav-root"></div>
 
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span data-i18n="nav_sales">المبيعات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./sales.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_summary">ملخص المبيعات</span></a>
-          <a href="./sales_group.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_group">المبيعات حسب المجموعة</span></a>
-          <a href="./supplier_sales.html" class="active"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_supplier">المبيعات حسب المورد</span></a>
-          <a href="./sales_per_day.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_per_day">المبيعات اليومية</span></a>
-        </div>
-      </div>
-
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span data-i18n="nav_purchase">المشتريات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./purchases.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchases_list">قوائم المشتريات</span></a>
-          <a href="./purchase_comparieso.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchase_comparison">تحليل المشتريات والمبيعات</span></a>
-        </div>
-      </div>
-
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-warehouse"></i>
-            <span data-i18n="nav_warehouse">إدارة المستودعات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./warhouse.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_warehouse_staff">أداء موظفي المستودع</span></a>
-        </div>
-      </div>
-
-      <div class="nav-section-caption" data-i18n="support_caption">الحساب والنظام</div>
-      <div class="nav-item">
-        <button type="button" class="nav-link-btn" id="logoutBtn">
-          <span class="nav-left">
-            <i class="fa-solid fa-power-off" style="color:#f87171;"></i>
-            <span data-i18n="nav_logout">تسجيل الخروج</span>
-          </span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
-
-  <!-- شريط العلوي (TopBar) -->
-  <header class="app-topbar">
-    <div class="topbar-left-group">
-      <button type="button" class="topbar-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" title="القائمة الجانبية" aria-label="Toggle Sidebar">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div style="font-size: 16px; font-weight: 800;" data-i18n="nav_sales_supplier">المبيعات حسب المورد</div>
-    </div>
-    <div class="topbar-right-actions">
-      <button type="button" class="topbar-btn" id="refreshBtn" data-i18n-title="title_refresh" title="تحديث البيانات" onclick="loadSupplierSalesData()">
-        <i class="fa-solid fa-rotate"></i>
-      </button>
-      <select id="langSelect" class="lang-select-top" onchange="changeLanguage(this.value)" aria-label="Language Selector">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-        <option value="ur">اردو</option>
-      </select>
-      <button type="button" class="topbar-btn" id="darkModeToggleBtn" data-i18n-title="title_darkmode" title="الوضع الليلي">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-      <button type="button" class="topbar-btn" id="fullscreenBtn" data-i18n-title="title_fullscreen" title="ملء الشاشة">
-        <i class="fa-solid fa-expand"></i>
-      </button>
-    </div>
-  </header>
-
-  <main class="app-main-content">
+<main class="app-main-content">
     <div class="main-container">
 
       <!-- المربع الأزرق الكبير (Hero Card) والذي يضم الفلاتر في الأعلى ومؤشرات المبيعات في الأسفل داخله تماماً -->
@@ -1396,7 +1376,7 @@ html[dir="ltr"] .nav-item.open > .nav-accordion-btn .chevron-icon { transform: r
 
     </div>
   </main>
-</div>
+
 
 <script>
 const CONFIG = {
@@ -1828,14 +1808,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('app_theme') || 'light';
     document.body.setAttribute('data-theme', savedTheme);
 
-    document.getElementById('darkModeToggleBtn').addEventListener('click', () => {
+    const darkBtnEl = document.getElementById('darkModeToggleBtn'); if (darkBtnEl) darkBtnEl.addEventListener('click', () => {
         const currentTheme = document.body.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         document.body.setAttribute('data-theme', newTheme);
         localStorage.setItem('app_theme', newTheme);
     });
 
-    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const fsBtnEl = document.getElementById('fullscreenBtn'); if (fsBtnEl) fsBtnEl.addEventListener('click', () => {
         if (!document.fullscreenElement) {
             document.documentElement.requestFullscreen().catch(() => {});
         } else {
@@ -3047,5 +3027,45 @@ async function shareSupplierMatrixViaWhatsApp() {
       }
     });
 </script>
+<script>
+window.SHARED_HEADER_CONFIG = {
+  title: "المبيعات حسب المورد",
+  onRefresh: function() {
+    if (typeof loadSupplierSalesData === "function") loadSupplierSalesData();
+  }
+};
+
+function syncSharedNav() {
+  if (typeof window.renderSharedHeader === "function") {
+    window.renderSharedHeader();
+  }
+  if (typeof window.renderSharedSidebar === "function") {
+    window.renderSharedSidebar();
+  }
+  const lang = (typeof window.getAppLang === "function" ? window.getAppLang() : null)
+    || localStorage.getItem("app_lang")
+    || "ar";
+  if (typeof changeLanguage === "function") {
+    changeLanguage(lang);
+  }
+}
+
+window.addEventListener("app:lang-change", function(e) {
+  const nextLang = (e && e.detail && e.detail.lang)
+    || (typeof window.getAppLang === "function" ? window.getAppLang() : null)
+    || localStorage.getItem("app_lang")
+    || "ar";
+  if (typeof changeLanguage === "function") {
+    changeLanguage(nextLang);
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.body.classList.remove("sidebar-hidden");
+  syncSharedNav();
+  setTimeout(syncSharedNav, 50);
+});
+</script>
+<script src="./shared-nav.js"></script>
 </body>
 </html>

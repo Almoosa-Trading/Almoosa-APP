@@ -14,8 +14,6 @@
 
     <style>
         :root {
-            --navy-sidebar: #0f172a;
-            --navy-topbar: #0b1120;
             --blue-primary: #1d4ed8;
             --blue-accent: #2563eb;
             --bg-body: #f1f5f9;
@@ -25,7 +23,6 @@
             --border: #e2e8f0;
             --radius: 14px;
             --shadow: 0 4px 14px rgba(15,23,42,0.05);
-            --sidebar-width: 250px;
         }
 
         [data-theme="dark"] {
@@ -46,77 +43,84 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        .app-layout {
-            display: flex;
-            min-height: 100vh;
+        /* مواءمة مسار المحتوى والهيدر والسايدبار مع shared-nav.js */
+        #sharedTopbar,
+        header.app-topbar {
+            position: fixed;
+            top: 0;
+            inset-inline-start: 250px;
+            inset-inline-end: 0;
+            height: 60px;
+            background: var(--navy-topbar, #0b1120);
+            color: #ffffff;
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            align-items: center;
+            justify-content: space-between;
+            padding-inline: 20px;
+            z-index: 1050 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: inset-inline-start 0.25s ease;
         }
 
-        .sidebar {
+        .topbar-left-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .topbar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .topbar-btn:hover {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+
+        aside.sidebar {
             position: fixed;
             top: 0;
             bottom: 0;
             inset-inline-start: 0;
-            width: var(--sidebar-width);
-            background: var(--navy-sidebar);
+            width: 250px;
+            background: var(--navy-sidebar, #0f172a);
             color: #cbd5e1;
-            z-index: 120;
-            display: flex;
+            z-index: 1040 !important;
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
             flex-direction: column;
             border-inline-end: 1px solid rgba(255, 255, 255, 0.07);
             transition: transform 0.25s ease;
-        }
-
-        .sidebar-brand-header {
-            height: 60px;
-            padding: 0 18px;
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            background: var(--navy-topbar);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-            flex-shrink: 0;
-        }
-
-        .brand-fogo-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-            color: #ffffff;
-            display: grid;
-            place-items: center;
-            font-size: 15px;
-            flex-shrink: 0;
-        }
-
-        .brand-text-group .brand-name {
-            font-size: 15px;
-            font-weight: 800;
-            color: #ffffff;
-            display: block;
-            line-height: 1.15;
-        }
-
-        .brand-text-group .brand-sub {
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #60a5fa;
-            display: block;
         }
 
         .sidebar-scroll-area {
             flex: 1;
             overflow-y: auto;
             padding: 12px;
-        }
-
-        .sidebar-scroll-area::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .sidebar-scroll-area::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.18);
-            border-radius: 4px;
+            margin-top: 60px;
         }
 
         .nav-section-caption {
@@ -171,11 +175,6 @@
         .nav-link-btn.active {
             background: #2563eb;
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-        }
-
-        .nav-link-btn.active .nav-left i {
-            color: #ffffff;
         }
 
         .chevron-icon {
@@ -224,7 +223,7 @@
             color: #ffffff;
         }
 
-        .submenu a.active {
+        .submenu a.sub-active {
             color: #38bdf8;
             background: rgba(56, 189, 248, 0.1);
         }
@@ -234,158 +233,46 @@
             color: #60a5fa;
         }
 
-        .sidebar-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            z-index: 115;
-        }
-
-        .sidebar-backdrop.active {
-            display: block;
-        }
-
-        .app-topbar {
-            position: fixed;
-            top: 0;
-            inset-inline-start: var(--sidebar-width);
-            inset-inline-end: 0;
-            height: 60px;
-            background: var(--navy-topbar);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-inline: 20px;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: inset-inline-start 0.25s ease;
-        }
-
-        .topbar-left-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .topbar-page-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .topbar-right-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .topbar-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #e2e8f0;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            text-decoration: none;
-            transition: 0.2s;
-            font-size: 13px;
-        }
-
-        .topbar-btn:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        .lang-select-top {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            height: 36px;
-            padding-inline: 10px;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            outline: none;
-        }
-
-        .lang-select-top option {
-            background: #0f172a;
-            color: #ffffff;
-        }
-
         .app-main-content {
-            flex-grow: 1;
-            margin-inline-start: var(--sidebar-width);
+            margin-inline-start: 250px;
             margin-top: 60px;
             padding: 22px;
             background: var(--bg-body);
-            overflow-y: auto;
-            min-width: 0;
+            min-height: calc(100vh - 60px);
             transition: margin-inline-start 0.25s ease;
         }
 
-        @media (min-width: 992px) {
-            .app-layout.sidebar-collapsed .sidebar {
-                transform: translateX(100%);
-            }
-            html[dir="ltr"] .app-layout.sidebar-collapsed .sidebar {
-                transform: translateX(-100%);
-            }
-            .app-layout.sidebar-collapsed .app-topbar,
-            .app-layout.sidebar-collapsed .app-main-content {
-                inset-inline-start: 0;
-                margin-inline-start: 0;
-            }
-            .sidebar-backdrop {
-                display: none !important;
-            }
+        body.sidebar-hidden aside.sidebar {
+            transform: translateX(100%);
+        }
+        html[dir="ltr"] body.sidebar-hidden aside.sidebar {
+            transform: translateX(-100%);
+        }
+        body.sidebar-hidden #sharedTopbar,
+        body.sidebar-hidden header.app-topbar,
+        body.sidebar-hidden .app-main-content {
+            inset-inline-start: 0;
+            margin-inline-start: 0;
         }
 
-        @media (max-width: 991.98px) {
-            .sidebar {
+        @media (max-width: 900px) {
+            aside.sidebar {
                 transform: translateX(100%);
             }
-            html[dir="ltr"] .sidebar {
+            html[dir="ltr"] aside.sidebar {
                 transform: translateX(-100%);
             }
-            .sidebar.mobile-open {
-                transform: translateX(0) !important;
+            body.sidebar-open aside.sidebar {
+                transform: translateX(0);
             }
-            .app-topbar {
-                inset-inline-start: 0 !important;
+            #sharedTopbar,
+            header.app-topbar {
+                inset-inline-start: 0;
                 padding-inline: 12px;
             }
-            .topbar-page-title {
-                font-size: 13.5px;
-            }
             .app-main-content {
-                margin-inline-start: 0 !important;
+                margin-inline-start: 0;
                 padding: 14px;
-            }
-            .topbar-right-actions {
-                gap: 6px;
-            }
-            .topbar-btn {
-                width: 32px;
-                height: 32px;
-            }
-            .lang-select-top {
-                height: 32px;
-                padding-inline: 6px;
-                font-size: 11px;
             }
         }
 
@@ -544,12 +431,7 @@
             transition: transform 0.2s;
         }
         .btn-custom:hover { transform: translateY(-1px); }
-        .btn-excel { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
-        .btn-pdf { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
-        .btn-print { background: linear-gradient(135deg, #475569 0%, #64748b 100%); }
 
-
-        /* Unified Export/Print Dropdown Menu */
         .export-dropdown-wrapper {
             position: relative;
             display: inline-block;
@@ -814,327 +696,205 @@
     </style>
 </head>
 <body data-theme="light">
-<div class="app-layout" id="appLayout">
-  <aside class="sidebar" id="sidebarMenu">
-    <div class="sidebar-brand-header">
-      <div class="brand-fogo-icon"><i class="fa-solid fa-chart-simple"></i></div>
-      <div class="brand-text-group">
-        <span class="brand-name" data-i18n="brand_name">الموسى ERP</span>
-        <span class="brand-sub" data-i18n="brand_sub">Financial & Retail</span>
-      </div>
-    </div>
-    <div class="sidebar-scroll-area">
-      <div class="nav-section-caption" data-i18n="menu_caption">القائمة الرئيسية</div>
+<!-- حاوية القوائم والهيدر التي يتوقعها shared-nav.js -->
+<div id="shared-nav-root"></div>
 
-      <div class="nav-item">
-        <a href="./index.html" class="nav-link-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-table-cells-large"></i>
-            <span data-i18n="nav_dashboard">لوحة التحكم</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span data-i18n="nav_sales">المبيعات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./Sales.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_summary">ملخص المبيعات</span></a>
-          <a href="./sales_group.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_group">المبيعات حسب المجموعة</span></a>
-          <a href="./supplier_sales.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_supplier">المبيعات حسب المورد</span></a>
-          <a href="./sales_per_day.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_sales_per_day">المبيعات اليومية</span></a>
+<main class="app-main-content">
+  <div class="main-container">
+    <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="بحث بالبراند، المورد، رقم الشحنة، التاريخ..." onkeyup="filterTable()" data-i18n-placeholder="search_placeholder">
+        
+        <div class="season-tabs" id="seasonTabs">
+            <button class="season-pill active" data-season="all" onclick="selectSeason('all', this)">
+                <i class="fa-solid fa-layer-group"></i>
+                <span data-i18n="btn_all">كل المشتريات</span>
+            </button>
+            <button class="season-pill" data-season="Summer" onclick="selectSeason('Summer', this)">
+                <i class="fa-solid fa-sun" style="color:#f59e0b;"></i>
+                <span data-i18n="btn_summer">الصيف</span>
+            </button>
+            <button class="season-pill" data-season="Winter" onclick="selectSeason('Winter', this)">
+                <i class="fa-solid fa-snowflake" style="color:#38bdf8;"></i>
+                <span data-i18n="btn_winter">الشتاء</span>
+            </button>
+            <button class="season-pill" data-season="All-Season" onclick="selectSeason('All-Season', this)">
+                <i class="fa-solid fa-arrows-spin" style="color:#10b981;"></i>
+                <span data-i18n="btn_all_season">جميع الفصول</span>
+            </button>
         </div>
-      </div>
+    </div>
 
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span data-i18n="nav_purchase">المشتريات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./purchases.html" class="active"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchases_list">قوائم المشتريات</span></a>
-          <a href="./purchase_comparieso.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_purchase_comparison">تحليل المشتريات والمبيعات</span></a>
+    <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-title" data-i18n="kpi_received">صافي الكمية المستلمة</span>
+                <div class="kpi-icon" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+            </div>
+            <div class="kpi-value" id="kpiReceived">0 Pcs</div>
         </div>
-      </div>
 
-      <div class="nav-item open">
-        <button type="button" class="nav-accordion-btn">
-          <span class="nav-left">
-            <i class="fa-solid fa-warehouse"></i>
-            <span data-i18n="nav_warehouse">إدارة المستودعات</span>
-          </span>
-          <i class="fa-solid fa-chevron-left chevron-icon"></i>
-        </button>
-        <div class="submenu">
-          <a href="./warhouse.html"><i class="fa-solid fa-circle"></i><span data-i18n="nav_warehouse_staff">أداء موظفي المستودع</span></a>
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-title" data-i18n="kpi_po_qty">إجمالي كمية أمر الشراء</span>
+                <div class="kpi-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">
+                    <i class="fa-solid fa-file-contract"></i>
+                </div>
+            </div>
+            <div class="kpi-value" id="kpiPoQty">0 Pcs</div>
         </div>
-      </div>
 
-      <div class="nav-section-caption" data-i18n="support_caption">الحساب والنظام</div>
-      <div class="nav-item">
-        <button type="button" class="nav-link-btn" id="logoutBtn">
-          <span class="nav-left">
-            <i class="fa-solid fa-power-off" style="color:#f87171;"></i>
-            <span data-i18n="nav_logout">تسجيل الخروج</span>
-          </span>
-        </button>
-      </div>
-    </div>
-  </aside>
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-title" data-i18n="kpi_cost">صافي التكلفة</span>
+                <div class="kpi-icon" style="background: rgba(59, 130, 246, 0.12); color: #2563eb;">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+            </div>
+            <div class="kpi-value" id="kpiCost">0.00</div>
+        </div>
 
-  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
-
-  <header class="app-topbar">
-    <div class="topbar-left-group">
-      <button type="button" class="topbar-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" data-i18n-title="title_menu" title="القائمة الجانبية">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <div class="topbar-page-title" data-i18n="header_title">قوائم المشتريات والتحليل الموسمي</div>
-    </div>
-    <div class="topbar-right-actions">
-      <button type="button" class="topbar-btn" id="refreshBtn" onclick="loadData(currentSeason)" data-i18n-title="title_refresh" title="تحديث البيانات">
-        <i class="fa-solid fa-rotate"></i>
-      </button>
-      <select id="langSelect" class="lang-select-top" onchange="changeLanguage(this.value)">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-        <option value="ur">اردو</option>
-      </select>
-      <button type="button" class="topbar-btn" id="darkModeToggleBtn" onclick="toggleTheme()" data-i18n-title="title_darkmode" title="الوضع الليلي">
-        <i class="fa-solid fa-moon" id="themeIcon"></i>
-      </button>
-      <button type="button" class="topbar-btn" id="fullscreenBtn" onclick="toggleFullscreen()" data-i18n-title="title_fullscreen" title="ملء الشاشة">
-        <i class="fa-solid fa-expand"></i>
-      </button>
-    </div>
-  </header>
-
-  <main class="app-main-content">
-    <div class="main-container">
-      <div class="filter-bar">
-          <input type="text" id="searchInput" class="search-input" placeholder="بحث بالبراند، المورد، رقم الشحنة، التاريخ..." onkeyup="filterTable()" data-i18n-placeholder="search_placeholder">
-          
-          <div class="season-tabs" id="seasonTabs">
-              <button class="season-pill active" data-season="all" onclick="selectSeason('all', this)">
-                  <i class="fa-solid fa-layer-group"></i>
-                  <span data-i18n="btn_all">كل المشتريات</span>
-              </button>
-              <button class="season-pill" data-season="Summer" onclick="selectSeason('Summer', this)">
-                  <i class="fa-solid fa-sun" style="color:#f59e0b;"></i>
-                  <span data-i18n="btn_summer">الصيف</span>
-              </button>
-              <button class="season-pill" data-season="Winter" onclick="selectSeason('Winter', this)">
-                  <i class="fa-solid fa-snowflake" style="color:#38bdf8;"></i>
-                  <span data-i18n="btn_winter">الشتاء</span>
-              </button>
-              <button class="season-pill" data-season="All-Season" onclick="selectSeason('All-Season', this)">
-                  <i class="fa-solid fa-arrows-spin" style="color:#10b981;"></i>
-                  <span data-i18n="btn_all_season">جميع الفصول</span>
-              </button>
-          </div>
-      </div>
-
-      <div class="kpi-grid" id="kpiGrid">
-          <div class="kpi-card">
-              <div class="kpi-top">
-                  <span class="kpi-title" data-i18n="kpi_received">صافي الكمية المستلمة</span>
-                  <div class="kpi-icon" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
-                      <i class="fa-solid fa-boxes-stacked"></i>
-                  </div>
-              </div>
-              <div class="kpi-value" id="kpiReceived">0 Pcs</div>
-          </div>
-
-          <div class="kpi-card">
-              <div class="kpi-top">
-                  <span class="kpi-title" data-i18n="kpi_po_qty">إجمالي كمية أمر الشراء</span>
-                  <div class="kpi-icon" style="background: rgba(2, 132, 199, 0.12); color: #0284c7;">
-                      <i class="fa-solid fa-file-contract"></i>
-                  </div>
-              </div>
-              <div class="kpi-value" id="kpiPoQty">0 Pcs</div>
-          </div>
-
-          <div class="kpi-card">
-              <div class="kpi-top">
-                  <span class="kpi-title" data-i18n="kpi_cost">صافي التكلفة</span>
-                  <div class="kpi-icon" style="background: rgba(59, 130, 246, 0.12); color: #2563eb;">
-                      <i class="fa-solid fa-file-invoice-dollar"></i>
-                  </div>
-              </div>
-              <div class="kpi-value" id="kpiCost">0.00</div>
-          </div>
-
-          <div class="kpi-card">
-              <div class="kpi-top">
-                  <span class="kpi-title" data-i18n="kpi_po_cost">إجمالي تكلفة أمر الشراء</span>
-                  <div class="kpi-icon" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">
-                      <i class="fa-solid fa-coins"></i>
-                  </div>
-              </div>
-              <div class="kpi-value" id="kpiPoCost">0.00</div>
-          </div>
-      </div>
-
-      <div class="table-wrapper" id="printableArea">
-          <div class="print-toolbar">
-              <div class="btn-action-group" id="defaultActionGroup">
-                  <button class="btn-custom" id="btnStartPrintSelect" onclick="togglePrintSelectMode(true)">
-                      <i class="fa-solid fa-check-double"></i>
-                      <span data-i18n="btn_select_mode">تحديد الشحنات والموردين</span>
-                  </button>
-
-                  <div class="export-dropdown-wrapper">
-                      <button type="button" class="btn-custom" style="background: linear-gradient(135deg, #059669 0%, #0284c7 100%);" onclick="toggleExportMenu('mainExportMenu', event)">
-                          <i class="fa-solid fa-file-export"></i>
-                          <span data-i18n="btn_export_print_menu">تصدير وطباعة</span>
-                          <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-inline-start: 4px;"></i>
-                      </button>
-                      <div class="export-dropdown-menu" id="mainExportMenu">
-                          <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToExcel();">
-                              <i class="fa-solid fa-file-excel" style="color: #059669;"></i>
-                              <span data-i18n="btn_export_excel">تصدير Excel</span>
-                          </button>
-                          <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToPDF();">
-                              <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i>
-                              <span data-i18n="btn_export_pdf">تصدير PDF</span>
-                          </button>
-                          <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); triggerPrint();">
-                              <i class="fa-solid fa-print" style="color: #1e293b;"></i>
-                              <span data-i18n="btn_print">طباعة</span>
-                          </button>
-                      </div>
-                  </div>
-              </div>
-
-              <div class="selection-actions-bar" id="selectionActionsBar">
-                  <span style="font-size: 13px; font-weight: 800; color: #0284c7;">
-                      <span data-i18n="selected_suppliers_label">المحدد:</span> <b id="selectedCountBadge">0</b>
-                  </span>
-                  <div class="selection-btns-group">
-                      <button class="btn-custom" style="background:#10b981;" onclick="openViewSelectionModal()">
-                          <i class="fa-solid fa-eye"></i>
-                          <span data-i18n="btn_view_purchases">عرض المشتريات المحددة</span>
-                      </button>
-
-                      <div class="export-dropdown-wrapper">
-                          <button type="button" class="btn-custom" style="background: linear-gradient(135deg, #059669 0%, #0284c7 100%);" onclick="toggleExportMenu('selectedExportMenu', event)">
-                              <i class="fa-solid fa-file-export"></i>
-                              <span data-i18n="btn_export_print_selected_menu">تصدير وطباعة المحدد</span>
-                              <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-inline-start: 4px;"></i>
-                          </button>
-                          <div class="export-dropdown-menu" id="selectedExportMenu">
-                              <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToExcel();">
-                                  <i class="fa-solid fa-file-excel" style="color: #059669;"></i>
-                                  <span>Excel للمحدد</span>
-                              </button>
-                              <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToPDF();">
-                                  <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i>
-                                  <span>PDF للمحدد</span>
-                              </button>
-                              <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); triggerPrint();">
-                                  <i class="fa-solid fa-print" style="color: #1e293b;"></i>
-                                  <span>طباعة المحدد</span>
-                              </button>
-                          </div>
-                      </div>
-
-                      <button class="btn-custom" style="background:#ef4444;" onclick="togglePrintSelectMode(false)">
-                          <i class="fa-solid fa-xmark"></i>
-                          <span data-i18n="btn_cancel">إلغاء</span>
-                      </button>
-                  </div>
-              </div>
-          </div>
-
-          <div class="table-header-bar">
-              <div>
-                  <span id="activeSeasonLabel" style="font-size: 13px; font-weight: 900; color: #0284c7; margin-inline-end: 12px;">كل المشتريات</span>
-                  <span id="recordCount" style="font-size: 12px; color: var(--text-muted); font-weight: 800;">جاري التحميل...</span>
-              </div>
-              <div class="sorting-controls">
-                  <select id="sortBy" class="sort-select" onchange="filterTable()">
-                      <option value="shipment" data-i18n="sort_shipment">ترتيب برقم الشحنة</option>
-                      <option value="date" data-i18n="sort_date">ترتيب بالتاريخ</option>
-                      <option value="supplier" data-i18n="sort_supplier">ترتيب باسم المورد</option>
-                  </select>
-                  <select id="sortOrder" class="sort-select" onchange="filterTable()">
-                      <option value="asc" data-i18n="sort_asc">تصاعدي</option>
-                      <option value="desc" data-i18n="sort_desc">تنازلي</option>
-                  </select>
-              </div>
-          </div>
-
-          <div class="status-box" id="statusBox" data-i18n="status_loading">جاري تحميل البيانات...</div>
-          
-          <table class="report-table" id="receiptsTable" style="display: none;">
-              <thead id="tableHead"></thead>
-              <tbody id="tableBody"></tbody>
-              <tfoot id="tableFoot" style="font-weight:900; background:var(--bg-body);"></tfoot>
-          </table>
-      </div>
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-title" data-i18n="kpi_po_cost">إجمالي تكلفة أمر الشراء</span>
+                <div class="kpi-icon" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+            </div>
+            <div class="kpi-value" id="kpiPoCost">0.00</div>
+        </div>
     </div>
 
-    <div class="modal-overlay" id="viewSelectionModal" onclick="if(event.target === this) closeViewModal()">
-        <div class="modal-card">
-            <div class="modal-title" data-i18n="modal_title">اختر مستوى عرض وطباعة المشتريات المحددة</div>
-            <div class="modal-subtitle" id="modalSelectionInfo">العناصر المحددة: 0</div>
-            
-            <div class="modal-buttons-group">
-                <button class="view-option-btn" onclick="redirectToAnalyticsPrint('variants')">
-                    <span data-i18n="opt_model">على مستوى الموديل</span>
-                    <i class="fa-solid fa-shirt"></i>
+    <div class="table-wrapper" id="printableArea">
+        <div class="print-toolbar">
+            <div class="btn-action-group" id="defaultActionGroup">
+                <button class="btn-custom" id="btnStartPrintSelect" onclick="togglePrintSelectMode(true)">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span data-i18n="btn_select_mode">تحديد الشحنات والموردين</span>
                 </button>
-                <button class="view-option-btn" onclick="redirectToAnalyticsPrint('groups')">
-                    <span data-i18n="opt_group">على مستوى المجموعة</span>
-                    <i class="fa-solid fa-folder-tree"></i>
-                </button>
-                <button class="view-option-btn" onclick="redirectToAnalyticsPrint('items')">
-                    <span data-i18n="opt_item">على مستوى الصنف</span>
-                    <i class="fa-solid fa-box"></i>
-                </button>
+
+                <div class="export-dropdown-wrapper">
+                    <button type="button" class="btn-custom" style="background: linear-gradient(135deg, #059669 0%, #0284c7 100%);" onclick="toggleExportMenu('mainExportMenu', event)">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span data-i18n="btn_export_print_menu">تصدير وطباعة</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-inline-start: 4px;"></i>
+                    </button>
+                    <div class="export-dropdown-menu" id="mainExportMenu">
+                        <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToExcel();">
+                            <i class="fa-solid fa-file-excel" style="color: #059669;"></i>
+                            <span data-i18n="btn_export_excel">تصدير Excel</span>
+                        </button>
+                        <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToPDF();">
+                            <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i>
+                            <span data-i18n="btn_export_pdf">تصدير PDF</span>
+                        </button>
+                        <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); triggerPrint();">
+                            <i class="fa-solid fa-print" style="color: #1e293b;"></i>
+                            <span data-i18n="btn_print">طباعة</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <button class="view-option-btn" style="background:transparent; border:none; justify-content:center; color:#ef4444; margin-top:4px;" onclick="closeViewModal()" data-i18n="btn_cancel_modal">إلغاء الأمر</button>
+            <div class="selection-actions-bar" id="selectionActionsBar">
+                <span style="font-size: 13px; font-weight: 800; color: #0284c7;">
+                    <span data-i18n="selected_suppliers_label">المحدد:</span> <b id="selectedCountBadge">0</b>
+                </span>
+                <div class="selection-btns-group">
+                    <button class="btn-custom" style="background:#10b981;" onclick="openViewSelectionModal()">
+                        <i class="fa-solid fa-eye"></i>
+                        <span data-i18n="btn_view_purchases">عرض المشتريات المحددة</span>
+                    </button>
+
+                    <div class="export-dropdown-wrapper">
+                        <button type="button" class="btn-custom" style="background: linear-gradient(135deg, #059669 0%, #0284c7 100%);" onclick="toggleExportMenu('selectedExportMenu', event)">
+                            <i class="fa-solid fa-file-export"></i>
+                            <span data-i18n="btn_export_print_selected_menu">تصدير وطباعة المحدد</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-inline-start: 4px;"></i>
+                        </button>
+                        <div class="export-dropdown-menu" id="selectedExportMenu">
+                            <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToExcel();">
+                                <i class="fa-solid fa-file-excel" style="color: #059669;"></i>
+                                <span>Excel للمحدد</span>
+                            </button>
+                            <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); exportToPDF();">
+                                <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i>
+                                <span>PDF للمحدد</span>
+                            </button>
+                            <button type="button" class="dropdown-item-btn" onclick="closeAllExportMenus(); triggerPrint();">
+                                <i class="fa-solid fa-print" style="color: #1e293b;"></i>
+                                <span>طباعة المحدد</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn-custom" style="background:#ef4444;" onclick="togglePrintSelectMode(false)">
+                        <i class="fa-solid fa-xmark"></i>
+                        <span data-i18n="btn_cancel">إلغاء</span>
+                    </button>
+                </div>
+            </div>
         </div>
+
+        <div class="table-header-bar">
+            <div>
+                <span id="activeSeasonLabel" style="font-size: 13px; font-weight: 900; color: #0284c7; margin-inline-end: 12px;">كل المشتريات</span>
+                <span id="recordCount" style="font-size: 12px; color: var(--text-muted); font-weight: 800;">جاري التحميل...</span>
+            </div>
+            <div class="sorting-controls">
+                <select id="sortBy" class="sort-select" onchange="filterTable()">
+                    <option value="shipment" data-i18n="sort_shipment">ترتيب برقم الشحنة</option>
+                    <option value="date" data-i18n="sort_date">ترتيب بالتاريخ</option>
+                    <option value="supplier" data-i18n="sort_supplier">ترتيب باسم المورد</option>
+                </select>
+                <select id="sortOrder" class="sort-select" onchange="filterTable()">
+                    <option value="asc" data-i18n="sort_asc">تصاعدي</option>
+                    <option value="desc" data-i18n="sort_desc">تنازلي</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="status-box" id="statusBox" data-i18n="status_loading">جاري تحميل البيانات...</div>
+        
+        <table class="report-table" id="receiptsTable" style="display: none;">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+            <tfoot id="tableFoot" style="font-weight:900; background:var(--bg-body);"></tfoot>
+        </table>
     </div>
-  </main>
-</div>
+  </div>
+
+  <div class="modal-overlay" id="viewSelectionModal" onclick="if(event.target === this) closeViewModal()">
+      <div class="modal-card">
+          <div class="modal-title" data-i18n="modal_title">اختر مستوى عرض وطباعة المشتريات المحددة</div>
+          <div class="modal-subtitle" id="modalSelectionInfo">العناصر المحددة: 0</div>
+          
+          <div class="modal-buttons-group">
+              <button class="view-option-btn" onclick="redirectToAnalyticsPrint('variants')">
+                  <span data-i18n="opt_model">على مستوى الموديل</span>
+                  <i class="fa-solid fa-shirt"></i>
+              </button>
+              <button class="view-option-btn" onclick="redirectToAnalyticsPrint('groups')">
+                  <span data-i18n="opt_group">على مستوى المجموعة</span>
+                  <i class="fa-solid fa-folder-tree"></i>
+              </button>
+              <button class="view-option-btn" onclick="redirectToAnalyticsPrint('items')">
+                  <span data-i18n="opt_item">على مستوى الصنف</span>
+                  <i class="fa-solid fa-box"></i>
+              </button>
+          </div>
+
+          <button class="view-option-btn" style="background:transparent; border:none; justify-content:center; color:#ef4444; margin-top:4px;" onclick="closeViewModal()" data-i18n="btn_cancel_modal">إلغاء الأمر</button>
+      </div>
+  </div>
+</main>
 
 <script>
-    const translations = {
+    const pageTranslations = {
         ar: {
             page_title: "قائمة شحنات الموردين والتحليل الموسمي - الموسى التجارية",
-            brand_name: "الموسى ERP",
-            brand_sub: "Financial & Retail",
-            menu_caption: "القائمة الرئيسية",
-            support_caption: "الحساب والنظام",
-            nav_dashboard: "لوحة التحكم",
-            nav_sales: "المبيعات",
-            nav_sales_summary: "ملخص المبيعات",
-            nav_sales_group: "المبيعات حسب المجموعة",
-            nav_sales_supplier: "المبيعات حسب المورد",
-            nav_sales_per_day: "المبيعات اليومية",
-            nav_purchase: "المشتريات",
-            nav_purchases_list: "قوائم المشتريات",
-            nav_purchase_comparison: "تحليل المشتريات والمبيعات",
-            nav_warehouse: "إدارة المستودعات",
-            nav_warehouse_staff: "أداء موظفي المستودع",
-            nav_logout: "تسجيل الخروج",
             header_title: "قوائم المشتريات والتحليل الموسمي",
-            title_menu: "القائمة الجانبية",
-            title_refresh: "تحديث البيانات",
-            title_darkmode: "الوضع الليلي",
-            title_fullscreen: "ملء الشاشة",
             search_placeholder: "بحث بالبراند، المورد، رقم الشحنة، التاريخ...",
             sort_shipment: "ترتيب برقم الشحنة",
             sort_date: "ترتيب بالتاريخ",
@@ -1181,27 +941,7 @@
         },
         en: {
             page_title: "Purchase Receipts & Seasonal Analytics - Almoosa Trading",
-            brand_name: "Almoosa ERP",
-            brand_sub: "Financial & Retail",
-            menu_caption: "Main Menu",
-            support_caption: "Account & System",
-            nav_dashboard: "Dashboard",
-            nav_sales: "Sales",
-            nav_sales_summary: "Sales Summary",
-            nav_sales_group: "Sales by Group",
-            nav_sales_supplier: "Sales per Supplier",
-            nav_sales_per_day: "Sales per Day",
-            nav_purchase: "Purchases",
-            nav_purchases_list: "Purchases List",
-            nav_purchase_comparison: "Purchase & Sales Analysis",
-            nav_warehouse: "Warehouse Management",
-            nav_warehouse_staff: "Warehouse Staff Performance",
-            nav_logout: "Logout",
             header_title: "Purchase Receipts & Seasonal Analytics",
-            title_menu: "Sidebar Menu",
-            title_refresh: "Refresh Data",
-            title_darkmode: "Dark Mode",
-            title_fullscreen: "Toggle Fullscreen",
             search_placeholder: "Search by brand, supplier, shipment no, date...",
             sort_shipment: "Sort by Shipment No",
             sort_date: "Sort by Date",
@@ -1248,27 +988,7 @@
         },
         hi: {
             page_title: "खरीद रसीद और मौसमी विश्लेषण - अलमूसा ट्रेडिंग",
-            brand_name: "अलमूसा ERP",
-            brand_sub: "Financial & Retail",
-            menu_caption: "मुख्य मेनू",
-            support_caption: "खाता और सिस्टम",
-            nav_dashboard: "डैशबोर्ड",
-            nav_sales: "बिक्री",
-            nav_sales_summary: "बिक्री सारांश",
-            nav_sales_group: "समूह द्वारा बिक्री",
-            nav_sales_supplier: "आपूर्तिकर्ता द्वारा बिक्री",
-            nav_sales_per_day: "दैनिक बिक्री",
-            nav_purchase: "खरीद",
-            nav_purchases_list: "खरीद सूची",
-            nav_purchase_comparison: "खरीद और बिक्री विश्लेषण",
-            nav_warehouse: "गोदाम प्रबंधन",
-            nav_warehouse_staff: "गोदाम स्टाफ प्रदर्शन",
-            nav_logout: "लॉग आउट",
             header_title: "Purchase Receipts & Seasonal Analytics",
-            title_menu: "साइडबार मेनू",
-            title_refresh: "डेटा रीफ्रेश करें",
-            title_darkmode: "डार्क मोड",
-            title_fullscreen: "फुल स्क्रीन",
             search_placeholder: "ब्रांड, आपूर्तिकर्ता, शिपमेंट नंबर द्वारा खोजें...",
             sort_shipment: "शिपमेंट नंबर से क्रमबद्ध करें",
             sort_date: "तारीख से क्रमबद्ध करें",
@@ -1315,27 +1035,7 @@
         },
         ur: {
             page_title: "پرچیز ریسیٹس اور موسمی تجزیہ - الموسی ٹریڈنگ",
-            brand_name: "الموسیٰ ERP",
-            brand_sub: "Financial & Retail",
-            menu_caption: "مین مینو",
-            support_caption: "اکاؤنٹ اور سسٹم",
-            nav_dashboard: "ڈیش بورڈ",
-            nav_sales: "فروخت",
-            nav_sales_summary: "فروخت کا خلاصہ",
-            nav_sales_group: "گروپ کے لحاظ سے فروخت",
-            nav_sales_supplier: "سپلائر کے لحاظ سے فروخت",
-            nav_sales_per_day: "یومیہ فروخت",
-            nav_purchase: "خریداری",
-            nav_purchases_list: "خریداری کی فہرست",
-            nav_purchase_comparison: "خرید و فروخت کا تجزیہ",
-            nav_warehouse: "گودام مینجمنٹ",
-            nav_warehouse_staff: "گودام عملے کی کارکردگی",
-            nav_logout: "لاگ آؤٹ",
             header_title: "Purchase Receipts & Seasonal Analytics",
-            title_menu: "سائیڈ بار مینو",
-            title_refresh: "ڈیٹا تازہ کریں",
-            title_darkmode: "ڈارک موڈ",
-            title_fullscreen: "فل سکرین",
             search_placeholder: "برانڈ، سپلائر، شپمنٹ نمبر تلاش کریں...",
             sort_shipment: "شپمنٹ نمبر کے لحاظ سے ترتیب",
             sort_date: "تاریخ کے لحاظ سے ترتیب",
@@ -1388,7 +1088,6 @@
         apiSecret: "4aa784b3c05cf64"
     };
 
-    let currentLang = localStorage.getItem('app_lang') || 'ar';
     let currentSeason = 'all';
     let currentData = [];
     let filteredData = [];
@@ -1396,88 +1095,89 @@
     let isPrintSelectMode = false;
     let selectedRowKeys = new Set();
 
+    function safeGetStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function getActiveLang() {
+        return (typeof window.getAppLang === 'function' ? window.getAppLang() : null)
+            || safeGetStorage('app_lang')
+            || document.documentElement.lang
+            || 'ar';
+    }
+
+    function getT() {
+        const lang = getActiveLang();
+        return pageTranslations[lang] || pageTranslations.ar;
+    }
+
     function getUniqueRowKey(r, idx) {
         return `${r.shipment_number || ''}|${r.supplier || ''}|${r.posting_date || ''}|${idx}`;
     }
 
-    const DESKTOP_BREAKPOINT = 992;
-    let isDesktopSidebarOpen = window.innerWidth >= DESKTOP_BREAKPOINT;
-    let isMobileSidebarOpen = false;
+    function applyPageTranslations() {
+        const t = getT();
 
-    function isDesktopViewport() {
-        return window.innerWidth >= DESKTOP_BREAKPOINT;
-    }
-
-    function applySidebarState() {
-        const layout = document.getElementById('appLayout');
-        const sidebar = document.getElementById('sidebarMenu');
-        const backdrop = document.getElementById('sidebarBackdrop');
-        if (!layout || !sidebar || !backdrop) return;
-
-        if (isDesktopViewport()) {
-            sidebar.classList.remove('mobile-open');
-            backdrop.classList.remove('active');
-            layout.classList.toggle('sidebar-collapsed', !isDesktopSidebarOpen);
-        } else {
-            layout.classList.remove('sidebar-collapsed');
-            sidebar.classList.toggle('mobile-open', isMobileSidebarOpen);
-            backdrop.classList.toggle('active', isMobileSidebarOpen);
+        if (t.page_title) {
+            document.title = t.page_title;
         }
-    }
 
-    function toggleSidebar() {
-        if (isDesktopViewport()) { isDesktopSidebarOpen = !isDesktopSidebarOpen; }
-        else { isMobileSidebarOpen = !isMobileSidebarOpen; }
-        applySidebarState();
-    }
-
-    function closeSidebar() {
-        isDesktopSidebarOpen = false;
-        isMobileSidebarOpen = false;
-        applySidebarState();
-    }
-
-    function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-            document.exitFullscreen().catch(() => {});
+        const headerTitleEl = document.getElementById('sharedHeaderTitle');
+        if (headerTitleEl && t.header_title) {
+            headerTitleEl.textContent = t.header_title;
         }
-    }
 
-    window.addEventListener('resize', () => {
-        if (isDesktopViewport() && !document.getElementById('appLayout')?.classList.contains('sidebar-collapsed')) {
-            isDesktopSidebarOpen = true;
-        }
-        if (!isDesktopViewport()) {
-            isMobileSidebarOpen = false;
-        }
-        applySidebarState();
-    });
-
-    document.querySelectorAll('.nav-accordion-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = btn.closest('.nav-item');
-            if (item) item.classList.toggle('open');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) {
+                el.textContent = t[key];
+            }
         });
-    });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (t[key]) {
+                el.placeholder = t[key];
+            }
+        });
+
+        updateSeasonLabel();
+        if (currentData.length > 0) {
+            filterTable();
+        } else {
+            const statusBox = document.getElementById('statusBox');
+            if (statusBox && statusBox.style.display !== 'none' && !statusBox.innerHTML.includes('<pre')) {
+                statusBox.textContent = t.status_loading;
+            }
+        }
+    }
+
+    // ضبط إعدادات الهيدر الموحد في shared-nav.js
+    window.SHARED_HEADER_CONFIG = {
+        title: pageTranslations.ar.header_title,
+        onRefresh: () => loadData(currentSeason)
+    };
+
+    function syncSharedNav() {
+        if (typeof window.renderSharedHeader === 'function') {
+            window.renderSharedHeader();
+        }
+        if (typeof window.renderSharedSidebar === 'function') {
+            window.renderSharedSidebar();
+        }
+        applyPageTranslations();
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
-        isDesktopSidebarOpen = isDesktopViewport();
-        isMobileSidebarOpen = false;
-        applySidebarState();
-        setLanguage(currentLang);
-        const savedTheme = localStorage.getItem('app_theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        document.body.setAttribute('data-theme', savedTheme);
-        const themeIcon = document.getElementById('themeIcon');
-        if (themeIcon) {
-            themeIcon.className = savedTheme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-        
+        document.body.classList.remove('sidebar-hidden');
+        syncSharedNav();
+        window.addEventListener('app:lang-change', applyPageTranslations);
         loadData('all');
     });
-
 
     function toggleExportMenu(menuId, event) {
         if (event) event.stopPropagation();
@@ -1538,7 +1238,7 @@
     }
 
     function openViewSelectionModal() {
-        const t = translations[currentLang];
+        const t = getT();
         if (selectedRowKeys.size === 0) {
             alert(t.alert_select_one);
             return;
@@ -1580,7 +1280,6 @@
         return filteredData;
     }
 
-    // تصدير Excel احترافي بالتنسيق المطلوب (عنوان مدمج أزرق غامق، ترويسة زرقاء، بيانات Bold، عرض أعمدة تلقائي)
     function exportToExcel() {
         const dataset = getActiveDatasetForExport();
         if (dataset.length === 0) {
@@ -1592,15 +1291,12 @@
 
         let aoa = [];
 
-        // الصف الأول (Index 0): العنوان الرئيسي مدمج في المنتصف بلون أزرق غامق
         let titleRow = new Array(totalCols).fill("");
         titleRow[0] = "تقرير قوائم المشتريات والشحنات";
         aoa.push(titleRow);
 
-        // الصف الثاني (Index 1): سطر فارغ للجمالية
         aoa.push(new Array(totalCols).fill(""));
 
-        // الصف الثالث (Index 2): عناوين الجدول
         const headers = isSeasonMode
             ? ["م", "رقم الشحنة", "المورد", "التاريخ", "الكمية المستلمة", "تكلفة الاستلام", "الكمية المباعة", "قيمة المبيعات"]
             : ["م", "رقم الشحنة", "المورد", "التاريخ", "كمية أمر الشراء", "الكمية المستلمة", "فرق الكمية", "تكلفة أمر الشراء", "تكلفة الاستلام", "فرق التكلفة"];
@@ -1608,7 +1304,6 @@
 
         let subRecQty = 0, subPoQty = 0, subCostSar = 0, subPoCostSar = 0, subSoldQty = 0, subSoldAmount = 0;
 
-        // بيانات الجدول (من Index 3)
         dataset.forEach((r, i) => {
             const poQty = parseFloat(r.po_qty || 0);
             const recQty = parseFloat(r.net_qty || r.received_qty || 0);
@@ -1631,7 +1326,6 @@
             }
         });
 
-        // صف الإجمالي الكلي
         if (isSeasonMode) {
             aoa.push(["", "الإجمالي الكلي", `${dataset.length} سجل`, "", subRecQty, subCostSar, subSoldQty, subSoldAmount]);
         } else {
@@ -1640,23 +1334,19 @@
 
         const worksheet = XLSX.utils.aoa_to_sheet(aoa);
 
-        // دمج خلايا الصف الأول للعنوان الرئيسي
         worksheet['!merges'] = [
             { s: { r: 0, c: 0 }, e: { r: 0, c: totalCols - 1 } }
         ];
 
-        // ضبط اتجاه الورقة من اليمين لليسار (RTL)
         if (!worksheet['!views']) worksheet['!views'] = [];
         worksheet['!views'].push({ rightToLeft: true });
 
-        // ضبط ارتفاع الصفوف
         worksheet['!rows'] = [
-            { hpt: 32 }, // صف العنوان الرئيسي
-            { hpt: 10 }, // صف فارغ
-            { hpt: 26 }  // صف عناوين الجدول
+            { hpt: 32 },
+            { hpt: 10 },
+            { hpt: 26 }
         ];
 
-        // حساب عرض الأعمدة تلقائياً بناءً على أطول نص لتجنب قص الكلام
         const colWidths = headers.map((h, colIdx) => {
             let maxLen = h.length + 4;
             for (let r = 3; r < aoa.length; r++) {
@@ -1674,32 +1364,29 @@
             right: { style: "thin", color: { rgb: "CBD5E1" } }
         };
 
-        // 1. تنسيق العنوان الرئيسي المدمج (أزرق غامق + نص أبيض Bold في المنتصف)
         for (let c = 0; c < totalCols; c++) {
             const cellRef = XLSX.utils.encode_cell({ r: 0, c: c });
             if (!worksheet[cellRef]) worksheet[cellRef] = { t: 's', v: '' };
             worksheet[cellRef].s = {
                 font: { name: "Cairo", sz: 15, bold: true, color: { rgb: "FFFFFF" } },
-                fill: { fgColor: { rgb: "0F172A" } }, // أزرق غامق داكن
+                fill: { fgColor: { rgb: "0F172A" } },
                 alignment: { horizontal: "center", vertical: "center" }
             };
         }
 
-        // 2. تنسيق صف عناوين الجدول (أزرق + نص أبيض Bold أكبر)
         const headerRowIdx = 2;
         for (let c = 0; c < totalCols; c++) {
             const cellRef = XLSX.utils.encode_cell({ r: headerRowIdx, c: c });
             if (worksheet[cellRef]) {
                 worksheet[cellRef].s = {
                     font: { name: "Cairo", sz: 12, bold: true, color: { rgb: "FFFFFF" } },
-                    fill: { fgColor: { rgb: "1D4ED8" } }, // أزرق واضح
+                    fill: { fgColor: { rgb: "1D4ED8" } },
                     alignment: { horizontal: "center", vertical: "center", wrapText: true },
                     border: borderStyle
                 };
             }
         }
 
-        // 3. تنسيق البيانات وصف الإجمالي (كافة البيانات بخط Bold)
         const totalRowIdx = aoa.length - 1;
         for (let r = 3; r <= totalRowIdx; r++) {
             const isTotalRow = (r === totalRowIdx);
@@ -1709,7 +1396,6 @@
                 const cellRef = XLSX.utils.encode_cell({ r: r, c: c });
                 if (!worksheet[cellRef]) continue;
 
-                // تنسيق الأرقام بفواصل عشرية وآلاف
                 if (typeof worksheet[cellRef].v === 'number') {
                     if (isSeasonMode) {
                         worksheet[cellRef].z = (c === 5 || c === 7) ? '#,##0.00' : '#,##0';
@@ -1742,7 +1428,6 @@
         XLSX.writeFile(workbook, `Almoosa_Purchases_${currentSeason}_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    // توليد تقرير PDF وطباعة فائق الوضوح والحدة (لون أسود داكن صريح #000000 وخطوط عريضة Bold لمنع البهتان)
     function generateProfessionalReportHTML() {
         const dataset = getActiveDatasetForExport();
         const isSeasonMode = (currentSeason !== 'all');
@@ -1899,7 +1584,6 @@
             alert("لا توجد بيانات للتصدير");
             return;
         }
-        // انتظار تحميل خطوط Cairo بالكامل قبل التصوير لمنع بهتان أو تشوه الحروف
         if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
         }
@@ -1970,67 +1654,18 @@
         printWindow.document.close();
     }
 
-    function setLanguage(lang) {
-        currentLang = lang;
-        localStorage.setItem('app_lang', lang);
-        const root = document.getElementById('htmlRoot');
-        root.setAttribute('lang', lang);
-        root.setAttribute('dir', (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr');
-        
-        const selectEl = document.getElementById('langSelect');
-        if (selectEl) selectEl.value = lang;
-
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                el.textContent = translations[lang][key];
-            }
-        });
-
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const key = el.getAttribute('data-i18n-placeholder');
-            if (translations[lang] && translations[lang][key]) {
-                el.placeholder = translations[lang][key];
-            }
-        });
-
-        document.querySelectorAll('[data-i18n-title]').forEach(el => {
-            const key = el.getAttribute('data-i18n-title');
-            if (translations[lang] && translations[lang][key]) {
-                el.title = translations[lang][key];
-            }
-        });
-
-        applySidebarState();
-        updateSeasonLabel();
-        if (currentData.length > 0) filterTable();
-    }
-
-    function changeLanguage(lang) {
-        setLanguage(lang);
-    }
-
-    function toggleTheme() {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        document.body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('app_theme', newTheme);
-        const themeIcon = document.getElementById('themeIcon');
-        if (themeIcon) {
-            themeIcon.className = newTheme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-    }
-
     function updateSeasonLabel() {
-        const t = translations[currentLang];
+        const t = getT();
         const map = {
             'all': t.btn_all,
             'Summer': t.btn_summer,
             'Winter': t.btn_winter,
             'All-Season': t.btn_all_season
         };
-        document.getElementById('activeSeasonLabel').textContent = map[currentSeason] || currentSeason;
+        const labelEl = document.getElementById('activeSeasonLabel');
+        if (labelEl) {
+            labelEl.textContent = map[currentSeason] || currentSeason;
+        }
     }
 
     function selectSeason(season, btnEl) {
@@ -2047,9 +1682,10 @@
     async function loadData(season) {
         const statusBox = document.getElementById('statusBox');
         const table = document.getElementById('receiptsTable');
+        const t = getT();
         
         statusBox.style.display = 'block';
-        statusBox.textContent = translations[currentLang].status_loading;
+        statusBox.textContent = t.status_loading;
         table.style.display = 'none';
 
         try {
@@ -2114,7 +1750,7 @@
         const thead = document.getElementById('tableHead');
         const tbody = document.getElementById('tableBody');
         const tfoot = document.getElementById('tableFoot');
-        const t = translations[currentLang];
+        const t = getT();
 
         document.getElementById('recordCount').textContent = `${t.records_count}${data.length}`;
 
@@ -2182,7 +1818,7 @@
 
         data.forEach((r, idx) => {
             const rowKey = getUniqueRowKey(r, idx);
-            const safeRowKey = rowKey.replace(/'/g, "\'");
+            const safeRowKey = rowKey.replace(/'/g, "\\'");
             const supKey = r.supplier || r.supplier_name || '';
             const shipKey = r.shipment_number || '';
             const isChecked = selectedRowKeys.has(rowKey);
@@ -2279,12 +1915,14 @@
                     <td style="color:${totalDiffQty >= 0 ? '#059669' : '#dc2626'};">${totalDiffQty > 0 ? '+' : ''}${totalDiffQty.toLocaleString('en-US')}</td>
                     <td>${subPoCostSar.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                     <td>${subCostSar.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color:${totalDiffCost <= 0 ? '#059669' : '#dc2626'};">${totalDiffCost > 0 ? '+' : ''}${totalDiffCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                    <td style="color:${totalDiffCost <= 0 ? '#065f46' : '#dc2626'};">${totalDiffCost > 0 ? '+' : ''}${totalDiffCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                 </tr>
             `;
         }
     }
 </script>
 
+<!-- استدعاء shared-nav.js بعد المحتوى لضمان وجود #shared-nav-root وتهيئة الهيدر والسايدبار -->
+<script src="./shared-nav.js"></script>
 </body>
 </html>
