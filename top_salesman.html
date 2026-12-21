@@ -1371,6 +1371,12 @@
         return false;
     }
 
+    function isNumericSalesmanId(val) {
+        if (val === undefined || val === null) return false;
+        const clean = String(val).trim();
+        return /^\d+$/.test(clean);
+    }
+
     function resolveSalesmanName(rawId) {
         if (!rawId) return "Staff";
         const cleanId = String(rawId).trim();
@@ -1982,47 +1988,50 @@
     }
 
     function computeHigh3Records() {
-        const filteredInvoices = cachedInvoices.filter(inv => {
-            if (parseFloat(inv.grand_total || 0) <= 1000) return false;
-            const { rawId, item: topItem } = getTopSellerForInvoice(inv);
-            const sellerName = extractSellerName(topItem, inv);
-            if (isExcludedSalesman(rawId) && isExcludedSalesman(sellerName)) return false;
-            if (isExcludedSalesman(sellerName)) return false;
-            return true;
-        });
-        const sortedInvoices = filteredInvoices.sort((a, b) => parseFloat(b.grand_total || 0) - parseFloat(a.grand_total || 0));
-        const top3 = sortedInvoices.slice(0, 3);
         const bonusRates = [0.025, 0.015, 0.01];
 
-        return top3.map((inv, idx) => {
-            const docNum = inv.custom_reference_doc_no || inv.name;
-            const dateStr = inv.posting_date || '-';
-            const branchName = inv.set_warehouse || '-';
-            const { rawId, item: topItem } = getTopSellerForInvoice(inv);
+        const candidates = cachedInvoices
+            .filter(inv => parseFloat(inv.grand_total || 0) > 1000)
+            .map(inv => {
+                const docNum = inv.custom_reference_doc_no || inv.name;
+                const dateStr = inv.posting_date || '-';
+                const branchName = inv.set_warehouse || '-';
+                const { rawId, item: topItem } = getTopSellerForInvoice(inv);
 
-            const candidateRaw = rawId || inv.custom_sales_person || inv.sales_person || '';
-            let associateName = extractSellerName(topItem, inv);
-            const sellerId = resolveSalesmanId(candidateRaw, associateName);
+                const candidateRaw = rawId || inv.custom_sales_person || inv.sales_person || '';
+                let associateName = extractSellerName(topItem, inv);
+                const sellerId = resolveSalesmanId(candidateRaw, associateName);
 
-            if (!associateName || associateName === sellerId || associateName === 'Staff') {
-                const mappedName = resolveSalesmanName(sellerId !== '-' ? sellerId : candidateRaw);
-                if (mappedName && mappedName !== 'Staff') associateName = mappedName;
-            }
+                if (isExcludedSalesman(candidateRaw) && isExcludedSalesman(associateName)) return null;
+                if (isExcludedSalesman(associateName)) return null;
+                if (!isNumericSalesmanId(sellerId)) return null;
 
-            const grandTotal = parseFloat(inv.grand_total || 0);
+                if (!associateName || associateName === sellerId || associateName === 'Staff') {
+                    const mappedName = resolveSalesmanName(sellerId);
+                    if (mappedName && mappedName !== 'Staff') associateName = mappedName;
+                }
+
+                const grandTotal = parseFloat(inv.grand_total || 0);
+                return {
+                    docNum,
+                    dateStr,
+                    branchName,
+                    sellerId: String(sellerId).trim(),
+                    associateName: associateName || '-',
+                    grandTotal
+                };
+            })
+            .filter(Boolean)
+            .sort((a, b) => b.grandTotal - a.grandTotal)
+            .slice(0, 3);
+
+        return candidates.map((row, idx) => {
             const bonusRate = bonusRates[idx] || 0.01;
-            const bonusAmount = grandTotal * bonusRate;
-
             return {
+                ...row,
                 rank: idx + 1,
-                docNum,
-                dateStr,
-                branchName,
-                sellerId,
-                associateName: associateName || '-',
-                grandTotal,
                 bonusRate,
-                bonusAmount
+                bonusAmount: row.grandTotal * bonusRate
             };
         });
     }
